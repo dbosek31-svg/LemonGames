@@ -14,6 +14,3 @@ All ten covers currently used by the Lemon Games catalog are original SVG illust
 - Water Sort — `covers/water-sort.svg`
 
 The illustrations are previews only; they do not replace or claim ownership of the underlying game source, titles, or third-party trademarks.
-
-
-- Snow Rider 3D — preview image is linked from the public Nexus Games 2 example repository at `gio2131/nexusgames2/assets/img/snow-rider-3d.webp`; game itself opens on the official gamebiz page.
