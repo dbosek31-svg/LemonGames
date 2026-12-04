@@ -1,6 +1,6 @@
 # Lemon Games 🍋
 
-Lemon Games is a browser arcade with ten small games hosted directly in this repository.
+Lemon Games is a self-hosted browser arcade with ten playable games served directly from this repository.
 
 ## Live website
 
@@ -8,7 +8,7 @@ https://lemon-games.pages.dev/
 
 The `main` branch publishes automatically to Cloudflare Pages.
 
-## Games on the homepage
+## Games
 
 - Bowling
 - Crystal Match
@@ -21,17 +21,18 @@ The `main` branch publishes automatically to Cloudflare Pages.
 - Sokoban
 - Water Sort
 
-These ten games are self-contained local game pages. The homepage opens the local pages in its player; the featured gameplay does not depend on third-party game-host iframe embeds.
+Every catalog entry launches a local `./games/<id>/` page. The player’s “Open game” action also stays on the Lemon Games domain; the catalog does not send players to unrelated game portals.
 
 ## Website features
 
-- Search and category filters
-- Favorites and recently played games saved on the device
-- Random game picker
-- Large in-page game player with restart and fullscreen controls
-- Responsive cards and layouts
-- Web-sourced gameplay thumbnails (image sources are listed in `THUMBNAIL_CREDITS.md`)
+- Search across titles, categories, and descriptions
+- Category filters and A–Z / recently played sorting
+- Favorites and recent games saved on the device
+- Full-size in-page player with reload and fullscreen controls
+- Custom, locally hosted SVG cover art for every game
+- Responsive desktop and mobile layouts
+- Installable web app manifest and service worker caching for repeat/offline visits
 
 ## Credits and licenses
 
-Game source, artwork, and bundled libraries retain the licenses and attribution notices included with their files. The project-wide license is MIT. Names and trademarks remain with their respective owners.
+Game source, artwork, and bundled libraries retain the licenses and attribution notices included with their files. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the notices inside individual game folders. The project-wide license is MIT. Names and trademarks remain with their respective owners.
