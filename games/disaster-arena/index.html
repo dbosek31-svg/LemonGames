@@ -20,7 +20,6 @@
     <link rel="icon" type="image/png" href="datas/favicon.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TGWKNB12D3"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -28,8 +27,6 @@
 
         gtag('config', 'G-TGWKNB12D3');
     </script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2536231513116746" crossorigin="anonymous"></script>
-
     <script>
         tailwind.config = {
             theme: {
@@ -387,7 +384,8 @@
         // Play Now functionality
         function loadGame() {
             const gameArea = document.getElementById('game-area');
-            gameArea.innerHTML = `<iframe src="https://html-classic.itch.zone/html/7644092/Robot%20fight%20version%200.1/index.html" class="w-full h-full" frameborder="0" allowfullscreen id="game-iframe"></iframe>`;
+            gameArea.style.position = 'relative';
+            gameArea.innerHTML = `<iframe src="https://html-classic.itch.zone/html/7644092/Robot%20fight%20version%200.1/index.html" title="disaster arena game" class="w-full h-full" style="display:block;width:100%;height:100%;min-height:480px;border:0;background:#080b16" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin" id="game-iframe"></iframe><a href="https://html-classic.itch.zone/html/7644092/Robot%20fight%20version%200.1/index.html" target="_blank" rel="noopener noreferrer" style="position:absolute;top:10px;right:10px;z-index:30;padding:8px 11px;border-radius:8px;background:#111827e8;color:#fff;font:700 12px system-ui;text-decoration:none;border:1px solid #ffffff55">Open in new tab ↗</a>`;
         }
 
         // Mobile menu toggle functionality
