@@ -4,7 +4,9 @@ Lemon Games is a small browser-game site where every catalog game is hosted in t
 
 ## Open the website
 
-https://dbosek31-svg.github.io/LemonGames/
+https://lemon-games.pages.dev/
+
+The `main` branch is connected to Cloudflare Pages and publishes automatically to the URL above.
 
 ## Games included
 
