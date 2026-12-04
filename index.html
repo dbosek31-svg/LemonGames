@@ -165,15 +165,17 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
           <button class="btn-secondary" data-page="categories">Explore categories</button>
         </div>
       </div>
-      <button class="hero-visual" data-play="mini-golf" aria-label="Play Mini Golf">
-        <div class="hero-image-shell"><img src="./covers/mini-golf.svg" alt="Mini Golf game cover" onerror="this.style.display='none'"></div>
-        <div class="hero-game-tag"><strong>⛳ Mini Golf</strong><span>PLAY NOW ↗</span></div>
-      </button>
-      <div class="hero-stats"><span class="stat">10 games</span><span class="stat">Game-focused</span></div>
+      <div class="hero-visual" aria-label="Your Lemon Games library is ready">
+        <div class="hero-image-shell" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#d9efad30,transparent 48%),linear-gradient(135deg,#284a50,#172c3e);transform:rotate(2deg)">
+          <div style="text-align:center"><div style="font-size:76px">🎮</div><strong style="display:block;font-size:20px;margin-top:12px">Your next game goes here</strong><span style="display:block;color:#c5d2d7;font-size:11px;margin-top:7px">Add it directly through GitHub</span></div>
+        </div>
+        <div class="hero-game-tag"><strong>🍋 Lemon Games library</strong><span>READY FOR GAMES</span></div>
+      </div>
+      <div class="hero-stats"><span class="stat">0 games</span><span class="stat">Ready for your games</span></div>
     </div>
 
-    <div class="section-head"><div><h2>Jump back in</h2><p>A few of the games in your collection.</p></div><button class="text-link" data-page="games">See all games →</button></div>
-    <div class="grid" id="homeFeatured"></div>
+    <div class="section-head"><div><h2>Your collection</h2><p>Games you add to GitHub will appear here.</p></div><button class="text-link" data-page="games">See all games →</button></div>
+    <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">Your game library is empty. Add your first game by creating <code>games/game-name/index.html</code> in GitHub, then add it to the catalog in the homepage code.</div>
 
     <div class="section-head"><div><h2>Browse by category</h2><p>Pick the kind of game you feel like playing.</p></div><button class="text-link" data-page="categories">All categories →</button></div>
     <div class="quick-cats" id="homeCategories"></div>
@@ -183,18 +185,18 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
     <div class="section-head"><div><h2>All games</h2><p>Your selected browser games, all in one collection.</p></div><span class="result-count" id="gameCount">10 games</span></div>
     <div class="toolbar"><div class="filters" id="gameFilters"></div><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
     <div class="grid" id="gameGrid"></div>
-    <div class="empty" id="gameEmpty">No games match that search. Try another title or category.</div>
+    <div class="empty" id="gameEmpty">Your game library is empty. Add a game from GitHub, then add its details to the homepage catalog.</div>
   </section>
 
   <section class="page" id="page-categories">
-    <div class="section-head"><div><h2>Categories</h2><p>Browse your collection by game type.</p></div></div>
+    <div class="section-head"><div><h2>Categories</h2><p>Categories will appear automatically when you add games.</p></div></div>
     <div class="category-grid" id="categoryGrid"></div>
   </section>
 
   <section class="page" id="page-favorites">
     <div class="section-head"><div><h2>Your favorites</h2><p>Games you save on this device.</p></div><span class="result-count" id="favoriteCount">0 saved</span></div>
     <div class="grid" id="favoriteGrid"></div>
-    <div class="empty" id="favoriteEmpty">No favorites yet. Tap the ☆ on any game card to save it here.</div>
+    <div class="empty" id="favoriteEmpty">No saved games yet. Add games to your library, then save your favorites here.</div>
   </section>
 
   <section class="page" id="page-more">
@@ -202,14 +204,15 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
     <div class="more-grid">
       <button class="more-card" data-page="recent"><span class="more-icon">🕘</span><h3>Recently played</h3><p>Pick up with the games you opened most recently.</p></button>
       <button class="more-card" data-page="favorites"><span class="more-icon">⭐</span><h3>Saved games</h3><p>Keep your favorite titles in one quick-access list.</p></button>
-      <div class="more-card"><span class="more-icon">🎮</span><h3>About this collection</h3><p>Lemon Games hosts its playable game pages directly. Your favorites and recent games stay saved on this device.</p></div>
+      <div class="more-card"><span class="more-icon">🎮</span><h3>About this collection</h3><p>Add your own HTML5 games through GitHub without downloading ZIP files. Your favorites and recent games stay saved on this device.</p></div>
     </div>
     <div class="section-head"><div><h2>Good to know</h2><p>A couple of things about browser games.</p></div></div>
     <div class="info-panel">
-      <h3>Why might a game show a blank screen?</h3>
-      <p>Every game in this collection has its own page hosted on Lemon Games. If the player does not load, use “Open game ↗” to open that same local game page in a new tab, or reload the game.</p>
-      <h3>About thumbnails and ratings</h3>
-      <p>Game covers are original illustrations made for Lemon Games. We do not display fake player counts or ratings.</p>
+      <h3>Add a game without downloading</h3>
+      <p>Open a game on GitHub, click Raw on its HTML file, copy the source, then return here: in LemonGames choose Add file → Create new file. Enter <code>games/game-name/index.html</code>, paste the code, and commit.</p>
+      <p>Copy every required CSS, JavaScript, and asset file too, keeping the same folder structure. Check the original license and keep its attribution notices.</p>
+      <h3>Connect it to the homepage</h3>
+      <p>Open the root <code>index.html</code>, find <code>const games = [</code>, and add an entry with the game name, category, description, cover path, and local URL <code>./games/game-name/</code>. The folder ID and URL must match.</p>
     </div>
   </section>
 
@@ -245,7 +248,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 <script>
 (()=>{
 "use strict";
-const games=[{"id":"bowling","name":"Bowling","category":"Sports","emoji":"🎳","description":"Line up your shot, add spin, and chase a perfect game.","image":"./covers/bowling.svg","url":"./games/bowling/"},{"id":"crystal-match","name":"Crystal Match","category":"Puzzle","emoji":"💎","description":"Match sparkling crystals and build satisfying combos.","image":"./covers/crystal-match.svg","url":"./games/crystal-match/"},{"id":"gem-match","name":"Gem Match","category":"Puzzle","emoji":"🔷","description":"Swap colorful gems, clear the board, and chain cascades.","image":"./covers/gem-match.svg","url":"./games/gem-match/"},{"id":"mini-golf","name":"Mini Golf","category":"Sports","emoji":"⛳","description":"Take on nine hand-built holes with tricky obstacles.","image":"./covers/mini-golf.svg","url":"./games/mini-golf/"},{"id":"paddle-pop","name":"Paddle Pop","category":"Arcade","emoji":"🟣","description":"Keep the ball alive and clear every brick on screen.","image":"./covers/paddle-pop.svg","url":"./games/paddle-pop/"},{"id":"rabbit-run","name":"Rabbit Run","category":"Runner","emoji":"🐇","description":"Hop through a lively endless run and beat your best.","image":"./covers/rabbit-run.svg","url":"./games/rabbit-run/"},{"id":"rush-hour","name":"Rush Hour","category":"Puzzle","emoji":"🚗","description":"Slide the traffic out of the way and free the red car.","image":"./covers/rush-hour.svg","url":"./games/rush-hour/"},{"id":"skybound","name":"Skybound","category":"Arcade","emoji":"☁️","description":"Leap between platforms and see how high you can climb.","image":"./covers/skybound.svg","url":"./games/skybound/"},{"id":"sokoban","name":"Sokoban","category":"Puzzle","emoji":"📦","description":"Push every crate onto its target across clever levels.","image":"./covers/sokoban.svg","url":"./games/sokoban/"},{"id":"water-sort","name":"Water Sort","category":"Puzzle","emoji":"🧪","description":"Pour and sort the colors until every tube is complete.","image":"./covers/water-sort.svg","url":"./games/water-sort/"}];
+const games=[];
 const $=id=>document.getElementById(id);
 const allCats=[...new Set(games.map(g=>g.category))];
 let activeGame=null,activeCategory="All",toastTimer=null,loadTimer=null;
