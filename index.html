@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0d18">
-<meta name="description" content="Lemon Games — ten free games that run right here.">
+<meta name="description" content="Lemon Games — play the games you picked.">
 <title>Lemon Games 🍋</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0d18;--panel:#14182a;--panel2:#1a2035;--line:#2b3450;--text:#f5f6ff;--muted:#9da8c4;--accent:#ffd166;--purple:#a78bfa;--good:#8be0bd;--shadow:0 18px 48px #0007}
@@ -121,16 +121,16 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <main>
  <section class="hero">
   <div class="hero-copy">
-   <p class="kicker">10 games · all hosted right here</p>
-   <h1>Less browsing.<br><span>More playing.</span></h1>
-   <p>Pick a game, hit play, and jump straight in. These games run from Lemon Games itself — no third-party game-site wrapper pages.</p>
+   <p class="kicker">12 games · your picks</p>
+   <h1>Your games.<br><span>One place.</span></h1>
+   <p>Pick one of your games and play it in the on-page player. The game itself loads directly from its provider, without the pasted site wrapper, ad layout, or fake social ratings.</p>
    <div class="hero-actions"><a class="primary" href="#games">Browse games ↓</a><button class="secondary" id="randomGame" type="button">🎲 Pick for me</button></div>
   </div>
-  <a class="hero-art" href="games/mini-golf/index.html" data-play="mini-golf" aria-label="Play Mini Golf">
-   <div class="hero-art-card"><img src="https://www.jeux.org/img/games/screen/12616.jpg" alt="Mini golf gameplay" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
-   <div class="hero-art-label"><strong>⛳ Mini Golf</strong><span>PLAY NOW →</span></div>
+  <a class="hero-art" href="#games" data-play="snow-rider-3d" aria-label="Play Snow Rider 3D">
+   <div class="hero-art-card"><img src="https://enygames.com/files/images/snow-rider-3d-unblocked-game.webp?v=1767064824" alt="Snow Rider 3D gameplay" referrerpolicy="no-referrer" onerror="this.hidden=true"></div>
+   <div class="hero-art-label"><strong>🛷 Snow Rider 3D</strong><span>PLAY NOW →</span></div>
   </a>
-  <div class="hero-stats"><span class="stat-chip">⚡ Instant launch</span><span class="stat-chip">🍋 Lemon hosted</span></div>
+  <div class="hero-stats"><span class="stat-chip">12 games</span><span class="stat-chip">Direct game player</span></div>
  </section>
 
  <section class="recent" id="recent">
@@ -139,12 +139,12 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
  </section>
 
  <section id="games">
-  <div class="section-head"><div><h2>All games</h2><p>Every card opens a game page stored in this website.</p></div><span class="count" id="count">10 games</span></div>
+  <div class="section-head"><div><h2>All games</h2><p>Each card opens the game itself in the player, not its copied wrapper page.</p></div><span class="count" id="count">10 games</span></div>
   <div class="filters" id="filters">
    <button class="filter active" data-cat="All">All games</button>
    <button class="filter" data-cat="Arcade">Arcade</button>
    <button class="filter" data-cat="Adventure">Adventure</button>
-   <button class="filter" data-cat="Puzzle">Puzzle</button>
+   <button class="filter" data-cat="Simulation">Simulation</button>
    <button class="filter" data-cat="Sports">Sports</button>
   </div>
   <div class="grid" id="grid"></div>
@@ -157,7 +157,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
   <div class="empty" id="favoriteEmpty">Tap the ☆ on a game card to save it here.</div>
  </section>
 
- <footer class="footer"><span><strong>🍋 Lemon Games</strong> · simple games, straight to play.</span><span>Search with / · Press Esc to close a game</span></footer>
+ <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your game picks, in one place.</span><span>Search with / · Press Esc to close a game</span></footer>
 </main>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -173,9 +173,9 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
   </header>
   <div class="player-frame">
    <div class="loading" id="loading"><div class="spinner"></div><span>Loading your game…</span></div>
-   <iframe id="gameFrame" title="Game player" tabindex="0" loading="eager" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+   <iframe id="gameFrame" title="Game player" tabindex="0" loading="eager" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  <div class="player-foot"><span id="playerStatus">Game is served directly from Lemon Games.</span><span class="player-controls" id="playerControls"></span><span>ESC to close</span></div>
+  <div class="player-foot"><span id="playerStatus">Game is served by its original provider.</span><span class="player-controls" id="playerControls"></span><span>ESC to close</span></div>
  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -184,16 +184,114 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 (()=>{
 "use strict";
 const games=[
- {id:"bowling",name:"Bowling",category:"Sports",emoji:"🎳",desc:"Line up your shot and knock down all ten pins.",url:"games/bowling/index.html",image:"https://www.kiloo.com/_next/image?q=75&url=%2Fgames%2Fbowling-alley%2Fscreenshot-3.jpg&w=1920",controls:"Swipe up to roll · drag sideways to aim",readySelector:"#game",readyCanvas:true},
- {id:"crystal-match",name:"Crystal Match",category:"Puzzle",emoji:"💎",desc:"Match glowing crystals and build huge combos.",url:"games/crystal-match/index.html",image:"https://plix.gg/i/img.gamedistribution.com/1e0be8315c8d415aa5f0646f3f3fd577-512x512.jpg?__w=1280",controls:"Tap a gem, then a neighbor · match 3 or more",readySelector:"#board",readyChildren:64},
- {id:"gem-match",name:"Gem Match",category:"Puzzle",emoji:"💠",desc:"Match gems, clear the board, and beat each level.",url:"games/gem-match/index.html",image:"https://www.hierspielen.com/img/games/screen/33131.jpg",controls:"Swap neighboring gems · clear groups of 3 or more",readySelector:"#board",readyChildren:64},
- {id:"mini-golf",name:"Mini Golf",category:"Sports",emoji:"⛳",desc:"Put the ball in the hole across nine courses.",url:"games/mini-golf/index.html",image:"https://www.jeux.org/img/games/screen/12616.jpg",controls:"Drag back from the ball · arrows aim · Space putts",readySelector:"#game",readyCanvas:true},
- {id:"paddle-pop",name:"Paddle Pop",category:"Arcade",emoji:"🏓",desc:"Keep the ball alive and clear every block.",url:"games/paddle-pop/index.html",image:"https://img.itch.zone/aW1hZ2UvNTA1MzMzLzI2MTg0NTIucG5n/original/AUdpF2.png",controls:"← → or mouse to move · Space or click to launch",readySelector:"#game",readyCanvas:true},
- {id:"rabbit-run",name:"Rabbit Run",category:"Adventure",emoji:"🐇",desc:"Jump over obstacles and try to beat your best.",url:"games/rabbit-run/index.html",image:"https://ai-s2.infcdn.net/screenshots_siandroid/1/16059/16059126_7.jpg",controls:"Space or tap to jump · P pause · R restart · M mute",readySelector:"#gameCanvas",readyCanvas:true},
- {id:"rush-hour",name:"Rush Hour",category:"Puzzle",emoji:"🚗",desc:"Slide the traffic out of the way to escape.",url:"games/rush-hour/index.html",image:"https://image.api.playstation.com/vulcan/ap/rnd/202212/0612/Rtwh7MK8DTSi2cXMITM9y5RI.jpg",controls:"Slide cars along their lanes · free the red car",readySelector:"#cells",readyChildren:36},
- {id:"skybound",name:"Skybound",category:"Adventure",emoji:"☁️",desc:"Leap between floating islands and find the portal.",url:"games/skybound/index.html",image:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3258470/69397b9bd7318365e99a5a037982d4aa3310e15b/ss_69397b9bd7318365e99a5a037982d4aa3310e15b.1920x1080.jpg?t=1780780337",controls:"← → / A D move · Space or ↑ to jump",readySelector:"#game",readyCanvas:true},
- {id:"sokoban",name:"Sokoban",category:"Puzzle",emoji:"📦",desc:"Push every crate onto its target in 30 levels.",url:"games/sokoban/index.html",image:"https://miro.medium.com/v2/resize%3Afit%3A1400/1%2A8iZnlmjRl7Nl6ldpbyiWbQ.png",controls:"Arrows or WASD move · U undo · push crates to goals",readySelector:"#board",readyChildren:49},
- {id:"water-sort",name:"Water Sort",category:"Puzzle",emoji:"🧪",desc:"Sort the colored liquids into matching tubes.",url:"games/water-sort/index.html",image:"https://image.winudf.com/v2/image1/Y29tLnBsYXlzcGFyZS53YXRlcnNvcnQzZF9zY3JlZW5fMF8xNjk1MzAzODAzXzAwNw/screen-0.jpg?fakeurl=1&type=.jpg",controls:"Tap a tube, then another · pour onto the same color or an empty tube",readySelector:"#tubes",readyChildren:5}
+  {
+    "id": "snow-rider-3d",
+    "name": "Snow Rider 3D",
+    "category": "Adventure",
+    "emoji": "🛷",
+    "desc": "Sled down snowy slopes, dodge obstacles, and collect gifts.",
+    "url": "https://html5.gamedistribution.com/3b79a8537ebc414fb4f9672a9b8c68c8/?gd_sdk_referrer_url=https://snowrider3d.com/snow-rider-3d",
+    "image": "https://enygames.com/files/images/snow-rider-3d-unblocked-game.webp?v=1767064824"
+  },
+  {
+    "id": "retro-bowl",
+    "name": "Retro Bowl",
+    "category": "Sports",
+    "emoji": "🏈",
+    "desc": "Build your football team and lead it through the season.",
+    "url": "https://retrobowl.me/iframe/retro-bowl/latest2.html",
+    "image": "https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A160%2Ccw%3A960%2Cch%3A720%2Cq%3A80%2Cw%3A960/hGBFtkB87dSZroSQrf94mB.jpg"
+  },
+  {
+    "id": "monkey-mart",
+    "name": "Monkey Mart",
+    "category": "Simulation",
+    "emoji": "🐒",
+    "desc": "Run a supermarket, stock shelves, and serve customers.",
+    "url": "https://ubggo.github.io/ub-games/monkeymart/",
+    "image": "https://crossyroadgame.io/data/image/monkey-mart.jpeg"
+  },
+  {
+    "id": "level-devil",
+    "name": "Level Devil",
+    "category": "Adventure",
+    "emoji": "😈",
+    "desc": "A tricky platform game packed with surprise obstacles.",
+    "url": "https://html5.gamedistribution.com/rvvASMiM/acc82d001dfa4471bde0818db2b7c1c4/index.html?gd_zone_config=eyJwYXJlbnRVUkwiOiJodHRwczovL2xldmVsZGV2aWxkYXNoLmNvbS8iLCJwYXJlbnREb21haW4iOiJsZXZlbGRldmlsZGFzaC5jb20iLCJ0b3BEb21haW4iOiJsZXZlbGRldmlsZGFzaC5jb20iLCJoYXNJbXByZXNzaW9uIjp0cnVlLCJsb2FkZXJFbmFibGVkIjp0cnVlLCJob3N0IjoiaHRtbDUuZ2FtZWRpc3RyaWJ1dGlvbi5jb20iLCJ2ZXJzaW9uIjoiMS41LjE3In0%253D",
+    "image": "https://cdn.theouterhaven.net/wp-content/uploads/20250407195432_1.jpg"
+  },
+  {
+    "id": "geometry-game",
+    "name": "Geometry Dash Online",
+    "category": "Arcade",
+    "emoji": "🟩",
+    "desc": "Jump through a rhythm platformer full of moving obstacles.",
+    "url": "https://games.crazygames.com/en_US/geometry-dash-online/index.html",
+    "image": "https://images.steamusercontent.com/ugc/576820758902014703/F109030FB3641C2546FF4A08AD5044B60FA34528/"
+  },
+  {
+    "id": "geometry-dash-world",
+    "name": "Geometry Dash World",
+    "category": "Arcade",
+    "emoji": "🟪",
+    "desc": "Take on fast rhythm-platforming levels in a neon world.",
+    "url": "https://geometrydashworld.net/game/geometry-world/",
+    "image": "https://cdn-icon.bluestacks.com/nuL8poUuSy7LhqqfOcy33dMeSt1RVENzJ8DIFTIFQbKlU0fK45vVZ7aGVPoo15RytJpt%3Ds0"
+  },
+  {
+    "id": "geometry-dash-lite",
+    "name": "Geometry Dash Lite",
+    "category": "Arcade",
+    "emoji": "🔷",
+    "desc": "A classic jump-and-dodge rhythm challenge.",
+    "url": "https://geometrygame.org/game/geometry-dash-lite/",
+    "image": "https://www.edcgame.com/games/images/20231221/a946fef4b9bcfddc48967a00eae919a2.jpg"
+  },
+  {
+    "id": "geometry-dash-spam",
+    "name": "Geometry Dash Spam",
+    "category": "Arcade",
+    "emoji": "⚡",
+    "desc": "A quick precision challenge through a tight obstacle course.",
+    "url": "https://geometrydashlitepc.io/geometry-dash-spam.embed",
+    "image": "https://geometrydashsubzero.net/data/image/game/geometry-dash-spam.jpg"
+  },
+  {
+    "id": "drive-mad",
+    "name": "Drive Mad",
+    "category": "Arcade",
+    "emoji": "🚙",
+    "desc": "Balance your car over wild physics-based tracks.",
+    "url": "https://drivemad.me/iframe/index.html",
+    "image": "https://watchdocumentaries.com/wp-content/uploads/drive-mad-game.jpg"
+  },
+  {
+    "id": "crazy-cattle-3d",
+    "name": "Crazy Cattle 3D",
+    "category": "Arcade",
+    "emoji": "🐑",
+    "desc": "A chaotic physics game starring a flock of sheep.",
+    "url": "https://crazycattle3d.io/crazy-cattle-3d.embed",
+    "image": "https://crazychicken3d.io/data/image/game/crazy-cattle-3d-game.png"
+  },
+  {
+    "id": "subway-surfers",
+    "name": "Subway Surfers",
+    "category": "Adventure",
+    "emoji": "🚆",
+    "desc": "Run the tracks, dodge trains, and collect coins.",
+    "url": "https://subwaysurf.io/subway-surfers.play",
+    "image": "https://media.pocketgamer.com/artwork/na-hmqi/subway-surfers-ios-2.jpg"
+  },
+  {
+    "id": "temple-run-2",
+    "name": "Temple Run 2",
+    "category": "Adventure",
+    "emoji": "🏃",
+    "desc": "Escape through jungle paths and dodge every obstacle.",
+    "url": "https://archive777.com/Temple%20Run/Temple%20Run%202%20Game/",
+    "image": "https://assetsio.gnwcdn.com/f8etdwyugjan8kjliyfo.jpg?auto=webp&fit=bounds&format=jpg&height=2048&quality=85&width=2048"
+  }
 ];
 
 const $=id=>document.getElementById(id);
@@ -213,7 +311,7 @@ function gameCard(g){
    '<span class="cover-emoji">'+g.emoji+'</span></a>'+
   '<button class="fav" type="button" data-fav="'+g.id+'" aria-label="Toggle '+g.name+' favorite" aria-pressed="'+isFav+'">'+(isFav?"★":"☆")+'</button>'+
   '<div class="card-body"><div class="card-top"><h3>'+g.name+'</h3><span class="category">'+g.category+'</span></div>'+
-  '<p>'+g.desc+'</p><div class="card-bottom"><span class="local-tag">● ON LEMON GAMES</span><button class="play" type="button" data-play="'+g.id+'">PLAY ▶</button></div></div></article>';
+  '<p>'+g.desc+'</p><div class="card-bottom"><span class="local-tag">● DIRECT GAME</span><button class="play" type="button" data-play="'+g.id+'">PLAY ▶</button></div></div></article>';
 }
 function matches(g){
  const q=search.value.trim().toLowerCase();
@@ -237,19 +335,6 @@ function renderRecent(){
  $("recent").style.display=list.length?"block":"none";
  $("recentList").innerHTML=list.map(g=>'<button class="recent-item" data-play="'+g.id+'"><span>'+g.emoji+'</span><span>'+g.name+'</span></button>').join("");
 }
-function inspectGameReady(game){
- try{
-  const doc=frame.contentDocument;
-  if(!doc)return {ok:false,message:"The game page is unavailable in this player."};
-  const area=doc.querySelector(game.readySelector||"body");
-  if(!area)return {ok:false,message:"The game area did not appear. Try Restart or Open tab."};
-  const rect=area.getBoundingClientRect();
-  if(rect.width<1||rect.height<1)return {ok:false,message:"The game area has no visible size. Try Restart or Open tab."};
-  if(game.readyCanvas&&(!area.getContext||!area.getContext("2d")))return {ok:false,message:"The game canvas did not initialize. Try Restart or Open tab."};
-  if(game.readyChildren&&area.children.length<game.readyChildren)return {ok:false,message:"The game board did not finish building. Try Restart or Open tab."};
-  return {ok:true};
- }catch(_){return {ok:false,message:"The game could not be checked. Try Restart or Open tab."};}
-}
 function showToast(message){
  const t=$("toast");t.textContent=message;t.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1900);
@@ -272,9 +357,9 @@ function openGame(id){
  loadTimer=setTimeout(()=>{
   if(!loading.classList.contains("hidden")){
    loading.classList.add("hidden");
-   $("playerStatus").textContent="This game is taking longer than expected. Press Restart or Open tab.";
+   $("playerStatus").textContent="Still waiting. The game host or network may block this embed; try Open tab.";
   }
- },10000);
+ },14000);
 }
 function closeGame(){
  clearTimeout(loadTimer);player.classList.remove("show");frame.src="about:blank";
@@ -294,21 +379,19 @@ document.addEventListener("click",e=>{
 frame.addEventListener("load",()=>{
  if(!activeGame)return;
  loading.classList.add("hidden");clearTimeout(loadTimer);
- const check=inspectGameReady(activeGame);
- if(check.ok){
-  $("playerStatus").textContent="Ready to play · loaded from Lemon Games.";
-  try{frame.contentWindow.focus()}catch(_){}
- }else{
-  $("playerStatus").textContent=check.message;
-  showToast("This game did not finish initializing.");
- }
+ $("playerStatus").textContent="Game frame responded. If the screen is blank, its provider may block embedding — use Open tab.";
+ $("playerControls").textContent="";
+ try{frame.contentWindow.focus()}catch(_){}
 });
 $("close").addEventListener("click",closeGame);
 $("restart").addEventListener("click",()=>{
  if(!activeGame)return;
+ const game=activeGame;
  loading.classList.remove("hidden");
  $("playerStatus").textContent="Restarting game…";
- frame.src=activeGame.url+"?restart="+Date.now();
+ frame.src="about:blank";
+ clearTimeout(loadTimer);
+ setTimeout(()=>{if(activeGame===game)openGame(game.id);},120);
 });
 $("fullscreen").addEventListener("click",()=>{
  if(frame.requestFullscreen)frame.requestFullscreen().catch(()=>showToast("Fullscreen isn't available in this browser."));
