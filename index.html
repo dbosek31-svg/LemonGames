@@ -133,6 +133,104 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-cats{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:20px}.nav{gap:17px}.searchbox{width:175px}}
 @media(max-width:800px){.nav{min-height:68px;padding:10px 14px;gap:10px;flex-wrap:wrap}.brand{font-size:18px}.brand-mark{height:34px;width:34px}.navlinks{order:3;width:100%;overflow:auto}.nav-tab{padding:8px 11px}.nav-right{margin-left:auto}.searchbox{width:min(36vw,190px)}main{padding:18px 14px 45px}.hero{grid-template-columns:1fr;padding:28px 24px 20px}.hero h1{font-size:49px}.hero-visual{width:82%;justify-self:center;margin-top:8px}.hero-stats{right:14px;top:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid,.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recent-list{grid-template-columns:repeat(2,minmax(0,1fr))}.player{padding:4px}.player-panel{width:100%;height:97vh}.player-head{padding:7px}.player-action{padding:7px 8px;font-size:9px}.player-foot{padding:8px}}
 @media(max-width:480px){.nav{gap:8px}.brand{font-size:17px}.nav-right{gap:5px}.searchbox{width:calc(100vw - 170px)}.nav-icon{height:35px;width:35px}.hero{padding:25px 18px 17px}.hero h1{font-size:42px;letter-spacing:-2.6px}.hero-visual{width:100%}.quick-cats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.cover{aspect-ratio:16/8}.category-grid,.more-grid,.recent-list{grid-template-columns:1fr}.section-head h2{font-size:19px}.player-head{align-items:flex-start;gap:6px}.player-head strong{padding-top:7px}.player-actions{gap:4px}.player-action{padding:7px 6px;font-size:8px}.footer{font-size:9px}}
+
+/* Nexus-inspired Lemon Games visual refresh */
+:root{
+  --bg:#070707;--panel:#0d0d0d;--panel2:#141414;--line:#242424;
+  --text:#f5f5f2;--muted:#888985;--lemon:#d8ff3e;--lemon2:#e8ff83;
+  --mint:#d8ff3e;--blue:#d8ff3e;--shadow:0 28px 80px rgba(0,0,0,.34);
+  --display:"Space Grotesk","DM Sans",system-ui,sans-serif;
+}
+body{background:#070707;color:var(--text);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,sans-serif}
+.topbar{position:fixed;inset:0 0 0 auto;width:88px;z-index:80;background:rgba(7,7,9,.96);border-left:1px solid #242424;border-bottom:0;backdrop-filter:blur(14px)}
+.nav{width:88px;height:100%;max-width:none;min-height:0;margin:0;padding:20px 12px 24px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.brand{width:48px;height:48px;display:grid;place-items:center;gap:0;font-size:0;letter-spacing:0}
+.brand-mark{height:48px;width:48px;border-radius:15px;background:linear-gradient(140deg,#efffa3,#d8ff3e);box-shadow:0 10px 34px rgba(216,255,62,.16);font-size:23px}
+.brand>span:last-child{display:none}
+.navlinks{display:grid;align-items:center;justify-items:center;gap:11px;width:100%;margin:auto 0}
+.nav-tab{position:relative;width:48px;height:48px;padding:0;display:grid;place-items:center;border:1px solid transparent;border-radius:15px;font-size:0;color:#777;background:transparent}
+.nav-tab::before{font-size:22px;line-height:1;color:currentColor;font-weight:500}
+.nav-tab[data-page="home"]::before{content:"⌂"}
+.nav-tab[data-page="games"]::before{content:"▦"}
+.nav-tab[data-page="categories"]::before{content:"◫"}
+.nav-tab[data-page="favorites"]::before{content:"♡"}
+.nav-tab[data-page="more"]::before{content:"•••";font-size:16px;letter-spacing:1px}
+.nav-tab:hover{color:#f5f5f2;background:#171717}
+.nav-tab.active{color:#f5f5f2;background:#1c1c1c;border-color:#303030}
+.nav-tab.active::before{color:var(--lemon)}
+.nav-right{width:48px;margin:0;display:flex;flex-direction:column;align-items:center;gap:9px}
+.searchbox{position:relative;width:44px;height:44px;padding:0;justify-content:center;overflow:hidden;border-radius:14px;background:#101010;border-color:#242424}
+.searchbox>span{font-size:21px;color:#888}
+.searchbox input{width:0;min-width:0;font-size:0}
+.searchbox:focus-within{position:absolute;right:70px;top:20px;width:275px;height:48px;padding:0 13px;justify-content:flex-start;overflow:visible;background:#101010;box-shadow:0 15px 45px #000a}
+.searchbox:focus-within input{width:205px;font-size:12px}
+.nav-icon{width:44px;height:44px;border-radius:14px;background:#101010;border-color:#242424}
+main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px clamp(20px,3vw,52px) 66px}
+.hero{min-height:clamp(420px,45vw,560px);padding:clamp(28px,5.5vw,78px);border:1px solid #272727;border-radius:28px;background:radial-gradient(circle at 73% 45%,rgba(216,255,62,.12),transparent 23%),linear-gradient(132deg,#10110c 0%,#101010 52%,#181914 100%);box-shadow:0 28px 80px rgba(0,0,0,.28)}
+.hero::before{background:radial-gradient(circle,rgba(216,255,62,.09),transparent 69%)}
+.eyebrow{color:var(--lemon);letter-spacing:.17em}
+.hero h1{font-family:var(--display);font-size:clamp(3.2rem,7vw,6.8rem);line-height:.88;letter-spacing:-.075em;font-weight:600}
+.hero h1 span{color:var(--lemon)}
+.hero-copy p{color:#aaa;font-size:clamp(.92rem,1.3vw,1.08rem);line-height:1.65}
+.btn-primary{background:var(--lemon);color:#0b0b08;border-radius:999px;box-shadow:none}
+.btn-secondary{background:#1a1a1a;border:1px solid #303030;color:var(--text);border-radius:999px}
+.hero-visual{width:min(100%,500px);aspect-ratio:16/11}
+.hero-image-shell{inset:0;transform:none;border:0;border-radius:22px;background:#141414;box-shadow:0 24px 48px #0008}
+.hero-image-shell img{object-fit:cover;object-position:center}
+.hero-game-tag{left:0;right:0;bottom:0;border:0;border-radius:0 0 22px 22px;background:rgba(7,7,7,.82);padding:14px 16px}
+.hero-game-tag strong{font-family:var(--display);font-size:16px}
+.hero-game-tag span{color:var(--lemon)}
+.hero-stats{right:25px;top:18px}
+.stat{background:#0f0f0fbd;border-color:#ffffff27}
+.section-head h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.7rem);letter-spacing:-.055em;font-weight:600}
+.quick-cat,.category-card,.more-card{background:#0d0d0d;border-color:#242424;border-radius:17px}
+.quick-cat:hover,.category-card:hover,.more-card:hover{border-color:#424242}
+.quick-cat .cat-icon,.category-art{background:#d8ff3e12}
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.game-card{background:#0d0d0d;border:1px solid #242424;border-radius:18px;box-shadow:none}
+.game-card:hover{border-color:#424242;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.cover{aspect-ratio:16/11;background:#141414}
+.cover img{object-fit:cover}
+.game-card-body{padding:15px 16px 17px}
+.game-card h3{font:600 16px/1.25 var(--display);letter-spacing:-.025em}
+.game-card p{color:#888985;font-size:11px;line-height:1.6}
+.pill{border-color:#d8ff3e38;background:#d8ff3e10;color:#d8ff3e}
+.provider-note{color:#a8a8a2;font-size:9px;letter-spacing:.8px}
+.play-btn{border-radius:999px;padding:9px 15px;background:var(--lemon);color:#0b0b08}
+.filter{background:#101010;border-color:#242424;color:#92928d;border-radius:999px}
+.filter.active,.filter:hover{background:var(--lemon);border-color:var(--lemon);color:#0b0b08}
+.sort-label select{background:#101010;border-color:#242424}
+.info-panel{background:#0d0d0d;border-color:#242424}
+.player-panel{border-color:#303030;background:#080808}
+.player-head,.player-foot{background:#101010;border-color:#242424}
+.player-action{background:#171717;border-color:#303030}
+.footer{border-color:#242424;color:#777}
+.recent-item{background:#0d0d0d;border-color:#242424}
+.recent-thumb{width:54px;height:38px;flex:none;overflow:hidden;border-radius:7px;background:#171717}
+.recent-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+@media(max-width:800px){
+ .topbar{inset:auto 0 0;width:100%;height:68px;border-left:0;border-top:1px solid #242424}
+ .nav{width:100%;height:68px;min-height:0;flex-direction:row;justify-content:space-between;padding:8px 12px;gap:8px}
+ .brand{display:none}
+ .navlinks{display:flex;flex:1;width:auto;justify-content:space-around;gap:3px;margin:0;overflow:visible}
+ .nav-tab{width:42px;height:44px;margin:0;flex:none}
+ .nav-right{width:auto;flex-direction:row;gap:6px}
+ .searchbox:focus-within{position:fixed;right:16px;bottom:76px;top:auto;width:min(275px,calc(100vw - 32px))}
+ main{width:100%;padding:18px 14px 100px}
+ .hero{min-height:0;padding:28px 22px 22px;grid-template-columns:1fr}
+ .hero-visual{width:min(100%,560px);justify-self:center;margin-top:12px}
+ .hero-stats{right:14px;top:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .nav-tab{width:38px}
+ .hero h1{font-size:clamp(2.7rem,12vw,3.8rem)}
+ .grid{grid-template-columns:1fr}
+ .cover{aspect-ratio:16/9}
+ .section-head h2{font-size:1.8rem}
+}
+
 </style>
 </head>
 <body>
@@ -166,8 +264,8 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
         </div>
       </div>
       <button class="hero-visual" data-play="snow-rider-3d" aria-label="Open Snow Rider 3D">
-        <div class="hero-image-shell"><img src="./covers/snow-rider-3d.svg" alt="Snow Rider 3D game cover"></div>
-        <div class="hero-game-tag"><strong>🛷 Snow Rider 3D</strong><span>PLAY ↗</span></div>
+        <div class="hero-image-shell"><img src="https://raw.githubusercontent.com/gio2131/nexusgames2/main/assets/img/snow-rider-3d.webp" alt="Snow Rider 3D gameplay thumbnail"></div>
+        <div class="hero-game-tag"><strong>Snow Rider 3D</strong><span>PLAY ↗</span></div>
       </button>
       <div class="hero-stats"><span class="stat">1 game</span><span class="stat">Official version</span></div>
     </div>
@@ -246,7 +344,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 <script>
 (()=>{
 "use strict";
-const games=[{"id":"snow-rider-3d","name":"Snow Rider 3D","category":"Racing","emoji":"🛷","description":"Race down snowy slopes, dodge obstacles, and collect gifts in the official game.","image":"./covers/snow-rider-3d.svg","url":"https://gamebiz.com/game/snow-rider-3d","external":true}];
+const games=[{"id":"snow-rider-3d","name":"Snow Rider 3D","category":"Racing","emoji":"","description":"Race down snowy slopes, dodge obstacles, and collect gifts in the official game.","image":"https://raw.githubusercontent.com/gio2131/nexusgames2/main/assets/img/snow-rider-3d.webp","url":"https://gamebiz.com/game/snow-rider-3d","external":true}];
 const $=id=>document.getElementById(id);
 const allCats=[...new Set(games.map(g=>g.category))];
 let activeGame=null,activeCategory="All",toastTimer=null,loadTimer=null;
@@ -280,16 +378,15 @@ function setPageNoHash(name){
 
 function card(g){
  const fav=favorites.includes(g.id);
- const sourceLabel=g.external?"● OFFICIAL GAME":"● HOSTED HERE";
+ const sourceLabel=g.external?"OFFICIAL GAME":"HOSTED HERE";
  const playLabel=g.external?"OPEN ↗":"PLAY ▶";
  return '<article class="game-card">'+
-  '<button class="cover" data-play="'+g.id+'" aria-label="Play '+g.name+'">'+
-   '<span class="cover-fallback">'+g.emoji+'</span>'+
-   '<img loading="lazy" decoding="async" src="'+g.image+'" alt="'+g.name+' thumbnail">'+
-   '<span class="cover-emoji">'+g.emoji+'</span></button>'+
+  '<button class="cover" data-play="'+g.id+'" aria-label="Open '+g.name+'">'+
+   '<img loading="lazy" decoding="async" src="'+g.image+'" alt="'+g.name+' gameplay thumbnail" onerror="this.style.display=\'none\'">'+
+  '</button>'+
   '<button class="fav-btn" data-fav="'+g.id+'" type="button" aria-label="Toggle favorite" aria-pressed="'+fav+'">'+(fav?"★":"☆")+'</button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+g.name+'</h3><span class="pill">'+g.category+'</span></div>'+
-  '<p>'+g.description+'</p><div class="card-bottom"><span class="provider-note">'+sourceLabel+'</span><button class="play-btn" data-play="'+g.id+'" type="button">'+playLabel+'</button></div></div></article>';
+  '<p>'+g.description+'</p><div class="card-bottom"><span class="provider-note">● '+sourceLabel+'</span><button class="play-btn" data-play="'+g.id+'" type="button">'+playLabel+'</button></div></div></article>';
 }
 
 function renderGrid(target,list,empty,countEl){
@@ -327,9 +424,10 @@ function renderFavorites(){
 }
 function renderRecent(){
  const list=recent.map(id=>games.find(g=>g.id===id)).filter(Boolean);
- $("recentList").innerHTML=list.map(g=>'<button class="recent-item" data-play="'+g.id+'"><span>'+g.emoji+'</span><strong>'+g.name+'</strong></button>').join("");
+ $("recentList").innerHTML=list.map(g=>'<button class="recent-item" data-play="'+g.id+'"><span class="recent-thumb"><img src="'+g.image+'" alt=""></span><strong>'+g.name+'</strong></button>').join("");
  $("recentEmpty").style.display=list.length?"none":"block";
 }
+
 function renderCategories(){
  const icons={Sports:"🏆",Puzzle:"🧩",Arcade:"⚡",Runner:"🏃"};
  $("categoryGrid").innerHTML=allCats.map(cat=>{
