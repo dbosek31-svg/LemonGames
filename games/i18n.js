@@ -8135,7 +8135,7 @@
   /*   var GC_SITE = ''; // tracking disabled for Lemon Games            */
   /* Leaving it empty means nothing is loaded and no request is made.     */
   /* ------------------------------------------------------------------ */
-  var GC_SITE = 'https://mashukui.goatcounter.com/count';
+  var GC_SITE = ''; // analytics disabled for Lemon Games
 
   (function analytics() {
     if (!GC_SITE) return;                      /* disabled — load nothing */
