@@ -165,17 +165,15 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
           <button class="btn-secondary" data-page="categories">Explore categories</button>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Your Lemon Games library is ready">
-        <div class="hero-image-shell" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#d9efad30,transparent 48%),linear-gradient(135deg,#284a50,#172c3e);transform:rotate(2deg)">
-          <div style="text-align:center"><div style="font-size:76px">🎮</div><strong style="display:block;font-size:20px;margin-top:12px">Your next game goes here</strong><span style="display:block;color:#c5d2d7;font-size:11px;margin-top:7px">Add it directly through GitHub</span></div>
-        </div>
-        <div class="hero-game-tag"><strong>🍋 Lemon Games library</strong><span>READY FOR GAMES</span></div>
-      </div>
-      <div class="hero-stats"><span class="stat">0 games</span><span class="stat">Ready for your games</span></div>
+      <button class="hero-visual" data-play="snow-rider-3d" aria-label="Open Snow Rider 3D">
+        <div class="hero-image-shell"><img src="./covers/snow-rider-3d.svg" alt="Snow Rider 3D game cover"></div>
+        <div class="hero-game-tag"><strong>🛷 Snow Rider 3D</strong><span>PLAY ↗</span></div>
+      </button>
+      <div class="hero-stats"><span class="stat">1 game</span><span class="stat">Official version</span></div>
     </div>
 
-    <div class="section-head"><div><h2>Your collection</h2><p>Games you add to GitHub will appear here.</p></div><button class="text-link" data-page="games">See all games →</button></div>
-    <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">Your game library is empty. Add your first game by creating <code>games/game-name/index.html</code> in GitHub, then add it to the catalog in the homepage code.</div>
+    <div class="section-head"><div><h2>Featured game</h2><p>Start with the game you just added.</p></div><button class="text-link" data-page="games">See all games →</button></div>
+    <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
 
     <div class="section-head"><div><h2>Browse by category</h2><p>Pick the kind of game you feel like playing.</p></div><button class="text-link" data-page="categories">All categories →</button></div>
     <div class="quick-cats" id="homeCategories"></div>
@@ -185,18 +183,18 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
     <div class="section-head"><div><h2>All games</h2><p>Your selected browser games, all in one collection.</p></div><span class="result-count" id="gameCount">10 games</span></div>
     <div class="toolbar"><div class="filters" id="gameFilters"></div><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
     <div class="grid" id="gameGrid"></div>
-    <div class="empty" id="gameEmpty">Your game library is empty. Add a game from GitHub, then add its details to the homepage catalog.</div>
+    <div class="empty" id="gameEmpty">No games match that search. Try another title or category.</div>
   </section>
 
   <section class="page" id="page-categories">
-    <div class="section-head"><div><h2>Categories</h2><p>Categories will appear automatically when you add games.</p></div></div>
-    <div class="category-grid" id="categoryGrid"></div><div class="empty" id="categoryEmpty" style="display:block">Categories will appear automatically when you add games.</div>
+    <div class="section-head"><div><h2>Categories</h2><p>Choose Racing to find Snow Rider 3D.</p></div></div>
+    <div class="category-grid" id="categoryGrid"></div><div class="empty" id="categoryEmpty" style="display:none">No categories yet.</div>
   </section>
 
   <section class="page" id="page-favorites">
     <div class="section-head"><div><h2>Your favorites</h2><p>Games you save on this device.</p></div><span class="result-count" id="favoriteCount">0 saved</span></div>
     <div class="grid" id="favoriteGrid"></div>
-    <div class="empty" id="favoriteEmpty">No saved games yet. Add games to your library, then save your favorites here.</div>
+    <div class="empty" id="favoriteEmpty">No saved games yet. Tap the ☆ on Snow Rider 3D to save it here.</div>
   </section>
 
   <section class="page" id="page-more">
@@ -222,7 +220,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
     <div class="empty" id="recentEmpty">You haven't opened a game yet.</div>
   </section>
 
-  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>10 games hosted directly on Lemon Games.</span></footer>
+  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>One game · official developer link.</span></footer>
 </main>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -248,7 +246,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 <script>
 (()=>{
 "use strict";
-const games=[];
+const games=[{"id":"snow-rider-3d","name":"Snow Rider 3D","category":"Racing","emoji":"🛷","description":"Race down snowy slopes, dodge obstacles, and collect gifts in the official game.","image":"./covers/snow-rider-3d.svg","url":"https://gamebiz.com/game/snow-rider-3d","external":true}];
 const $=id=>document.getElementById(id);
 const allCats=[...new Set(games.map(g=>g.category))];
 let activeGame=null,activeCategory="All",toastTimer=null,loadTimer=null;
@@ -282,15 +280,18 @@ function setPageNoHash(name){
 
 function card(g){
  const fav=favorites.includes(g.id);
+ const sourceLabel=g.external?"● OFFICIAL GAME":"● HOSTED HERE";
+ const playLabel=g.external?"OPEN ↗":"PLAY ▶";
  return '<article class="game-card">'+
   '<button class="cover" data-play="'+g.id+'" aria-label="Play '+g.name+'">'+
    '<span class="cover-fallback">'+g.emoji+'</span>'+
-   '<img loading="lazy" decoding="async" src="'+g.image+'" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\'">'+
+   '<img loading="lazy" decoding="async" src="'+g.image+'" alt="'+g.name+' thumbnail">'+
    '<span class="cover-emoji">'+g.emoji+'</span></button>'+
   '<button class="fav-btn" data-fav="'+g.id+'" type="button" aria-label="Toggle favorite" aria-pressed="'+fav+'">'+(fav?"★":"☆")+'</button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+g.name+'</h3><span class="pill">'+g.category+'</span></div>'+
-  '<p>'+g.description+'</p><div class="card-bottom"><span class="provider-note">● HOSTED HERE</span><button class="play-btn" data-play="'+g.id+'" type="button">PLAY ▶</button></div></div></article>';
+  '<p>'+g.description+'</p><div class="card-bottom"><span class="provider-note">'+sourceLabel+'</span><button class="play-btn" data-play="'+g.id+'" type="button">'+playLabel+'</button></div></div></article>';
 }
+
 function renderGrid(target,list,empty,countEl){
  $(target).innerHTML=list.map(card).join("");
  if(empty)$(empty).style.display=list.length?"none":"block";
@@ -338,6 +339,14 @@ function renderCategories(){
 }
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
+ if(game.external){
+  recent=[id,...recent.filter(x=>x!==id)].slice(0,8);
+  store("lemon-recent-v3",recent);
+  renderRecent();
+  window.open(game.url,"_blank","noopener,noreferrer");
+  toast("Opened the official game in a new tab.");
+  return;
+ }
  activeGame=game;
  $("playerTitle").textContent=game.emoji+" "+game.name;
  $("openTab").href=game.url;
