@@ -72,3 +72,7 @@ Third-party names, trademarks, and game concepts remain with their respective ow
 ## Additional MIT-licensed strategy game
 
 - **Chess** — adapted from [NullCipherr/Retro-Games-Hub](https://github.com/NullCipherr/Retro-Games-Hub), copyright (c) 2026 NullCipherr, under the MIT License. Google Fonts requests were removed and the game's styles/scripts are hosted locally. See `LICENSES/retro-games-hub-MIT.txt`.
+
+## Embedded gameplay sources
+
+These catalog entries load gameplay from third-party hosts inside minimal Lemon Games launcher pages: Snow Rider 3D (GameDistribution), Crazy Cattle 3D (crazycattle3d.io), Retro Bowl (retrobowl.me), Ragdoll Hit (freetoplayz.github.io), Monkey Mart (ubggo.github.io), Level Devil (GameDistribution), Hills of Steel (kdata1.com), Geometry Dash Spam (geometrydashlitepc.io), Geometry Dash World (geometrydashworld.net), Drive Mad (drivemad.me), Subway Surfers (subwaysurf.io), and Temple Run 2 (archive777.com). The game content, trademarks, and any applicable terms remain with their respective providers. Lemon Games hosts only the minimal launcher pages for these entries.
