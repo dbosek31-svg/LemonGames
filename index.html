@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10140e">
+<meta name="description" content="Lemon Games — free browser games. No downloads, no accounts, just play.">
+<title>Lemon Games — Play something good</title>
+<style>
+:root{--bg:#10140e;--panel:#191f16;--panel2:#20291b;--line:#303b29;--text:#f5f7ed;--muted:#a5b09a;--lime:#c9f36a;--lime2:#a8d943;--radius:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -20%,#26351a 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(16,20,14,.87);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{max-width:1240px;margin:auto;padding:15px 26px;display:flex;align-items:center;gap:25px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.8px;font-size:21px;white-space:nowrap}
+.brand-mark{width:37px;height:37px;border-radius:13px;background:linear-gradient(145deg,#e9ff9b,#a8df43);display:grid;place-items:center;color:#263414;box-shadow:0 7px 22px #a8df4329;font-size:21px;transform:rotate(-8deg)}
+.brand span:last-child em{font-style:normal;color:var(--lime)}
+.navlinks{display:flex;gap:22px;margin-left:12px;color:#c1cbb6;font-size:14px;font-weight:650}
+.navlinks a:hover{color:var(--lime)}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(330px,32vw);padding:11px 14px;border-radius:13px;border:1px solid #34402d;background:#1a2117;color:var(--muted)}
+.search:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px #c9f36a18}
+.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;min-width:0}
+.search input::placeholder{color:#87937d}
+.search-key{font-size:11px;border:1px solid #3e4936;background:#242d20;padding:3px 6px;border-radius:6px}
+main{max-width:1240px;margin:auto;padding:32px 26px 70px}
+.hero{min-height:370px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(105deg,#263b1e 0%,#17251a 52%,#17211b 100%);border:1px solid #405638;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;padding:47px 55px;box-shadow:0 25px 65px #0003}
+.hero:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;right:4%;top:-55%;background:radial-gradient(circle,#c9f36a28,transparent 67%);pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:550px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #81975a66;background:#c9f36a12;color:var(--lime);padding:7px 11px;border-radius:99px;text-transform:uppercase;font-size:11px;font-weight:850;letter-spacing:1.6px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.hero h1{font-size:clamp(39px,5vw,62px);line-height:.99;letter-spacing:-3px;margin:19px 0 16px;max-width:590px}
+.hero h1 span{color:var(--lime)}
+.hero p{color:#becbb3;font-size:16px;line-height:1.65;max-width:440px;margin:0 0 25px}
+.primary{display:inline-flex;align-items:center;gap:11px;background:var(--lime);color:#1a2611;border:0;border-radius:13px;padding:14px 19px;font-weight:900;box-shadow:0 8px 26px #bce75a29;transition:.18s transform,.18s box-shadow}
+.primary:hover{transform:translateY(-3px);box-shadow:0 13px 30px #bce75a40}
+.primary b{font-size:17px}
+.hero-art{position:relative;height:300px;display:grid;place-items:center}
+.mountain{position:absolute;bottom:5px;width:100%;height:230px;clip-path:polygon(0 100%,13% 57%,22% 72%,39% 20%,48% 52%,62% 0,72% 50%,81% 33%,100% 100%);background:linear-gradient(145deg,#c4d5aa,#567943 58%,#263b20)}
+.mountain.back{bottom:26px;transform:scale(.92) translateX(6%);opacity:.42;background:linear-gradient(145deg,#ecf3d5,#617e53)}
+.snowline{position:absolute;bottom:177px;left:23%;width:60%;height:130px;clip-path:polygon(0 100%,28% 8%,42% 48%,60% 0,100% 100%,76% 83%,58% 88%,37% 72%);background:#f1f5df;opacity:.95}
+.snowboarder{position:absolute;z-index:3;font-size:111px;filter:drop-shadow(0 12px 10px #0005);transform:rotate(-18deg) translate(15px,-10px);animation:float 3.1s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-13deg) translate(15px,-21px)}}
+.hero-tag{position:absolute;z-index:4;right:0;bottom:16px;background:#172314e8;border:1px solid #607a4c;border-radius:13px;padding:10px 14px;font-size:12px;color:#d9e8c6;box-shadow:0 9px 25px #0004}
+.hero-tag strong{display:block;color:var(--lime);font-size:14px;margin-bottom:3px}
+.stats{display:flex;gap:25px;margin-top:25px;color:#aeba9f;font-size:12px;font-weight:650}
+.stats span{display:flex;align-items:center;gap:7px}
+.stats b{color:#f4f8ec;font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:43px 0 17px}
+.section-head h2{font-size:25px;letter-spacing:-.8px;margin:0 0 5px}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.count{font-size:12px;color:#b7c2ac;border:1px solid #35402d;border-radius:99px;padding:7px 11px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 22px}
+.filter{background:#1a2117;color:#b7c3ac;border:1px solid #333f2c;border-radius:99px;padding:9px 15px;font-size:12px;font-weight:800;transition:.15s}
+.filter:hover,.filter.active{background:var(--lime);color:#1b2712;border-color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{position:relative;min-width:0;background:var(--panel);border:1px solid #303b29;border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);border-color:#7e9a52;box-shadow:0 15px 33px #0004}
+.cover{height:174px;position:relative;display:grid;place-items:center;overflow:hidden}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#10140e44)}
+.cover .emoji{position:relative;z-index:1;font-size:76px;filter:drop-shadow(0 13px 13px #0005);transition:transform .2s}
+.card:hover .emoji{transform:scale(1.1) rotate(-5deg)}
+.cover.snow{background:radial-gradient(circle at 50% 25%,#e5f8ff 0 2%,transparent 28%),linear-gradient(150deg,#87b5c1,#3b7182 58%,#1d414a)}
+.cover.snow:before{content:"";position:absolute;bottom:-14px;width:120%;height:110px;background:#e8f4ea;clip-path:polygon(0 100%,18% 24%,30% 62%,48% 0,63% 49%,76% 17%,100% 100%)}
+.cover.drift{background:radial-gradient(circle at 50% 35%,#3e7b64,#132e31 62%,#101d21)}
+.cover.drift:before{content:"";position:absolute;width:180px;height:260px;transform:rotate(35deg);border-left:8px dashed #d2e68b;border-right:8px dashed #d2e68b;opacity:.7}
+.cover.sky{background:radial-gradient(circle at 70% 20%,#ffc777,#eb8358 42%,#654276)}
+.cover.sky:before{content:"";position:absolute;bottom:0;width:100%;height:90px;background:#2c2345;clip-path:polygon(0 90%,17% 25%,33% 65%,51% 15%,73% 70%,89% 22%,100% 58%,100% 100%,0 100%)}
+.cover.rabbit{background:linear-gradient(145deg,#a9d8ed,#5e9d98 55%,#325c55)}
+.cover.rabbit:before{content:"";position:absolute;inset:auto -5% -40px;height:120px;background:#80a95e;border-radius:50%}
+.tag{position:absolute;top:12px;left:12px;z-index:3;border-radius:7px;padding:5px 8px;font-size:9px;font-weight:950;letter-spacing:1px;text-transform:uppercase;background:#d2f77b;color:#233515}
+.favorite{position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff4a;background:#10201499;color:white;font-size:17px;backdrop-filter:blur(8px)}
+.favorite.saved{color:#dcff84;background:#253b18}
+.info{padding:15px 15px 16px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.info h3{font-size:16px;margin:0;letter-spacing:-.25px}
+.info p{font-size:12px;line-height:1.5;color:#9eaa93;margin:7px 0 13px;min-height:36px}
+.meta{display:flex;align-items:center;justify-content:space-between;color:#bac5b0;font-size:10px;font-weight:750}
+.play-pill{border-radius:8px;background:#c9f36a;color:#1a2611;padding:7px 10px;font-size:10px;font-weight:950}
+.empty{display:none;padding:40px;border:1px dashed #48563d;border-radius:18px;text-align:center;color:var(--muted);grid-column:1/-1}
+.empty b{display:block;color:var(--text);font-size:18px;margin-bottom:7px}
+.footer{border-top:1px solid #293323;margin-top:60px;padding:23px 0 5px;display:flex;align-items:center;justify-content:space-between;gap:18px;color:#899681;font-size:12px}
+.footer strong{color:#d9e9c5}
+.recent{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:38px 35px}.hero-art{height:260px}}
+@media(max-width:760px){.nav{padding:13px 16px;gap:12px}.navlinks{display:none}.search{width:auto;flex:1}.search-key{display:none}main{padding:20px 16px 50px}.hero{grid-template-columns:1fr;padding:32px 25px 20px;min-height:0}.hero h1{font-size:45px}.hero-art{height:200px;margin-top:5px}.mountain{height:170px}.snowline{bottom:125px}.snowboarder{font-size:83px}.stats{gap:14px;flex-wrap:wrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover{height:140px}.cover .emoji{font-size:62px}.section-head{margin-top:34px}}
+@media(max-width:440px){.brand{font-size:18px}.brand-mark{width:33px;height:33px}.grid{grid-template-columns:1fr}.cover{height:175px}.hero h1{font-size:40px}.footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="./" aria-label="Lemon Games home"><span class="brand-mark">🍋</span><span>Lemon <em>Games</em></span></a>
+    <div class="navlinks"><a href="#games">Games</a><a href="#favorites">Favorites</a></div>
+    <label class="search" aria-label="Search games"><span>⌕</span><input id="search" type="search" placeholder="Search games..." autocomplete="off"><span class="search-key">/</span></label>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i> YOUR NEXT GAME STARTS HERE</div>
+      <h1>Less scrolling.<br><span>More playing.</span></h1>
+      <p>Jump into hand-picked browser games. No downloads, no accounts, no waiting around. Just pick something good and play.</p>
+      <a class="primary" href="games/snowansher/"><b>▶</b> Play SnowAnsher</a>
+      <div class="stats"><span>🎮 <b id="game-count">4</b> games to play</span><span>⚡ Instant browser play</span><span>🍋 Made for fun</span></div>
+    </div>
+    <div class="hero-art" aria-label="Snowy mountain artwork">
+      <div class="mountain back"></div><div class="mountain"></div><div class="snowline"></div>
+      <div class="snowboarder">🏂</div>
+      <div class="hero-tag"><strong>FEATURED GAME</strong>Drop in. Find your line.</div>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="section-head">
+      <div><h2>Pick your game</h2><p>Good games. One click away.</p></div>
+      <span class="count" id="results-count">4 games</span>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="All">All games</button>
+      <button class="filter" data-category="Racing">Racing</button>
+      <button class="filter" data-category="Arcade">Arcade</button>
+      <button class="filter" data-category="Adventure">Adventure</button>
+      <button class="filter" data-category="Sports">Sports</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card" data-title="SnowAnsher" data-category="Sports Racing" data-description="3D snowboarding downhill ramps sleds gifts">
+        <a href="games/snowansher/">
+          <div class="cover snow"><span class="tag">FEATURED</span><span class="emoji">🏂</span></div>
+        </a>
+        <button class="favorite" type="button" aria-label="Save SnowAnsher to favorites" data-id="snowansher">☆</button>
+        <div class="info"><div class="title-row"><h3>SnowAnsher</h3></div><p>Drop into a 3D mountain run. Dodge, jump and collect your way downhill.</p><div class="meta"><span>🏂 SPORTS · 3D</span><a class="play-pill" href="games/snowansher/">PLAY ↗</a></div></div>
+      </article>
+      <article class="card" data-title="Turbo Drift" data-category="Racing" data-description="racing driving traffic highway speed car">
+        <a href="games/turbo-drift/"><div class="cover drift"><span class="tag">NEW</span><span class="emoji">🏎️</span></div></a>
+        <button class="favorite" type="button" aria-label="Save Turbo Drift to favorites" data-id="turbo-drift">☆</button>
+        <div class="info"><div class="title-row"><h3>Turbo Drift</h3></div><p>Find the racing line, weave through traffic and chase a new best.</p><div class="meta"><span>🏁 RACING</span><a class="play-pill" href="games/turbo-drift/">PLAY ↗</a></div></div>
+      </article>
+      <article class="card" data-title="Skybound" data-category="Adventure Arcade" data-description="platformer jump platforms collect gems">
+        <a href="games/skybound/"><div class="cover sky"><span class="tag">ADVENTURE</span><span class="emoji">🧗</span></div></a>
+        <button class="favorite" type="button" aria-label="Save Skybound to favorites" data-id="skybound">☆</button>
+        <div class="info"><div class="title-row"><h3>Skybound</h3></div><p>Leap across floating platforms, collect crystals and reach the exit.</p><div class="meta"><span>✨ PLATFORMER</span><a class="play-pill" href="games/skybound/">PLAY ↗</a></div></div>
+      </article>
+      <article class="card" data-title="Rabbit Run" data-category="Arcade" data-description="endless runner rabbit jump day night leaderboard">
+        <a href="games/rabbit-run/"><div class="cover rabbit"><span class="tag">ARCADE</span><span class="emoji">🐇</span></div></a>
+        <button class="favorite" type="button" aria-label="Save Rabbit Run to favorites" data-id="rabbit-run">☆</button>
+        <div class="info"><div class="title-row"><h3>Rabbit Run</h3></div><p>Keep moving, jump the obstacles and see how long you can last.</p><div class="meta"><span>🐇 ENDLESS RUNNER</span><a class="play-pill" href="games/rabbit-run/">PLAY ↗</a></div></div>
+      </article>
+      <div class="empty" id="empty"><b>No games found</b>Try another search or choose a different category.</div>
+    </div>
+  </section>
+
+  <section class="recent" id="favorites">
+    <div class="section-head"><div><h2>Your favorites</h2><p>Your saved games stay on this device.</p></div></div>
+    <div class="grid" id="favorites-grid"></div>
+  </section>
+  <footer class="footer"><span><strong>🍋 Lemon Games</strong> — a little more fun in your day.</span><span>Free browser games · No downloads needed</span></footer>
+</main>
+<script>
+(() => {
+ const cards=[...document.querySelectorAll('#grid .card')];
+ const search=document.getElementById('search');
+ const filters=[...document.querySelectorAll('.filter')];
+ const empty=document.getElementById('empty');
+ const resultCount=document.getElementById('results-count');
+ let category='All';
+ const safeRead=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}};
+ const saved=new Set(safeRead('lemon-favorites'));
+ const render=()=>{
+  let count=0;
+  cards.forEach(card=>{
+   const matchesText=(card.dataset.title+' '+card.dataset.description).toLowerCase().includes(search.value.trim().toLowerCase());
+   const matchesCategory=category==='All'||card.dataset.category.split(' ').includes(category);
+   const show=matchesText&&matchesCategory;
+   card.style.display=show?'':'none'; if(show) count++;
+  });
+  empty.style.display=count?'none':'block';
+  resultCount.textContent=count+' game'+(count===1?'':'s');
+ };
+ const renderFavorites=()=>{
+  document.querySelectorAll('.favorite').forEach(btn=>{
+   const on=saved.has(btn.dataset.id);btn.classList.toggle('saved',on);btn.textContent=on?'★':'☆';btn.setAttribute('aria-pressed',String(on));
+  });
+  const favoriteCards=cards.filter(c=>saved.has(c.querySelector('.favorite').dataset.id));
+  const section=document.getElementById('favorites');
+  const target=document.getElementById('favorites-grid');
+  target.innerHTML='';
+  favoriteCards.forEach(c=>target.appendChild(c.cloneNode(true)));
+  section.style.display=favoriteCards.length?'block':'none';
+ };
+ filters.forEach(btn=>btn.addEventListener('click',()=>{
+  filters.forEach(b=>b.classList.toggle('active',b===btn));category=btn.dataset.category;render();
+ }));
+ search.addEventListener('input',render);
+ document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}if(e.key==='Escape')search.blur()});
+ document.querySelectorAll('.favorite').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=btn.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);
+  localStorage.setItem('lemon-favorites',JSON.stringify([...saved]));renderFavorites();
+ }));
+ document.getElementById('game-count').textContent=cards.length;
+ render();renderFavorites();
+})();
+</script>
+</body>
+</html>
