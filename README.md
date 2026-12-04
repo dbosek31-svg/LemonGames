@@ -1,29 +1,37 @@
 # Lemon Games 🍋
 
-Lemon Games is a clean browser-game directory. It links to real games on their original publishers and platforms—there are no reuploaded or homemade copies of the games.
+Lemon Games is a small browser-game site where every catalog game is hosted in this repository and opens inside the Lemon Games player. The catalog currently includes 10 games.
 
 ## Open the website
 
-Once GitHub Pages is enabled, the site is:
-
 https://dbosek31-svg.github.io/LemonGames/
 
-## What is included
+## Games included
 
-- 49 game links across racing, runners, sports, skill, casual, and puzzle categories
-- Real game screenshots from the original host pages for featured titles
+- Bowling
+- Crystal Match
+- Gem Match
+- Mini Golf
+- Paddle Pop
+- Rabbit Run
+- Rush Hour
+- Skybound
+- Sokoban
+- Water Sort
+
+## Website features
+
+- A custom illustrated thumbnail for every game
 - Search and category filters
 - Favorites saved on this device
-- Settings for light/dark theme, compact cards, and reduced motion
-- External game links open in a new tab on the actual game host
+- Light and dark themes
+- Compact card and reduced-motion settings
+- A built-in player that loads local game files without sending players to outside game sites
 
-Snow Rider 3D links directly to the official gamebiz page from the original developer, Ashima Prabhakar:
-https://gamebiz.com/game/snow-rider-3d
+## Game credits and licenses
 
-## Publishing
+Six games (Mini Golf, Bowling, Gem Match, Water Sort, Sokoban, and Rush Hour) are included from [mashukui/web-games](https://github.com/mashukui/web-games) under the MIT License. Their creator credits and license are retained in the game files and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The included workflow will deploy the static website after Pages is enabled.
+Crystal Match, Paddle Pop, Rabbit Run, and Skybound are Lemon Games original projects.
 
-## Project license
-
-The MIT license in this repository applies to the Lemon Games website code written for this project. Third-party games and artwork remain owned by their respective creators and are opened on their original sites.
+The MIT license in this repository covers the Lemon Games website code written for this project. Third-party names, trademarks, and artwork remain with their respective owners.
