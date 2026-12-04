@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101722">
+<meta name="theme-color" content="#0b0b0a">
 <meta name="application-name" content="Lemon Games">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -132,28 +132,27 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 .toast{position:fixed;z-index:150;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:10px 14px;border:1px solid #546777;border-radius:11px;background:#1b2b39;color:#f5f7ef;font-size:11px;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-cats{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:20px}.nav{gap:17px}.searchbox{width:175px}}
-@media(max-width:800px){.nav{min-height:68px;padding:10px 14px;gap:10px;flex-wrap:wrap}.brand{font-size:18px}.brand-mark{height:34px;width:34px}.navlinks{order:3;width:100%;overflow:auto}.nav-tab{padding:8px 11px}.nav-right{margin-left:auto}.searchbox{width:min(36vw,190px)}main{padding:18px 14px 45px}.hero{grid-template-columns:1fr;padding:28px 24px 20px}.hero h1{font-size:49px}.hero-visual{width:82%;justify-self:center;margin-top:8px}.hero-stats{right:14px;top:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid,.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recent-list{grid-template-columns:repeat(2,minmax(0,1fr))}.player{padding:4px}.player-panel{width:100%;height:97vh}.player-head{padding:7px}.player-action{padding:7px 8px;font-size:9px}.player-foot{padding:8px}}
-@media(max-width:480px){.nav{gap:8px}.brand{font-size:17px}.nav-right{gap:5px}.searchbox{width:calc(100vw - 170px)}.nav-icon{height:35px;width:35px}.hero{padding:25px 18px 17px}.hero h1{font-size:42px;letter-spacing:-2.6px}.hero-visual{width:100%}.quick-cats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.cover{aspect-ratio:16/8}.category-grid,.more-grid,.recent-list{grid-template-columns:1fr}.section-head h2{font-size:19px}.player-head{align-items:flex-start;gap:6px}.player-head strong{padding-top:7px}.player-actions{gap:4px}.player-action{padding:7px 6px;font-size:8px}.footer{font-size:9px}}
+@media(max-width:800px){.nav{min-height:68px;padding:10px 14px;gap:10px;flex-wrap:wrap}.brand{font-size:18px}.brand-mark{height:34px;width:34px}.navlinks{order:3;width:100%;overflow:auto}.nav-tab{padding:8px 11px}.nav-right{margin-left:auto}.searchbox{width:min(36vw,190px)}main{padding:18px 14px 45px}.hero{grid-template-columns:1fr;padding:28px 24px 20px}.hero h1{font-size:49px}.hero-visual{width:82%;justify-self:center;margin-top:8px}.hero-stats{right:14px;top:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.more-grid,.recent-list{grid-template-columns:repeat(2,minmax(0,1fr))}.player{padding:4px}.player-panel{width:100%;height:97vh}.player-head{padding:7px}.player-action{padding:7px 8px;font-size:9px}.player-foot{padding:8px}}
+@media(max-width:480px){.nav{gap:8px}.brand{font-size:17px}.nav-right{gap:5px}.searchbox{width:calc(100vw - 170px)}.nav-icon{height:35px;width:35px}.hero{padding:25px 18px 17px}.hero h1{font-size:42px;letter-spacing:-2.6px}.hero-visual{width:100%}.quick-cats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.cover{aspect-ratio:16/8}.more-grid,.recent-list{grid-template-columns:1fr}.section-head h2{font-size:19px}.player-head{align-items:flex-start;gap:6px}.player-head strong{padding-top:7px}.player-actions{gap:4px}.player-action{padding:7px 6px;font-size:8px}.footer{font-size:9px}}
 
 /* Nexus-inspired Lemon Games visual refresh */
 :root{
   --bg:#070707;--panel:#0d0d0d;--panel2:#141414;--line:#242424;
-  --text:#f5f5f2;--muted:#888985;--lemon:#d8ff3e;--lemon2:#e8ff83;
-  --mint:#d8ff3e;--blue:#d8ff3e;--shadow:0 28px 80px rgba(0,0,0,.34);
+  --text:#f5f5f2;--muted:#888985;--lemon:#f5d547;--lemon2:#ffea95;
+  --mint:#f5d547;--blue:#f5d547;--shadow:0 28px 80px rgba(0,0,0,.34);
   --display:"Space Grotesk","DM Sans",system-ui,sans-serif;
 }
 body{background:#070707;color:var(--text);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,sans-serif}
 .topbar{position:fixed;inset:0 0 0 auto;width:88px;z-index:80;background:rgba(7,7,9,.96);border-left:1px solid #242424;border-bottom:0;backdrop-filter:blur(14px)}
 .nav{width:88px;height:100%;max-width:none;min-height:0;margin:0;padding:20px 12px 24px;display:flex;flex-direction:column;align-items:center;gap:20px}
 .brand{width:48px;height:48px;display:grid;place-items:center;gap:0;font-size:0;letter-spacing:0}
-.brand-mark{height:48px;width:48px;border-radius:15px;background:linear-gradient(140deg,#efffa3,#d8ff3e);box-shadow:0 10px 34px rgba(216,255,62,.16);font-size:23px}
+.brand-mark{height:48px;width:48px;border-radius:15px;background:linear-gradient(140deg,#fff0a8,#f5d547);box-shadow:0 10px 34px rgba(245,213,71,.16);font-size:23px}
 .brand>span:last-child{display:none}
 .navlinks{display:grid;align-items:center;justify-items:center;gap:11px;width:100%;margin:auto 0}
 .nav-tab{position:relative;width:48px;height:48px;padding:0;display:grid;place-items:center;border:1px solid transparent;border-radius:15px;font-size:0;color:#777;background:transparent}
 .nav-tab::before{font-size:22px;line-height:1;color:currentColor;font-weight:500}
 .nav-tab[data-page="home"]::before{content:"⌂"}
 .nav-tab[data-page="games"]::before{content:"▦"}
-.nav-tab[data-page="categories"]::before{content:"◫"}
 .nav-tab[data-page="favorites"]::before{content:"♡"}
 .nav-tab[data-page="more"]::before{content:"•••";font-size:16px;letter-spacing:1px}
 .nav-tab:hover{color:#f5f5f2;background:#171717}
@@ -167,8 +166,8 @@ body{background:#070707;color:var(--text);font-family:"DM Sans",Inter,ui-sans-se
 .searchbox:focus-within input{width:205px;font-size:12px}
 .nav-icon{width:44px;height:44px;border-radius:14px;background:#101010;border-color:#242424}
 main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px clamp(20px,3vw,52px) 66px}
-.hero{min-height:clamp(420px,45vw,560px);padding:clamp(28px,5.5vw,78px);border:1px solid #272727;border-radius:28px;background:radial-gradient(circle at 73% 45%,rgba(216,255,62,.12),transparent 23%),linear-gradient(132deg,#10110c 0%,#101010 52%,#181914 100%);box-shadow:0 28px 80px rgba(0,0,0,.28)}
-.hero::before{background:radial-gradient(circle,rgba(216,255,62,.09),transparent 69%)}
+.hero{min-height:clamp(420px,45vw,560px);padding:clamp(28px,5.5vw,78px);border:1px solid #272727;border-radius:28px;background:radial-gradient(circle at 73% 45%,rgba(245,213,71,.14),transparent 23%),linear-gradient(132deg,#11100a 0%,#101010 52%,#17150e 100%);box-shadow:0 28px 80px rgba(0,0,0,.28)}
+.hero::before{background:radial-gradient(circle,rgba(245,213,71,.10),transparent 69%)}
 .eyebrow{color:var(--lemon);letter-spacing:.17em}
 .hero h1{font-family:var(--display);font-size:clamp(3.2rem,7vw,6.8rem);line-height:.88;letter-spacing:-.075em;font-weight:600}
 .hero h1 span{color:var(--lemon)}
@@ -186,7 +185,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
 .section-head h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.7rem);letter-spacing:-.055em;font-weight:600}
 .quick-cat,.category-card,.more-card{background:#0d0d0d;border-color:#242424;border-radius:17px}
 .quick-cat:hover,.category-card:hover,.more-card:hover{border-color:#424242}
-.quick-cat .cat-icon,.category-art{background:#d8ff3e12}
+.quick-cat .cat-icon,.category-art{background:#f5d54712}
 .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .game-card{background:#0d0d0d;border:1px solid #242424;border-radius:18px;box-shadow:none}
 .game-card:hover{border-color:#424242;box-shadow:0 18px 50px rgba(0,0,0,.35)}
@@ -195,7 +194,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
 .game-card-body{padding:15px 16px 17px}
 .game-card h3{font:600 16px/1.25 var(--display);letter-spacing:-.025em}
 .game-card p{color:#888985;font-size:11px;line-height:1.6}
-.pill{border-color:#d8ff3e38;background:#d8ff3e10;color:#d8ff3e}
+.pill{border-color:#f5d54738;background:#f5d54710;color:#f5d547}
 .provider-note{color:#a8a8a2;font-size:9px;letter-spacing:.8px}
 .play-btn{border-radius:999px;padding:9px 15px;background:var(--lemon);color:#0b0b08}
 .filter{background:#101010;border-color:#242424;color:#92928d;border-radius:999px}
@@ -241,7 +240,6 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
     <div class="navlinks">
       <button class="nav-tab active" data-page="home">Home</button>
       <button class="nav-tab" data-page="games">Games</button>
-      <button class="nav-tab" data-page="categories">Categories</button>
       <button class="nav-tab" data-page="favorites">Favorites</button>
       <button class="nav-tab" data-page="more">More</button>
     </div>
@@ -258,10 +256,9 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
       <div class="hero-copy">
         <span class="eyebrow">A better place to play</span>
         <h1>Your games.<br><span>One place.</span></h1>
-        <p>Jump into the games you picked, find something by category, and keep your favorites close. No fake ratings or copied game-site pages.</p>
+        <p>Play a growing collection of free browser games, all in one place. Pick a game, jump in, and keep your favorites close.</p>
         <div class="hero-actions">
           <button class="btn-primary" data-page="games">Browse all games <span>→</span></button>
-          <button class="btn-secondary" data-page="categories">Explore categories</button>
         </div>
       </div>
 
@@ -270,20 +267,13 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
     <div class="section-head"><div><h2>Game library</h2><p>New games are being added.</p></div><button class="text-link" data-page="games">See all games →</button></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
 
-    <div class="section-head"><div><h2>Browse by category</h2><p>Pick the kind of game you feel like playing.</p></div><button class="text-link" data-page="categories">All categories →</button></div>
-    <div class="quick-cats" id="homeCategories"></div>
   </section>
 
   <section class="page" id="page-games">
     <div class="section-head"><div><h2>All games</h2><p>Your selected browser games, all in one collection.</p></div><span class="result-count" id="gameCount">0 games</span></div>
-    <div class="toolbar"><div class="filters" id="gameFilters"></div><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
+    <div class="toolbar"><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
     <div class="grid" id="gameGrid"></div>
     <div class="empty" id="gameEmpty">No games match that search. Try another title or category.</div>
-  </section>
-
-  <section class="page" id="page-categories">
-    <div class="section-head"><div><h2>Categories</h2><p>Browse games by category as the collection grows.</p></div></div>
-    <div class="category-grid" id="categoryGrid"></div><div class="empty" id="categoryEmpty" style="display:none">No categories yet.</div>
   </section>
 
   <section class="page" id="page-favorites">
@@ -343,8 +333,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
 "use strict";
 const games=[];
 const $=id=>document.getElementById(id);
-const allCats=[...new Set(games.map(g=>g.category))];
-let activeGame=null,activeCategory="All",toastTimer=null,loadTimer=null;
+let activeGame=null,toastTimer=null,loadTimer=null;
 let favorites=[],recent=[];
 try{const x=JSON.parse(localStorage.getItem("lemon-favorites-v3")||"[]");favorites=Array.isArray(x)?x:[]}catch(_){}
 try{const x=JSON.parse(localStorage.getItem("lemon-recent-v3")||"[]");recent=Array.isArray(x)?x:[]}catch(_){}
@@ -392,27 +381,17 @@ function renderGrid(target,list,empty,countEl){
  if(countEl)$(countEl).textContent=list.length+" games";
 }
 function renderHome(){
- const featured=games.slice(0,4);
- renderGrid("homeFeatured",featured);
- const icons={Sports:"🏆",Puzzle:"🧩",Arcade:"⚡",Runner:"🏃"};
- $("homeCategories").innerHTML=allCats.slice(0,6).map(cat=>{
-  const n=games.filter(g=>g.category===cat).length;
-  return '<button class="quick-cat" data-cat="'+cat+'"><span class="cat-icon">'+(icons[cat]||"🎮")+'</span><span><strong>'+cat+'</strong><small>'+n+' game'+(n===1?"":"s")+'</small></span></button>';
- }).join("");
-}
-function renderFilters(){
- const cats=["All",...allCats];
- $("gameFilters").innerHTML=cats.map(cat=>'<button class="filter '+(cat===activeCategory?"active":"")+'" data-filter="'+cat+'">'+(cat==="All"?"All games":cat)+'</button>').join("");
+ const featured=games.slice(0,8);
+ renderGrid("homeFeatured",featured,"homeEmpty");
 }
 function renderGames(){
  const q=$("globalSearch").value.trim().toLowerCase();
- let list=games.filter(g=>(activeCategory==="All"||g.category===activeCategory)&&(!q||(g.name+" "+g.category+" "+g.description).toLowerCase().includes(q)));
+ let list=games.filter(g=>!q||(g.name+" "+g.category+" "+g.description).toLowerCase().includes(q));
  const sort=$("sortGames")?.value||"featured";
  if(sort==="az")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
  if(sort==="za")list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
  if(sort==="recent")list=[...list].sort((a,b)=>{const ai=recent.indexOf(a.id),bi=recent.indexOf(b.id);return (ai<0?999:ai)-(bi<0?999:bi)});
  renderGrid("gameGrid",list,"gameEmpty","gameCount");
- renderFilters();
 }
 function renderFavorites(){
  const list=games.filter(g=>favorites.includes(g.id));
@@ -425,13 +404,6 @@ function renderRecent(){
  $("recentEmpty").style.display=list.length?"none":"block";
 }
 
-function renderCategories(){
- const icons={Sports:"🏆",Puzzle:"🧩",Arcade:"⚡",Runner:"🏃"};
- $("categoryGrid").innerHTML=allCats.map(cat=>{
-  const n=games.filter(g=>g.category===cat).length;
-  return '<button class="category-card" data-cat="'+cat+'"><span class="category-art">'+(icons[cat]||"🎮")+'</span><span><strong>'+cat+'</strong><small>'+n+' game'+(n===1?"":"s")+' · Browse category →</small></span></button>';
- }).join("");
-}
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
  if(game.external){
@@ -488,12 +460,6 @@ document.addEventListener("click",e=>{
   toast(favorites.includes(id)?"Added to favorites":"Removed from favorites");
   return;
  }
- const cat=e.target.closest("[data-cat]");
- if(cat){
-  activeCategory=cat.dataset.cat;setPage("games");renderGames();return;
- }
- const filter=e.target.closest("[data-filter]");
- if(filter){activeCategory=filter.dataset.filter;renderGames();return;}
  const play=e.target.closest("[data-play]");
  if(play){e.preventDefault();openGame(play.dataset.play);}
 });
@@ -523,7 +489,7 @@ frame.addEventListener("load",()=>{
 });
 $("clearRecent").addEventListener("click",()=>{recent=[];store("lemon-recent-v3",recent);renderRecent();toast("Recently played cleared")});
 
-renderHome();renderCategories();renderFilters();renderGames();renderFavorites();renderRecent();
+renderHome();renderGames();renderFavorites();renderRecent();
 $("sortGames").addEventListener("change",renderGames);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 const first=location.hash.slice(1);if(first&&$("page-"+first))setPageNoHash(first);
