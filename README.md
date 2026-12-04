@@ -1,6 +1,6 @@
 # Lemon Games 🍋
 
-Lemon Games is a small browser-game site where every catalog game is hosted in this repository and opens inside the Lemon Games player. The catalog currently includes 10 games.
+Lemon Games is a small browser-game site where every catalog game is hosted in this repository and opens inside the Lemon Games player. The catalog currently includes 13 game pages.
 
 ## Open the website
 
@@ -10,16 +10,21 @@ The `main` branch is connected to Cloudflare Pages and publishes automatically t
 
 ## Games included
 
-- Bowling
-- Crystal Match
-- Gem Match
-- Mini Golf
-- Paddle Pop
-- Rabbit Run
-- Rush Hour
-- Skybound
-- Sokoban
-- Water Sort
+- Crazy Cattle 3D
+- Disaster Arena
+- Drive Mad
+- Geometry Dash Spam
+- Geometry Dash World
+- Geometry Game
+- Level Devil
+- Monkey Mart
+- Retro Bowl
+- Snow Rider 3D
+- Sprunki
+- Subway Surfers
+- Temple Run 2
+
+The game pages are stored in this repository. Some gameplay is loaded in an embedded frame from a third-party game host, so availability and embedding permissions depend on that provider.
 
 ## Website features
 
