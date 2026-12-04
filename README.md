@@ -1,30 +1,55 @@
 # Lemon Games 🍋
 
-A polished, mobile-friendly browser-game hub. No downloads or accounts required.
+A searchable browser-game portal with 15 playable HTML5 games, custom cover art, category filters, favorites, and a built-in player.
 
-## Games
+## Open and play
 
-- **Skybound** — original platform adventure: explore floating islands and collect crystals.
-- **Crystal Match** — original match-three gem puzzle.
-- **Paddle Pop** — original brick-breaker arcade game.
-- **Rabbit Run** — by [Vivek Naskar](https://github.com/viveknaskar/rabbit-game), included under its MIT license. See `games/rabbit-run/LICENSE`.
+- Homepage: `index.html`
+- Player: `play.html?game=slope`
+- Each game is stored at `games/<game-id>/index.html`.
 
-The original Lemon Games site and games are covered by the root MIT license. Third-party code keeps its own license in its game folder; the root license does not replace those notices.
+Once GitHub Pages is enabled, use:
+
+https://dbosek31-svg.github.io/LemonGames/
+
+Choose any game card. It opens inside Lemon Games with restart and fullscreen controls.
+
+## Included games
+
+1. Slope
+2. Geometry Dash
+3. Run 3
+4. Doodle Jump
+5. Crossy Road
+6. PolyTrack
+7. Helix Jump
+8. Pac-Man
+9. Tetris
+10. Flappy Bird
+11. Slither
+12. Breakout
+13. Stack
+14. Connect Four
+15. Sudoku
+
+These are community-made browser versions from the MIT-licensed [Arcadia project](https://github.com/JeffreyHamilton6399/arcadia), not the official commercial releases of the original games. The original MIT notice is preserved in `third-party/arcadia/LICENSE`.
+
+The Lemon Games homepage, player shell, and cover art are original project files. The root MIT license applies to those files; see third-party notices for included code.
 
 ## Local preview
 
-Open `index.html` in a browser, or run:
+Run a static server from this folder:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+Open http://localhost:8000.
 
-## Publish
+## Publish with GitHub Pages
 
-This repository includes a GitHub Pages workflow at `.github/workflows/pages.yml`. In GitHub, open **Settings → Pages**, choose **GitHub Actions** as the deployment source, then push to `main`.
+Open **Settings → Pages** in this repository and choose **GitHub Actions** as the build and deployment source. The included workflow then publishes the site.
 
-When published, the expected URL is:
+After publishing, the site URL is:
 
 https://dbosek31-svg.github.io/LemonGames/
