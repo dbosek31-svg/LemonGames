@@ -100,12 +100,12 @@ main{max-width:1380px;margin:auto;padding:30px 26px 62px}
 .loading.hidden{display:none}
 .spinner{width:31px;height:31px;border:3px solid #424866;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.player-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid #292d46;background:#111529;color:#aeb4d0;font-size:9px;line-height:1.4}
+.player-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid #292d46;background:#111529;color:#aeb4d0;font-size:9px;line-height:1.4}.player-controls{max-width:55%;color:#ffdc8b;text-align:right;font-weight:750}
 .toast{position:fixed;left:50%;bottom:24px;z-index:150;transform:translate(-50%,14px);opacity:0;pointer-events:none;border:1px solid #53617d;border-radius:10px;background:#1b2338;color:#eff3ff;padding:10px 14px;font-size:11px;transition:all .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}.hero-art{width:100%}}
-@media(max-width:740px){.nav{padding:10px 13px;gap:11px;min-height:62px}.navlinks{display:none}.brand{font-size:18px}.brand-mark{width:33px;height:33px}.search{width:auto;flex:1;padding:9px}.key{display:none}main{padding:20px 13px 42px}.hero{grid-template-columns:1fr;padding:27px 23px 18px;min-height:0}.hero h1{font-size:44px}.hero-art{width:82%;justify-self:center;margin-top:18px}.hero-stats{right:14px;top:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.section-head{margin-top:29px}.player{padding:4px}.player-panel{width:100%;height:97vh;border-radius:10px}.player-head{padding:7px}.player-action{padding:7px 8px;font-size:9px}.player-foot{padding:7px 9px}}
+@media(max-width:740px){.nav{padding:10px 13px;gap:11px;min-height:62px}.navlinks{display:none}.brand{font-size:18px}.brand-mark{width:33px;height:33px}.search{width:auto;flex:1;padding:9px}.key{display:none}main{padding:20px 13px 42px}.hero{grid-template-columns:1fr;padding:27px 23px 18px;min-height:0}.hero h1{font-size:44px}.hero-art{width:82%;justify-self:center;margin-top:18px}.hero-stats{right:14px;top:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.section-head{margin-top:29px}.player{padding:4px}.player-panel{width:100%;height:97vh;border-radius:10px}.player-head{padding:7px}.player-action{padding:7px 8px;font-size:9px}.player-foot{padding:7px 9px;flex-wrap:wrap}.player-controls{width:100%;max-width:none;text-align:left}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.cover{aspect-ratio:16/8}.hero{padding:24px 18px 17px}.hero h1{font-size:39px}.hero-art{width:100%}.player-head{align-items:flex-start;gap:7px}.player-head strong{padding-top:7px}.player-actions{gap:4px}.player-action{font-size:8px;padding:7px 6px}.player-foot{font-size:8px}}
 </style>
 </head>
@@ -173,9 +173,9 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
   </header>
   <div class="player-frame">
    <div class="loading" id="loading"><div class="spinner"></div><span>Loading your game…</span></div>
-   <iframe id="gameFrame" title="Game player" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+   <iframe id="gameFrame" title="Game player" tabindex="0" loading="eager" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  <div class="player-foot"><span id="playerStatus">Game is served directly from Lemon Games.</span><span>ESC to close</span></div>
+  <div class="player-foot"><span id="playerStatus">Game is served directly from Lemon Games.</span><span class="player-controls" id="playerControls"></span><span>ESC to close</span></div>
  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -184,17 +184,18 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 (()=>{
 "use strict";
 const games=[
- {id:"bowling",name:"Bowling",category:"Sports",emoji:"🎳",desc:"Line up your shot and knock down all ten pins.",url:"games/bowling/index.html",image:"https://www.kiloo.com/_next/image?q=75&url=%2Fgames%2Fbowling-alley%2Fscreenshot-3.jpg&w=1920"},
- {id:"crystal-match",name:"Crystal Match",category:"Puzzle",emoji:"💎",desc:"Match glowing crystals and build huge combos.",url:"games/crystal-match/index.html",image:"https://plix.gg/i/img.gamedistribution.com/1e0be8315c8d415aa5f0646f3f3fd577-512x512.jpg?__w=1280"},
- {id:"gem-match",name:"Gem Match",category:"Puzzle",emoji:"💠",desc:"Match gems, clear the board, and beat each level.",url:"games/gem-match/index.html",image:"https://www.hierspielen.com/img/games/screen/33131.jpg"},
- {id:"mini-golf",name:"Mini Golf",category:"Sports",emoji:"⛳",desc:"Put the ball in the hole across nine courses.",url:"games/mini-golf/index.html",image:"https://www.jeux.org/img/games/screen/12616.jpg"},
- {id:"paddle-pop",name:"Paddle Pop",category:"Arcade",emoji:"🏓",desc:"Keep the ball alive and clear every block.",url:"games/paddle-pop/index.html",image:"https://onlinevgames.com/wp-content/uploads/2025/05/Atari-Breakout.webp"},
- {id:"rabbit-run",name:"Rabbit Run",category:"Adventure",emoji:"🐇",desc:"Jump over obstacles and try to beat your best.",url:"games/rabbit-run/index.html",image:"https://ai-s2.infcdn.net/screenshots_siandroid/1/16059/16059126_7.jpg"},
- {id:"rush-hour",name:"Rush Hour",category:"Puzzle",emoji:"🚗",desc:"Slide the traffic out of the way to escape.",url:"games/rush-hour/index.html",image:"https://image.api.playstation.com/vulcan/ap/rnd/202212/0612/Rtwh7MK8DTSi2cXMITM9y5RI.jpg"},
- {id:"skybound",name:"Skybound",category:"Adventure",emoji:"☁️",desc:"Leap between floating islands and find the portal.",url:"games/skybound/index.html",image:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3258470/69397b9bd7318365e99a5a037982d4aa3310e15b/ss_69397b9bd7318365e99a5a037982d4aa3310e15b.1920x1080.jpg?t=1780780337"},
- {id:"sokoban",name:"Sokoban",category:"Puzzle",emoji:"📦",desc:"Push every crate onto its target in 30 levels.",url:"games/sokoban/index.html",image:"https://miro.medium.com/v2/resize%3Afit%3A1400/1%2A8iZnlmjRl7Nl6ldpbyiWbQ.png"},
- {id:"water-sort",name:"Water Sort",category:"Puzzle",emoji:"🧪",desc:"Sort the colored liquids into matching tubes.",url:"games/water-sort/index.html",image:"https://www.gamebass.com/games/images/20220601/water_sort_puzzle_1654069608295.jpg"}
+ {id:"bowling",name:"Bowling",category:"Sports",emoji:"🎳",desc:"Line up your shot and knock down all ten pins.",url:"games/bowling/index.html",image:"https://www.kiloo.com/_next/image?q=75&url=%2Fgames%2Fbowling-alley%2Fscreenshot-3.jpg&w=1920",controls:"Swipe up to roll · drag sideways to aim",readySelector:"#game",readyCanvas:true},
+ {id:"crystal-match",name:"Crystal Match",category:"Puzzle",emoji:"💎",desc:"Match glowing crystals and build huge combos.",url:"games/crystal-match/index.html",image:"https://plix.gg/i/img.gamedistribution.com/1e0be8315c8d415aa5f0646f3f3fd577-512x512.jpg?__w=1280",controls:"Tap a gem, then a neighbor · match 3 or more",readySelector:"#board",readyChildren:64},
+ {id:"gem-match",name:"Gem Match",category:"Puzzle",emoji:"💠",desc:"Match gems, clear the board, and beat each level.",url:"games/gem-match/index.html",image:"https://www.hierspielen.com/img/games/screen/33131.jpg",controls:"Swap neighboring gems · clear groups of 3 or more",readySelector:"#board",readyChildren:64},
+ {id:"mini-golf",name:"Mini Golf",category:"Sports",emoji:"⛳",desc:"Put the ball in the hole across nine courses.",url:"games/mini-golf/index.html",image:"https://www.jeux.org/img/games/screen/12616.jpg",controls:"Drag back from the ball · arrows aim · Space putts",readySelector:"#game",readyCanvas:true},
+ {id:"paddle-pop",name:"Paddle Pop",category:"Arcade",emoji:"🏓",desc:"Keep the ball alive and clear every block.",url:"games/paddle-pop/index.html",image:"https://onlinevgames.com/wp-content/uploads/2025/05/Atari-Breakout.webp",controls:"← → or mouse to move · Space or click to launch",readySelector:"#game",readyCanvas:true},
+ {id:"rabbit-run",name:"Rabbit Run",category:"Adventure",emoji:"🐇",desc:"Jump over obstacles and try to beat your best.",url:"games/rabbit-run/index.html",image:"https://ai-s2.infcdn.net/screenshots_siandroid/1/16059/16059126_7.jpg",controls:"Space or tap to jump · P pause · R restart · M mute",readySelector:"#gameCanvas",readyCanvas:true},
+ {id:"rush-hour",name:"Rush Hour",category:"Puzzle",emoji:"🚗",desc:"Slide the traffic out of the way to escape.",url:"games/rush-hour/index.html",image:"https://image.api.playstation.com/vulcan/ap/rnd/202212/0612/Rtwh7MK8DTSi2cXMITM9y5RI.jpg",controls:"Slide cars along their lanes · free the red car",readySelector:"#cells",readyChildren:36},
+ {id:"skybound",name:"Skybound",category:"Adventure",emoji:"☁️",desc:"Leap between floating islands and find the portal.",url:"games/skybound/index.html",image:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3258470/69397b9bd7318365e99a5a037982d4aa3310e15b/ss_69397b9bd7318365e99a5a037982d4aa3310e15b.1920x1080.jpg?t=1780780337",controls:"← → / A D move · Space or ↑ to jump",readySelector:"#game",readyCanvas:true},
+ {id:"sokoban",name:"Sokoban",category:"Puzzle",emoji:"📦",desc:"Push every crate onto its target in 30 levels.",url:"games/sokoban/index.html",image:"https://miro.medium.com/v2/resize%3Afit%3A1400/1%2A8iZnlmjRl7Nl6ldpbyiWbQ.png",controls:"Arrows or WASD move · U undo · push crates to goals",readySelector:"#board",readyChildren:49},
+ {id:"water-sort",name:"Water Sort",category:"Puzzle",emoji:"🧪",desc:"Sort the colored liquids into matching tubes.",url:"games/water-sort/index.html",image:"https://www.gamebass.com/games/images/20220601/water_sort_puzzle_165829.jpg",controls:"Tap a tube, then another · pour onto the same color or an empty tube",readySelector:"#tubes",readyChildren:5}
 ];
+
 const $=id=>document.getElementById(id);
 const grid=$("grid"),favoriteGrid=$("favoriteGrid"),search=$("search"),player=$("player"),frame=$("gameFrame"),loading=$("loading");
 let category="All",favorites=new Set(),recent=[];
@@ -207,7 +208,7 @@ function gameCard(g){
  return '<article class="card">'+
   '<a class="cover" href="'+g.url+'" data-play="'+g.id+'" aria-label="Play '+g.name+'">'+
    '<span class="cover-fallback">'+g.emoji+'</span>'+
-   '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+g.image+'" alt="'+g.name+' gameplay thumbnail" onerror="this.hidden=true">'+
+   '<img loading="lazy" decoding="async" src="'+g.image+'" alt="'+g.name+' gameplay thumbnail" onerror="this.hidden=true">'+
    '<span class="cover-emoji">'+g.emoji+'</span></a>'+
   '<button class="fav" type="button" data-fav="'+g.id+'" aria-label="Toggle '+g.name+' favorite" aria-pressed="'+isFav+'">'+(isFav?"★":"☆")+'</button>'+
   '<div class="card-body"><div class="card-top"><h3>'+g.name+'</h3><span class="category">'+g.category+'</span></div>'+
@@ -235,6 +236,19 @@ function renderRecent(){
  $("recent").style.display=list.length?"block":"none";
  $("recentList").innerHTML=list.map(g=>'<button class="recent-item" data-play="'+g.id+'"><span>'+g.emoji+'</span><span>'+g.name+'</span></button>').join("");
 }
+function inspectGameReady(game){
+ try{
+  const doc=frame.contentDocument;
+  if(!doc)return {ok:false,message:"The game page is unavailable in this player."};
+  const area=doc.querySelector(game.readySelector||"body");
+  if(!area)return {ok:false,message:"The game area did not appear. Try Restart or Open tab."};
+  const rect=area.getBoundingClientRect();
+  if(rect.width<1||rect.height<1)return {ok:false,message:"The game area has no visible size. Try Restart or Open tab."};
+  if(game.readyCanvas&&(!area.getContext||!area.getContext("2d")))return {ok:false,message:"The game canvas did not initialize. Try Restart or Open tab."};
+  if(game.readyChildren&&area.children.length<game.readyChildren)return {ok:false,message:"The game board did not finish building. Try Restart or Open tab."};
+  return {ok:true};
+ }catch(_){return {ok:false,message:"The game could not be checked. Try Restart or Open tab."};}
+}
 function showToast(message){
  const t=$("toast");t.textContent=message;t.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1900);
@@ -243,7 +257,8 @@ function openGame(id){
  const g=games.find(item=>item.id===id);if(!g)return;
  activeGame=g;
  $("playerTitle").textContent=g.name;
- $("playerStatus").textContent="Loading a game hosted in the Lemon Games repository.";
+ $("playerStatus").textContent="Loading game from Lemon Games…";
+ $("playerControls").textContent=g.controls||"";
  $("openTab").href=g.url;
  loading.classList.remove("hidden");
  player.classList.add("show");
@@ -251,12 +266,12 @@ function openGame(id){
  clearTimeout(loadTimer);
  frame.src=g.url;
  recent=[id,...recent.filter(x=>x!==id)].slice(0,5);
- localStorage.setItem("lemon-recent-v2",JSON.stringify(recent));
+ safeStore("lemon-recent-v2",JSON.stringify(recent));
  renderRecent();
  loadTimer=setTimeout(()=>{
   if(!loading.classList.contains("hidden")){
    loading.classList.add("hidden");
-   $("playerStatus").textContent="This game is taking longer than expected. Use Open tab to try it by itself.";
+   $("playerStatus").textContent="This game is taking longer than expected. Press Restart or Open tab.";
   }
  },10000);
 }
@@ -266,7 +281,7 @@ function closeGame(){
 }
 function toggleFavorite(id){
  if(favorites.has(id))favorites.delete(id);else favorites.add(id);
- localStorage.setItem("lemon-favorites-v2",JSON.stringify([...favorites]));
+ safeStore("lemon-favorites-v2",JSON.stringify([...favorites]));
  render();showToast(favorites.has(id)?"Added to favorites":"Removed from favorites");
 }
 document.addEventListener("click",e=>{
@@ -276,8 +291,16 @@ document.addEventListener("click",e=>{
  if(play){e.preventDefault();openGame(play.dataset.play);}
 });
 frame.addEventListener("load",()=>{
+ if(!activeGame)return;
  loading.classList.add("hidden");clearTimeout(loadTimer);
- $("playerStatus").textContent="Game loaded from Lemon Games. Have fun!";
+ const check=inspectGameReady(activeGame);
+ if(check.ok){
+  $("playerStatus").textContent="Ready to play · loaded from Lemon Games.";
+  try{frame.contentWindow.focus()}catch(_){}
+ }else{
+  $("playerStatus").textContent=check.message;
+  showToast("This game did not finish initializing.");
+ }
 });
 $("close").addEventListener("click",closeGame);
 $("restart").addEventListener("click",()=>{
