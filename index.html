@@ -4,199 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10140e">
-<meta name="description" content="Lemon Games — free browser games. No downloads, no accounts, just play.">
-<title>Lemon Games — Play something good</title>
+<meta name="description" content="Lemon Games — 15 free browser games. Search, pick a game, and play.">
+<title>Lemon Games — Play free browser games</title>
 <style>
-:root{--bg:#10140e;--panel:#191f16;--panel2:#20291b;--line:#303b29;--text:#f5f7ed;--muted:#a5b09a;--lime:#c9f36a;--lime2:#a8d943;--radius:20px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 80% -20%,#26351a 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(16,20,14,.87);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
-.nav{max-width:1240px;margin:auto;padding:15px 26px;display:flex;align-items:center;gap:25px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.8px;font-size:21px;white-space:nowrap}
-.brand-mark{width:37px;height:37px;border-radius:13px;background:linear-gradient(145deg,#e9ff9b,#a8df43);display:grid;place-items:center;color:#263414;box-shadow:0 7px 22px #a8df4329;font-size:21px;transform:rotate(-8deg)}
-.brand span:last-child em{font-style:normal;color:var(--lime)}
-.navlinks{display:flex;gap:22px;margin-left:12px;color:#c1cbb6;font-size:14px;font-weight:650}
-.navlinks a:hover{color:var(--lime)}
-.search{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(330px,32vw);padding:11px 14px;border-radius:13px;border:1px solid #34402d;background:#1a2117;color:var(--muted)}
+:root{--bg:#10140e;--panel:#191f16;--panel2:#20291b;--line:#303b29;--text:#f5f7ed;--muted:#a5b09a;--lime:#c9f36a;--lime2:#a8d943}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 83% -12%,#28391e 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(16,20,14,.9);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.nav{width:min(1320px,100%);height:68px;margin:auto;padding:0 26px;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.8px;font-weight:950;white-space:nowrap}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#edffa2,#a7de43);display:grid;place-items:center;font-size:20px;color:#273512;box-shadow:0 5px 18px #bfe95b26}
+.brand em{font-style:normal;color:var(--lime)}
+.links{display:flex;gap:22px;color:#c0cbb5;font-size:13px;font-weight:750}
+.links a:hover{color:var(--lime)}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(340px,33vw);padding:11px 14px;border:1px solid #35412e;border-radius:12px;background:#1a2117;color:#aab59e}
 .search:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px #c9f36a18}
-.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;min-width:0}
-.search input::placeholder{color:#87937d}
-.search-key{font-size:11px;border:1px solid #3e4936;background:#242d20;padding:3px 6px;border-radius:6px}
-main{max-width:1240px;margin:auto;padding:32px 26px 70px}
-.hero{min-height:370px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(105deg,#263b1e 0%,#17251a 52%,#17211b 100%);border:1px solid #405638;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;padding:47px 55px;box-shadow:0 25px 65px #0003}
-.hero:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;right:4%;top:-55%;background:radial-gradient(circle,#c9f36a28,transparent 67%);pointer-events:none}
+.search svg{width:17px;height:17px;flex:none}
+.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;min-width:0;font-size:13px}
+.search input::placeholder{color:#899582}
+.shortcut{font-size:10px;border:1px solid #3e4936;background:#242d20;padding:3px 6px;border-radius:6px}
+main{width:min(1320px,100%);margin:auto;padding:30px 26px 64px}
+.hero{position:relative;overflow:hidden;min-height:350px;border:1px solid #435637;border-radius:25px;background:linear-gradient(108deg,#28391f 0%,#1c2919 51%,#142018 100%);display:grid;grid-template-columns:1.03fr .97fr;align-items:center;padding:42px 48px;box-shadow:0 22px 70px #0003}
+.hero:before{content:"";position:absolute;right:-100px;top:-260px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#c9f36a2c,transparent 67%)}
 .hero-copy{position:relative;z-index:2;max-width:550px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #81975a66;background:#c9f36a12;color:var(--lime);padding:7px 11px;border-radius:99px;text-transform:uppercase;font-size:11px;font-weight:850;letter-spacing:1.6px}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
-.hero h1{font-size:clamp(39px,5vw,62px);line-height:.99;letter-spacing:-3px;margin:19px 0 16px;max-width:590px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #a4c76b77;background:#d7f77a13;color:#e1f8a3;padding:7px 11px;border-radius:99px;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;font-weight:900}
+.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 9px var(--lime)}
+.hero h1{font-size:clamp(42px,5.3vw,67px);letter-spacing:-3.6px;line-height:.97;margin:18px 0 15px}
 .hero h1 span{color:var(--lime)}
-.hero p{color:#becbb3;font-size:16px;line-height:1.65;max-width:440px;margin:0 0 25px}
-.primary{display:inline-flex;align-items:center;gap:11px;background:var(--lime);color:#1a2611;border:0;border-radius:13px;padding:14px 19px;font-weight:900;box-shadow:0 8px 26px #bce75a29;transition:.18s transform,.18s box-shadow}
-.primary:hover{transform:translateY(-3px);box-shadow:0 13px 30px #bce75a40}
-.primary b{font-size:17px}
-.hero-art{position:relative;height:300px;display:grid;place-items:center}
-.crystal-orb{font-size:150px;z-index:2;filter:drop-shadow(0 18px 28px #0007);animation:float 3.1s ease-in-out infinite}
-.crystal-small{position:absolute;color:#e7ff9d;text-shadow:0 0 24px #dbff78;font-size:58px}
-.crystal-small.one{top:18%;left:14%;transform:rotate(-14deg)}.crystal-small.two{right:13%;bottom:20%;font-size:78px;color:#c8dcff}
-@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
-.hero-tag{position:absolute;z-index:4;right:0;bottom:16px;background:#172314e8;border:1px solid #607a4c;border-radius:13px;padding:10px 14px;font-size:12px;color:#d9e8c6;box-shadow:0 9px 25px #0004}
-.hero-tag strong{display:block;color:var(--lime);font-size:14px;margin-bottom:3px}
-.stats{display:flex;gap:25px;margin-top:25px;color:#aeba9f;font-size:12px;font-weight:650}
-.stats span{display:flex;align-items:center;gap:7px}
-.stats b{color:#f4f8ec;font-size:13px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:43px 0 17px}
-.section-head h2{font-size:25px;letter-spacing:-.8px;margin:0 0 5px}
-.section-head p{margin:0;color:var(--muted);font-size:13px}
-.count{font-size:12px;color:#b7c2ac;border:1px solid #35402d;border-radius:99px;padding:7px 11px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 22px}
-.filter{background:#1a2117;color:#b7c3ac;border:1px solid #333f2c;border-radius:99px;padding:9px 15px;font-size:12px;font-weight:800;transition:.15s}
-.filter:hover,.filter.active{background:var(--lime);color:#1b2712;border-color:var(--lime)}
+.hero p{color:#c2ccb8;font-size:15px;line-height:1.7;max-width:445px;margin:0 0 22px}
+.hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.primary,.secondary{display:inline-flex;align-items:center;gap:9px;padding:13px 17px;border-radius:11px;font-size:12px;font-weight:950;transition:transform .18s,background .18s}
+.primary{background:var(--lime);color:#1e2a12;box-shadow:0 8px 22px #c9f36a29}
+.primary:hover{transform:translateY(-3px);background:#e0ff8a}
+.secondary{background:#17221666;color:#e5eddb;border:1px solid #81986b88}
+.secondary:hover{border-color:var(--lime);color:var(--lime)}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;color:#b5c0aa;font-size:11px;font-weight:700}
+.hero-stats b{color:#f4f8ed}
+.hero-art{height:280px;position:relative;display:grid;place-items:center}
+.hero-art img{position:absolute;object-fit:cover;border:2px solid #ecffd04d;border-radius:16px;box-shadow:0 18px 44px #0007}
+.hero-art .one{width:51%;height:88%;right:4%;top:4%;transform:rotate(5deg)}
+.hero-art .two{width:42%;height:59%;left:1%;bottom:0;z-index:2;transform:rotate(-8deg)}
+.hero-art .three{width:38%;height:50%;left:34%;top:2%;transform:rotate(1deg)}
+.hero-sticker{position:absolute;z-index:4;right:0;bottom:5%;padding:10px 13px;border-radius:11px;background:#111b13eF;border:1px solid #617c48;color:#d7e5cc;font-size:10px;box-shadow:0 8px 25px #0005}
+.hero-sticker strong{display:block;color:var(--lime);font-size:12px;margin-bottom:3px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:42px 0 16px}
+.section-head h2{font-size:24px;letter-spacing:-.8px;margin:0 0 4px}
+.section-head p{margin:0;color:var(--muted);font-size:12px}
+.count{border:1px solid #35402d;border-radius:99px;padding:7px 11px;color:#b7c2ac;font-size:11px;white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 20px}
+.filter{background:#1a2117;color:#b7c3ac;border:1px solid #333f2c;border-radius:99px;padding:9px 14px;font-size:11px;font-weight:850;transition:.15s}
+.filter:hover{border-color:#8fa75a;color:#f4f8ee}
+.filter.active{background:var(--lime);color:#1b2712;border-color:var(--lime)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
-.card{position:relative;min-width:0;background:var(--panel);border:1px solid #303b29;border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
-.card:hover{transform:translateY(-5px);border-color:#7e9a52;box-shadow:0 15px 33px #0004}
-.cover{height:174px;position:relative;display:grid;place-items:center;overflow:hidden}
-.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#10140e44)}
-.cover .emoji{position:relative;z-index:1;font-size:76px;filter:drop-shadow(0 13px 13px #0005);transition:transform .2s}
-.card:hover .emoji{transform:scale(1.1) rotate(-5deg)}
-.cover.snow{background:radial-gradient(circle at 50% 25%,#e5f8ff 0 2%,transparent 28%),linear-gradient(150deg,#87b5c1,#3b7182 58%,#1d414a)}
-.cover.snow:before{content:"";position:absolute;bottom:-14px;width:120%;height:110px;background:#e8f4ea;clip-path:polygon(0 100%,18% 24%,30% 62%,48% 0,63% 49%,76% 17%,100% 100%)}
-.cover.drift{background:radial-gradient(circle at 50% 35%,#3e7b64,#132e31 62%,#101d21)}
-.cover.drift:before{content:"";position:absolute;width:180px;height:260px;transform:rotate(35deg);border-left:8px dashed #d2e68b;border-right:8px dashed #d2e68b;opacity:.7}
-.cover.sky{background:radial-gradient(circle at 70% 20%,#ffc777,#eb8358 42%,#654276)}
-.cover.sky:before{content:"";position:absolute;bottom:0;width:100%;height:90px;background:#2c2345;clip-path:polygon(0 90%,17% 25%,33% 65%,51% 15%,73% 70%,89% 22%,100% 58%,100% 100%,0 100%)}
-.cover.rabbit{background:linear-gradient(145deg,#a9d8ed,#5e9d98 55%,#325c55)}
-.cover.bricks{background:radial-gradient(circle at 48% 34%,#3a6592,#14233b 65%,#0d1729)}
-.cover.gems{background:radial-gradient(circle at 50% 32%,#8d70c9,#40316c 55%,#221c3c)}
-.cover.rabbit:before{content:"";position:absolute;inset:auto -5% -40px;height:120px;background:#80a95e;border-radius:50%}
-.tag{position:absolute;top:12px;left:12px;z-index:3;border-radius:7px;padding:5px 8px;font-size:9px;font-weight:950;letter-spacing:1px;text-transform:uppercase;background:#d2f77b;color:#233515}
-.favorite{position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff4a;background:#10201499;color:white;font-size:17px;backdrop-filter:blur(8px)}
-.favorite.saved{color:#dcff84;background:#253b18}
-.info{padding:15px 15px 16px}
-.title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.info h3{font-size:16px;margin:0;letter-spacing:-.25px}
-.info p{font-size:12px;line-height:1.5;color:#9eaa93;margin:7px 0 13px;min-height:36px}
-.meta{display:flex;align-items:center;justify-content:space-between;color:#bac5b0;font-size:10px;font-weight:750}
-.play-pill{border-radius:8px;background:#c9f36a;color:#1a2611;padding:7px 10px;font-size:10px;font-weight:950}
-.empty{display:none;padding:40px;border:1px dashed #48563d;border-radius:18px;text-align:center;color:var(--muted);grid-column:1/-1}
-.empty b{display:block;color:var(--text);font-size:18px;margin-bottom:7px}
-.footer{border-top:1px solid #293323;margin-top:60px;padding:23px 0 5px;display:flex;align-items:center;justify-content:space-between;gap:18px;color:#899681;font-size:12px}
+.card{position:relative;min-width:0;background:var(--panel);border:1px solid #303b29;border-radius:16px;overflow:hidden;transition:transform .19s,border-color .19s,box-shadow .19s}
+.card:hover{transform:translateY(-5px);border-color:#7e9a52;box-shadow:0 16px 34px #0005}
+.card-link{display:block}
+.cover{position:relative;display:block;aspect-ratio:1.48/1;overflow:hidden;background:#202b20}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover .cover img{transform:scale(1.045)}
+.cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,#0c110be8)}
+.pill{position:absolute;z-index:2;left:11px;top:11px;padding:5px 8px;border-radius:7px;background:#10150edb;border:1px solid #ffffff38;font-size:9px;font-weight:950;letter-spacing:.8px;text-transform:uppercase;color:#f1f5ea}
+.pill:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:6px;vertical-align:1px}
+.cover-title{position:absolute;z-index:2;left:13px;right:12px;bottom:12px;font-size:17px;line-height:1.05;letter-spacing:-.4px;font-weight:950;text-shadow:0 2px 12px #000c}
+.save{position:absolute;top:9px;right:9px;z-index:4;width:33px;height:33px;border-radius:50%;border:1px solid #ffffff55;background:#10150ed9;color:#fff;font-size:17px;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.save.saved{color:var(--lime);border-color:#d7f77a99}
+.info{padding:12px 13px 14px}
+.info h3{font-size:14px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.15px}
+.info p{color:#9eaa93;font-size:11px;line-height:1.5;min-height:33px;margin:6px 0 10px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.category{font-size:9px;letter-spacing:.7px;font-weight:900;color:#aebaa3;text-transform:uppercase}
+.play{display:inline-flex;align-items:center;gap:6px;background:#c9f36a;color:#1c2811;border-radius:7px;padding:7px 10px;font-size:10px;font-weight:950}
+.play:hover{background:#e0ff8a}
+.play svg{width:12px;height:12px}
+.empty{display:none;grid-column:1/-1;border:1px dashed #4b5940;border-radius:15px;padding:36px;text-align:center;color:var(--muted);font-size:12px}
+.saved-section{display:none}
+.notice{display:flex;gap:10px;align-items:flex-start;margin-top:26px;padding:13px 15px;border:1px solid #303b29;border-radius:12px;background:#191f16;color:#a3ae98;font-size:10px;line-height:1.6}
+.notice strong{color:#dae8cd}
+.footer{border-top:1px solid #293323;margin-top:49px;padding:21px 0 4px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#899681;font-size:10px}
 .footer strong{color:#d9e9c5}
-.recent{display:none}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:38px 35px}.hero-art{height:260px}}
-@media(max-width:760px){.nav{padding:13px 16px;gap:12px}.navlinks{display:none}.search{width:auto;flex:1}.search-key{display:none}main{padding:20px 16px 50px}.hero{grid-template-columns:1fr;padding:32px 25px 20px;min-height:0}.hero h1{font-size:45px}.hero-art{height:200px;margin-top:5px}.mountain{height:170px}.snowline{bottom:125px}.snowboarder{font-size:83px}.stats{gap:14px;flex-wrap:wrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover{height:140px}.cover .emoji{font-size:62px}.section-head{margin-top:34px}}
-@media(max-width:440px){.brand{font-size:18px}.brand-mark{width:33px;height:33px}.grid{grid-template-columns:1fr}.cover{height:175px}.hero h1{font-size:40px}.footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:35px 34px}}
+@media(max-width:740px){.nav{height:62px;padding:0 15px;gap:13px}.links{display:none}.search{width:auto;flex:1}.shortcut{display:none}main{padding:20px 15px 50px}.hero{grid-template-columns:1fr;padding:29px 23px 17px;min-height:0}.hero h1{font-size:45px}.hero-art{height:205px;margin-top:8px}.hero-art .one{height:86%}.hero-stats{gap:13px}.section-head{margin-top:33px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cover-title{font-size:14px}.info{padding:10px}.info h3{font-size:12px}.info p{font-size:10px;min-height:43px}.category{font-size:8px}.play{font-size:9px;padding:6px 8px}}
+@media(max-width:430px){.brand{font-size:17px}.brand-mark{height:32px;width:32px}.hero h1{font-size:39px}.grid{grid-template-columns:1fr}.cover{aspect-ratio:1.65/1}.cover-title{font-size:17px}.info p{min-height:0}.footer{flex-direction:column}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <nav class="nav">
-    <a class="brand" href="./" aria-label="Lemon Games home"><span class="brand-mark">🍋</span><span>Lemon <em>Games</em></span></a>
-    <div class="navlinks"><a href="#games">Games</a><a href="#favorites">Favorites</a></div>
-    <label class="search" aria-label="Search games"><span>⌕</span><input id="search" type="search" placeholder="Search games..." autocomplete="off"><span class="search-key">/</span></label>
-  </nav>
+<nav class="nav">
+<a class="brand" href="./"><span class="brand-mark">🍋</span><span>Lemon <em>Games</em></span></a>
+<div class="links"><a href="#games">All games</a><a href="#saved">Favorites</a></div>
+<label class="search" aria-label="Search games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search 15 games..." autocomplete="off"><span class="shortcut">/</span></label>
+</nav>
 </header>
 <main>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow"><i></i> YOUR NEXT GAME STARTS HERE</div>
-      <h1>Less scrolling.<br><span>More playing.</span></h1>
-      <p>Jump into hand-picked browser games. No downloads, no accounts, no waiting around. Just pick something good and play.</p>
-      <a class="primary" href="games/skybound/"><b>▶</b> Play Skybound</a>
-      <div class="stats"><span>🎮 <b id="game-count">4</b> games to play</span><span>⚡ Instant browser play</span><span>🍋 Made for fun</span></div>
-    </div>
-    <div class="hero-art" aria-label="Floating crystal artwork"><div class="crystal-orb">💎</div><div class="crystal-small one">✦</div><div class="crystal-small two">✧</div><div class="hero-tag"><strong>FEATURED GAME</strong>Find your next favorite.</div></div>
-  </section>
-
-  <section id="games">
-    <div class="section-head">
-      <div><h2>Pick your game</h2><p>Good games. One click away.</p></div>
-      <span class="count" id="results-count">4 games</span>
-    </div>
-    <div class="filters" id="filters">
-      <button class="filter active" data-category="All">All games</button>
-      <button class="filter" data-category="Puzzle">Puzzle</button>
-      <button class="filter" data-category="Arcade">Arcade</button>
-      <button class="filter" data-category="Adventure">Adventure</button>
-      <button class="filter" data-category="Classic">Classic</button>
-    </div>
-    <div class="grid" id="grid">
-      <article class="card" data-title="Paddle Pop" data-category="Classic Arcade" data-description="brick breaker arcade paddle ball reflex">
-        <a href="games/paddle-pop/"><div class="cover bricks"><span class="tag">CLASSIC</span><span class="emoji">🟣</span></div></a>
-        <button class="favorite" type="button" aria-label="Save Paddle Pop to favorites" data-id="paddle-pop">☆</button>
-        <div class="info"><div class="title-row"><h3>Paddle Pop</h3></div><p>Keep the ball bouncing and clear the glowing blocks before you run out of lives.</p><div class="meta"><span>🟣 BRICK BREAKER</span><a class="play-pill" href="games/paddle-pop/">PLAY ↗</a></div></div>
-      </article>
-      <article class="card" data-title="Crystal Match" data-category="Puzzle" data-description="match three jewel gems combo score puzzle">
-        <a href="games/crystal-match/"><div class="cover gems"><span class="tag">NEW</span><span class="emoji">💎</span></div></a>
-        <button class="favorite" type="button" aria-label="Save Crystal Match to favorites" data-id="crystal-match">☆</button>
-        <div class="info"><div class="title-row"><h3>Crystal Match</h3></div><p>Swap glowing gems, make matches and stack up huge combo scores.</p><div class="meta"><span>💎 PUZZLE</span><a class="play-pill" href="games/crystal-match/">PLAY ↗</a></div></div>
-      </article>
-      <article class="card" data-title="Skybound" data-category="Adventure Arcade" data-description="platformer jump platforms collect gems">
-        <a href="games/skybound/"><div class="cover sky"><span class="tag">ADVENTURE</span><span class="emoji">🧗</span></div></a>
-        <button class="favorite" type="button" aria-label="Save Skybound to favorites" data-id="skybound">☆</button>
-        <div class="info"><div class="title-row"><h3>Skybound</h3></div><p>Leap across floating platforms, collect crystals and reach the exit.</p><div class="meta"><span>✨ PLATFORMER</span><a class="play-pill" href="games/skybound/">PLAY ↗</a></div></div>
-      </article>
-      <article class="card" data-title="Rabbit Run" data-category="Arcade" data-description="endless runner rabbit jump day night leaderboard">
-        <a href="games/rabbit-run/"><div class="cover rabbit"><span class="tag">ARCADE</span><span class="emoji">🐇</span></div></a>
-        <button class="favorite" type="button" aria-label="Save Rabbit Run to favorites" data-id="rabbit-run">☆</button>
-        <div class="info"><div class="title-row"><h3>Rabbit Run</h3></div><p>Keep moving, jump the obstacles and see how long you can last.</p><div class="meta"><span>🐇 ENDLESS RUNNER</span><a class="play-pill" href="games/rabbit-run/">PLAY ↗</a></div></div>
-      </article>
-      <div class="empty" id="empty"><b>No games found</b>Try another search or choose a different category.</div>
-    </div>
-  </section>
-
-  <section class="recent" id="favorites">
-    <div class="section-head"><div><h2>Your favorites</h2><p>Your saved games stay on this device.</p></div></div>
-    <div class="grid" id="favorites-grid"></div>
-  </section>
-  <footer class="footer"><span><strong>🍋 Lemon Games</strong> — a little more fun in your day.</span><span>Free browser games · No downloads needed</span></footer>
+<section class="hero">
+<div class="hero-copy">
+<div class="kicker">15 games. One place. Just play.</div>
+<h1>Your next game<br><span>starts here.</span></h1>
+<p>Race, jump, dodge, solve puzzles and beat your high score. Pick a game and play right here on Lemon Games.</p>
+<div class="hero-actions"><a class="primary" href="#games">Browse all games ↘</a><a class="secondary" href="https://github.com/dbosek31-svg/LemonGames">View project ↗</a></div>
+<div class="hero-stats"><span>🎮 <b>15</b> games</span><span>⚡ Instant browser play</span><span>⭐ Save favorites</span></div>
+</div>
+<div class="hero-art" aria-label="Featured game artwork">
+<img class="one" src="covers/slope.svg" alt="Slope game artwork">
+<img class="two" src="covers/crossyroad.svg" alt="Crossy Road game artwork">
+<img class="three" src="covers/geometrydash.svg" alt="Geometry Dash game artwork">
+<div class="hero-sticker"><strong>LEMON ARCADE</strong>Choose a game. Jump straight in.</div>
+</div>
+</section>
+<section id="games">
+<div class="section-head"><div><h2>Choose your game</h2><p>15 playable games, with more to come.</p></div><span class="count" id="count">15 games</span></div>
+<div class="filters" id="filters">
+<button class="filter active" data-category="All">All games</button>
+<button class="filter" data-category="Arcade">Arcade</button>
+<button class="filter" data-category="Runner">Runners</button>
+<button class="filter" data-category="Racing">Racing</button>
+<button class="filter" data-category="Puzzle">Puzzle</button>
+<button class="filter" data-category="Classic">Classic</button>
+<button class="filter" data-category="Board">Board</button>
+</div>
+<div class="grid" id="grid">
+<article class="card" data-id="slope" data-title="Slope" data-category="Runner" data-description="neon ball endless runner speed">
+<a class="card-link" href="play.html?game=slope"><div class="cover"><img loading="lazy" src="covers/slope.svg" alt="Slope cover"><span class="pill">TRENDING</span><span class="cover-title">Slope</span></div><div class="info"><h3>Slope</h3><p>Keep the ball on the track as the speed ramps up.</p><div class="card-bottom"><span class="category">ENDLESS RUNNER</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="slope" aria-label="Save Slope">☆</button>
+</article>
+<article class="card" data-id="geometrydash" data-title="Geometry Dash" data-category="Arcade" data-description="rhythm jump spikes platform">
+<a class="card-link" href="play.html?game=geometrydash"><div class="cover"><img loading="lazy" src="covers/geometrydash.svg" alt="Geometry Dash cover"><span class="pill">CHALLENGE</span><span class="cover-title">Geometry Dash</span></div><div class="info"><h3>Geometry Dash</h3><p>Time your jumps and make it past the spikes.</p><div class="card-bottom"><span class="category">RHYTHM ARCADE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="geometrydash" aria-label="Save Geometry Dash">☆</button>
+</article>
+<article class="card" data-id="run3" data-title="Run 3" data-category="Runner" data-description="space runner tunnels gravity">
+<a class="card-link" href="play.html?game=run3"><div class="cover"><img loading="lazy" src="covers/run3.svg" alt="Run 3 cover"><span class="pill">SPACE</span><span class="cover-title">Run 3</span></div><div class="info"><h3>Run 3</h3><p>Run through space tunnels and leap across gaps.</p><div class="card-bottom"><span class="category">ENDLESS RUNNER</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="run3" aria-label="Save Run 3">☆</button>
+</article>
+<article class="card" data-id="doodlejump" data-title="Doodle Jump" data-category="Arcade" data-description="jump bounce platform high score">
+<a class="card-link" href="play.html?game=doodlejump"><div class="cover"><img loading="lazy" src="covers/doodlejump.svg" alt="Doodle Jump cover"><span class="pill">ARCADE</span><span class="cover-title">Doodle Jump</span></div><div class="info"><h3>Doodle Jump</h3><p>Keep bouncing from platform to platform.</p><div class="card-bottom"><span class="category">PLATFORMER</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="doodlejump" aria-label="Save Doodle Jump">☆</button>
+</article>
+<article class="card" data-id="crossyroad" data-title="Crossy Road" data-category="Arcade" data-description="hop traffic road river endless">
+<a class="card-link" href="play.html?game=crossyroad"><div class="cover"><img loading="lazy" src="covers/crossyroad.svg" alt="Crossy Road cover"><span class="pill">CLASSIC</span><span class="cover-title">Crossy Road</span></div><div class="info"><h3>Crossy Road</h3><p>Hop across roads, rivers and railways.</p><div class="card-bottom"><span class="category">ARCADE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="crossyroad" aria-label="Save Crossy Road">☆</button>
+</article>
+<article class="card" data-id="polytrack" data-title="PolyTrack" data-category="Racing" data-description="cars race tracks laps">
+<a class="card-link" href="play.html?game=polytrack"><div class="cover"><img loading="lazy" src="covers/polytrack.svg" alt="PolyTrack cover"><span class="pill">RACING</span><span class="cover-title">PolyTrack</span></div><div class="info"><h3>PolyTrack</h3><p>Race around the track and beat your time.</p><div class="card-bottom"><span class="category">RACING</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="polytrack" aria-label="Save PolyTrack">☆</button>
+</article>
+<article class="card" data-id="helix" data-title="Helix Jump" data-category="Arcade" data-description="ball tower falling rotate">
+<a class="card-link" href="play.html?game=helix"><div class="cover"><img loading="lazy" src="covers/helix.svg" alt="Helix Jump cover"><span class="pill">ARCADE</span><span class="cover-title">Helix Jump</span></div><div class="info"><h3>Helix Jump</h3><p>Guide the ball down through the spinning tower.</p><div class="card-bottom"><span class="category">ARCADE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="helix" aria-label="Save Helix Jump">☆</button>
+</article>
+<article class="card" data-id="pacman" data-title="Pac-Man" data-category="Classic" data-description="maze ghosts pellets retro">
+<a class="card-link" href="play.html?game=pacman"><div class="cover"><img loading="lazy" src="covers/pacman.svg" alt="Pac-Man cover"><span class="pill">RETRO</span><span class="cover-title">Pac-Man</span></div><div class="info"><h3>Pac-Man</h3><p>Clear the maze while avoiding the ghosts.</p><div class="card-bottom"><span class="category">CLASSIC</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="pacman" aria-label="Save Pac-Man">☆</button>
+</article>
+<article class="card" data-id="tetris" data-title="Tetris" data-category="Puzzle" data-description="falling blocks line clear puzzle">
+<a class="card-link" href="play.html?game=tetris"><div class="cover"><img loading="lazy" src="covers/tetris.svg" alt="Tetris cover"><span class="pill">PUZZLE</span><span class="cover-title">Tetris</span></div><div class="info"><h3>Tetris</h3><p>Fit the falling blocks together and clear lines.</p><div class="card-bottom"><span class="category">PUZZLE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="tetris" aria-label="Save Tetris">☆</button>
+</article>
+<article class="card" data-id="flappy" data-title="Flappy Bird" data-category="Arcade" data-description="bird fly pipes tap">
+<a class="card-link" href="play.html?game=flappy"><div class="cover"><img loading="lazy" src="covers/flappy.svg" alt="Flappy Bird cover"><span class="pill">ARCADE</span><span class="cover-title">Flappy Bird</span></div><div class="info"><h3>Flappy Bird</h3><p>Tap to flap through the pipes without crashing.</p><div class="card-bottom"><span class="category">ARCADE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="flappy" aria-label="Save Flappy Bird">☆</button>
+</article>
+<article class="card" data-id="slither" data-title="Slither" data-category="Arcade" data-description="snake grow arena collect">
+<a class="card-link" href="play.html?game=slither"><div class="cover"><img loading="lazy" src="covers/slither.svg" alt="Slither cover"><span class="pill">ARENA</span><span class="cover-title">Slither</span></div><div class="info"><h3>Slither</h3><p>Grow your snake, collect orbs and avoid crashing.</p><div class="card-bottom"><span class="category">ARCADE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="slither" aria-label="Save Slither">☆</button>
+</article>
+<article class="card" data-id="breakout" data-title="Breakout" data-category="Arcade" data-description="paddle ball smash bricks">
+<a class="card-link" href="play.html?game=breakout"><div class="cover"><img loading="lazy" src="covers/breakout.svg" alt="Breakout cover"><span class="pill">ARCADE</span><span class="cover-title">Breakout</span></div><div class="info"><h3>Breakout</h3><p>Bounce the ball and smash every brick.</p><div class="card-bottom"><span class="category">ARCADE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="breakout" aria-label="Save Breakout">☆</button>
+</article>
+<article class="card" data-id="stack" data-title="Stack" data-category="Arcade" data-description="tower timing blocks stack">
+<a class="card-link" href="play.html?game=stack"><div class="cover"><img loading="lazy" src="covers/stack.svg" alt="Stack cover"><span class="pill">ARCADE</span><span class="cover-title">Stack</span></div><div class="info"><h3>Stack</h3><p>Drop blocks at the right time and build high.</p><div class="card-bottom"><span class="category">ARCADE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="stack" aria-label="Save Stack">☆</button>
+</article>
+<article class="card" data-id="connect4" data-title="Connect Four" data-category="Board" data-description="board strategy four in a row">
+<a class="card-link" href="play.html?game=connect4"><div class="cover"><img loading="lazy" src="covers/connect4.svg" alt="Connect Four cover"><span class="pill">BOARD</span><span class="cover-title">Connect Four</span></div><div class="info"><h3>Connect Four</h3><p>Line up four pieces before the computer does.</p><div class="card-bottom"><span class="category">BOARD GAME</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="connect4" aria-label="Save Connect Four">☆</button>
+</article>
+<article class="card" data-id="sudoku" data-title="Sudoku" data-category="Puzzle" data-description="number logic grid brain">
+<a class="card-link" href="play.html?game=sudoku"><div class="cover"><img loading="lazy" src="covers/sudoku.svg" alt="Sudoku cover"><span class="pill">PUZZLE</span><span class="cover-title">Sudoku</span></div><div class="info"><h3>Sudoku</h3><p>Fill in the grid using logic and patience.</p><div class="card-bottom"><span class="category">PUZZLE</span><span class="play">PLAY ↗</span></div></div></a><button class="save" type="button" data-id="sudoku" aria-label="Save Sudoku">☆</button>
+</article>
+<div class="empty" id="empty">No games match your search. Try another title or category.</div>
+</div>
+</section>
+<section id="saved" class="saved-section">
+<div class="section-head"><div><h2>Your favorites</h2><p>Saved games stay on this device.</p></div></div>
+<div class="grid" id="saved-grid"></div>
+</section>
+<div class="notice"><span>ℹ️</span><span><strong>Game credits:</strong> The included playable HTML5 versions are community-made browser games from the MIT-licensed Arcadia project by Jeffrey Hamilton. They are fan-made versions, not official releases from the original game publishers. Attribution and license are preserved in <a href="third-party/arcadia/LICENSE" style="text-decoration:underline">third-party/arcadia/LICENSE</a>.</span></div>
+<footer class="footer"><span><strong>🍋 Lemon Games</strong> — find a game and play.</span><span>15 browser games · Updated 2026</span></footer>
 </main>
 <script>
-(() => {
+(()=> {
  const cards=[...document.querySelectorAll('#grid .card')];
  const search=document.getElementById('search');
  const filters=[...document.querySelectorAll('.filter')];
  const empty=document.getElementById('empty');
- const resultCount=document.getElementById('results-count');
- let category='All';
- const safeRead=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}};
- const saved=new Set(safeRead('lemon-favorites'));
- const render=()=>{
-  let count=0;
+ const count=document.getElementById('count');
+ const savedSection=document.getElementById('saved');
+ const savedGrid=document.getElementById('saved-grid');
+ let category='All',saved=new Set();
+ try{saved=new Set(JSON.parse(localStorage.getItem('lemon-games-favorites')||'[]'))}catch{}
+ function render(){
+  let visible=0;
   cards.forEach(card=>{
-   const matchesText=(card.dataset.title+' '+card.dataset.description).toLowerCase().includes(search.value.trim().toLowerCase());
-   const matchesCategory=category==='All'||card.dataset.category.split(' ').includes(category);
-   const show=matchesText&&matchesCategory;
-   card.style.display=show?'':'none'; if(show) count++;
+   const hay=(card.dataset.title+' '+card.dataset.description+' '+card.dataset.category).toLowerCase();
+   const matchText=hay.includes(search.value.trim().toLowerCase());
+   const matchCategory=category==='All'||card.dataset.category===category;
+   const show=matchText&&matchCategory;
+   card.style.display=show?'':'none';if(show)visible++;
   });
-  empty.style.display=count?'none':'block';
-  resultCount.textContent=count+' game'+(count===1?'':'s');
- };
- const renderFavorites=()=>{
-  document.querySelectorAll('.favorite').forEach(btn=>{
-   const on=saved.has(btn.dataset.id);btn.classList.toggle('saved',on);btn.textContent=on?'★':'☆';btn.setAttribute('aria-pressed',String(on));
+  count.textContent=visible+' game'+(visible===1?'':'s');
+  empty.style.display=visible?'none':'block';
+ }
+ function renderSaved(){
+  cards.forEach(card=>{
+   const btn=card.querySelector('.save'),on=saved.has(btn.dataset.id);
+   btn.classList.toggle('saved',on);btn.textContent=on?'★':'☆';btn.setAttribute('aria-pressed',String(on));
   });
-  const favoriteCards=cards.filter(c=>saved.has(c.querySelector('.favorite').dataset.id));
-  const section=document.getElementById('favorites');
-  const target=document.getElementById('favorites-grid');
-  target.innerHTML='';
-  favoriteCards.forEach(c=>target.appendChild(c.cloneNode(true)));
-  section.style.display=favoriteCards.length?'block':'none';
- };
+  savedGrid.innerHTML='';
+  const favorites=cards.filter(card=>saved.has(card.dataset.id));
+  favorites.forEach(card=>savedGrid.appendChild(card.cloneNode(true)));
+  savedSection.style.display=favorites.length?'block':'none';
+ }
  filters.forEach(btn=>btn.addEventListener('click',()=>{
-  filters.forEach(b=>b.classList.toggle('active',b===btn));category=btn.dataset.category;render();
+  filters.forEach(b=>b.classList.toggle('active',b===btn));
+  category=btn.dataset.category;render();
  }));
  search.addEventListener('input',render);
- document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}if(e.key==='Escape')search.blur()});
- document.querySelectorAll('.favorite').forEach(btn=>btn.addEventListener('click',()=>{
-  const id=btn.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);
-  localStorage.setItem('lemon-favorites',JSON.stringify([...saved]));renderFavorites();
- }));
- document.getElementById('game-count').textContent=cards.length;
- render();renderFavorites();
+ document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}
+  if(e.key==='Escape')search.blur();
+ });
+ cards.forEach(card=>{
+  const btn=card.querySelector('.save');
+  btn.addEventListener('click',e=>{
+   e.preventDefault();e.stopPropagation();
+   const id=btn.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);
+   localStorage.setItem('lemon-games-favorites',JSON.stringify([...saved]));renderSaved();
+  });
+ });
+ render();renderSaved();
 })();
 </script>
 </body>
