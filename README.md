@@ -1,55 +1,29 @@
 # Lemon Games 🍋
 
-A searchable browser-game portal with 15 playable HTML5 games, custom cover art, category filters, favorites, and a built-in player.
+Lemon Games is a clean browser-game directory. It links to real games on their original publishers and platforms—there are no reuploaded or homemade copies of the games.
 
-## Open and play
+## Open the website
 
-- Homepage: `index.html`
-- Player: `play.html?game=slope`
-- Each game is stored at `games/<game-id>/index.html`.
-
-Once GitHub Pages is enabled, use:
+Once GitHub Pages is enabled, the site is:
 
 https://dbosek31-svg.github.io/LemonGames/
 
-Choose any game card. It opens inside Lemon Games with restart and fullscreen controls.
+## What is included
 
-## Included games
+- 49 game links across racing, runners, sports, skill, casual, and puzzle categories
+- Real game screenshots from the original host pages for featured titles
+- Search and category filters
+- Favorites saved on this device
+- Settings for light/dark theme, compact cards, and reduced motion
+- External game links open in a new tab on the actual game host
 
-1. Slope
-2. Geometry Dash
-3. Run 3
-4. Doodle Jump
-5. Crossy Road
-6. PolyTrack
-7. Helix Jump
-8. Pac-Man
-9. Tetris
-10. Flappy Bird
-11. Slither
-12. Breakout
-13. Stack
-14. Connect Four
-15. Sudoku
+Snow Rider 3D links directly to the official gamebiz page from the original developer, Ashima Prabhakar:
+https://gamebiz.com/game/snow-rider-3d
 
-These are community-made browser versions from the MIT-licensed [Arcadia project](https://github.com/JeffreyHamilton6399/arcadia), not the official commercial releases of the original games. The original MIT notice is preserved in `third-party/arcadia/LICENSE`.
+## Publishing
 
-The Lemon Games homepage, player shell, and cover art are original project files. The root MIT license applies to those files; see third-party notices for included code.
+In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The included workflow will deploy the static website after Pages is enabled.
 
-## Local preview
+## Project license
 
-Run a static server from this folder:
-
-```bash
-python -m http.server 8000
-```
-
-Open http://localhost:8000.
-
-## Publish with GitHub Pages
-
-Open **Settings → Pages** in this repository and choose **GitHub Actions** as the build and deployment source. The included workflow then publishes the site.
-
-After publishing, the site URL is:
-
-https://dbosek31-svg.github.io/LemonGames/
+The MIT license in this repository applies to the Lemon Games website code written for this project. Third-party games and artwork remain owned by their respective creators and are opened on their original sites.
