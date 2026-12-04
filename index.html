@@ -39,11 +39,10 @@ main{max-width:1240px;margin:auto;padding:32px 26px 70px}
 .primary:hover{transform:translateY(-3px);box-shadow:0 13px 30px #bce75a40}
 .primary b{font-size:17px}
 .hero-art{position:relative;height:300px;display:grid;place-items:center}
-.mountain{position:absolute;bottom:5px;width:100%;height:230px;clip-path:polygon(0 100%,13% 57%,22% 72%,39% 20%,48% 52%,62% 0,72% 50%,81% 33%,100% 100%);background:linear-gradient(145deg,#c4d5aa,#567943 58%,#263b20)}
-.mountain.back{bottom:26px;transform:scale(.92) translateX(6%);opacity:.42;background:linear-gradient(145deg,#ecf3d5,#617e53)}
-.snowline{position:absolute;bottom:177px;left:23%;width:60%;height:130px;clip-path:polygon(0 100%,28% 8%,42% 48%,60% 0,100% 100%,76% 83%,58% 88%,37% 72%);background:#f1f5df;opacity:.95}
-.snowboarder{position:absolute;z-index:3;font-size:111px;filter:drop-shadow(0 12px 10px #0005);transform:rotate(-18deg) translate(15px,-10px);animation:float 3.1s ease-in-out infinite}
-@keyframes float{50%{transform:rotate(-13deg) translate(15px,-21px)}}
+.crystal-orb{font-size:150px;z-index:2;filter:drop-shadow(0 18px 28px #0007);animation:float 3.1s ease-in-out infinite}
+.crystal-small{position:absolute;color:#e7ff9d;text-shadow:0 0 24px #dbff78;font-size:58px}
+.crystal-small.one{top:18%;left:14%;transform:rotate(-14deg)}.crystal-small.two{right:13%;bottom:20%;font-size:78px;color:#c8dcff}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
 .hero-tag{position:absolute;z-index:4;right:0;bottom:16px;background:#172314e8;border:1px solid #607a4c;border-radius:13px;padding:10px 14px;font-size:12px;color:#d9e8c6;box-shadow:0 9px 25px #0004}
 .hero-tag strong{display:block;color:var(--lime);font-size:14px;margin-bottom:3px}
 .stats{display:flex;gap:25px;margin-top:25px;color:#aeba9f;font-size:12px;font-weight:650}
@@ -70,6 +69,8 @@ main{max-width:1240px;margin:auto;padding:32px 26px 70px}
 .cover.sky{background:radial-gradient(circle at 70% 20%,#ffc777,#eb8358 42%,#654276)}
 .cover.sky:before{content:"";position:absolute;bottom:0;width:100%;height:90px;background:#2c2345;clip-path:polygon(0 90%,17% 25%,33% 65%,51% 15%,73% 70%,89% 22%,100% 58%,100% 100%,0 100%)}
 .cover.rabbit{background:linear-gradient(145deg,#a9d8ed,#5e9d98 55%,#325c55)}
+.cover.bricks{background:radial-gradient(circle at 48% 34%,#3a6592,#14233b 65%,#0d1729)}
+.cover.gems{background:radial-gradient(circle at 50% 32%,#8d70c9,#40316c 55%,#221c3c)}
 .cover.rabbit:before{content:"";position:absolute;inset:auto -5% -40px;height:120px;background:#80a95e;border-radius:50%}
 .tag{position:absolute;top:12px;left:12px;z-index:3;border-radius:7px;padding:5px 8px;font-size:9px;font-weight:950;letter-spacing:1px;text-transform:uppercase;background:#d2f77b;color:#233515}
 .favorite{position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff4a;background:#10201499;color:white;font-size:17px;backdrop-filter:blur(8px)}
@@ -104,14 +105,10 @@ main{max-width:1240px;margin:auto;padding:32px 26px 70px}
       <div class="eyebrow"><i></i> YOUR NEXT GAME STARTS HERE</div>
       <h1>Less scrolling.<br><span>More playing.</span></h1>
       <p>Jump into hand-picked browser games. No downloads, no accounts, no waiting around. Just pick something good and play.</p>
-      <a class="primary" href="games/snowansher/"><b>▶</b> Play SnowAnsher</a>
+      <a class="primary" href="games/skybound/"><b>▶</b> Play Skybound</a>
       <div class="stats"><span>🎮 <b id="game-count">4</b> games to play</span><span>⚡ Instant browser play</span><span>🍋 Made for fun</span></div>
     </div>
-    <div class="hero-art" aria-label="Snowy mountain artwork">
-      <div class="mountain back"></div><div class="mountain"></div><div class="snowline"></div>
-      <div class="snowboarder">🏂</div>
-      <div class="hero-tag"><strong>FEATURED GAME</strong>Drop in. Find your line.</div>
-    </div>
+    <div class="hero-art" aria-label="Floating crystal artwork"><div class="crystal-orb">💎</div><div class="crystal-small one">✦</div><div class="crystal-small two">✧</div><div class="hero-tag"><strong>FEATURED GAME</strong>Find your next favorite.</div></div>
   </section>
 
   <section id="games">
@@ -121,23 +118,21 @@ main{max-width:1240px;margin:auto;padding:32px 26px 70px}
     </div>
     <div class="filters" id="filters">
       <button class="filter active" data-category="All">All games</button>
-      <button class="filter" data-category="Racing">Racing</button>
+      <button class="filter" data-category="Puzzle">Puzzle</button>
       <button class="filter" data-category="Arcade">Arcade</button>
       <button class="filter" data-category="Adventure">Adventure</button>
-      <button class="filter" data-category="Sports">Sports</button>
+      <button class="filter" data-category="Classic">Classic</button>
     </div>
     <div class="grid" id="grid">
-      <article class="card" data-title="SnowAnsher" data-category="Sports Racing" data-description="3D snowboarding downhill ramps sleds gifts">
-        <a href="games/snowansher/">
-          <div class="cover snow"><span class="tag">FEATURED</span><span class="emoji">🏂</span></div>
-        </a>
-        <button class="favorite" type="button" aria-label="Save SnowAnsher to favorites" data-id="snowansher">☆</button>
-        <div class="info"><div class="title-row"><h3>SnowAnsher</h3></div><p>Drop into a 3D mountain run. Dodge, jump and collect your way downhill.</p><div class="meta"><span>🏂 SPORTS · 3D</span><a class="play-pill" href="games/snowansher/">PLAY ↗</a></div></div>
+      <article class="card" data-title="Paddle Pop" data-category="Classic Arcade" data-description="brick breaker arcade paddle ball reflex">
+        <a href="games/paddle-pop/"><div class="cover bricks"><span class="tag">CLASSIC</span><span class="emoji">🟣</span></div></a>
+        <button class="favorite" type="button" aria-label="Save Paddle Pop to favorites" data-id="paddle-pop">☆</button>
+        <div class="info"><div class="title-row"><h3>Paddle Pop</h3></div><p>Keep the ball bouncing and clear the glowing blocks before you run out of lives.</p><div class="meta"><span>🟣 BRICK BREAKER</span><a class="play-pill" href="games/paddle-pop/">PLAY ↗</a></div></div>
       </article>
-      <article class="card" data-title="Turbo Drift" data-category="Racing" data-description="racing driving traffic highway speed car">
-        <a href="games/turbo-drift/"><div class="cover drift"><span class="tag">NEW</span><span class="emoji">🏎️</span></div></a>
-        <button class="favorite" type="button" aria-label="Save Turbo Drift to favorites" data-id="turbo-drift">☆</button>
-        <div class="info"><div class="title-row"><h3>Turbo Drift</h3></div><p>Find the racing line, weave through traffic and chase a new best.</p><div class="meta"><span>🏁 RACING</span><a class="play-pill" href="games/turbo-drift/">PLAY ↗</a></div></div>
+      <article class="card" data-title="Crystal Match" data-category="Puzzle" data-description="match three jewel gems combo score puzzle">
+        <a href="games/crystal-match/"><div class="cover gems"><span class="tag">NEW</span><span class="emoji">💎</span></div></a>
+        <button class="favorite" type="button" aria-label="Save Crystal Match to favorites" data-id="crystal-match">☆</button>
+        <div class="info"><div class="title-row"><h3>Crystal Match</h3></div><p>Swap glowing gems, make matches and stack up huge combo scores.</p><div class="meta"><span>💎 PUZZLE</span><a class="play-pill" href="games/crystal-match/">PLAY ↗</a></div></div>
       </article>
       <article class="card" data-title="Skybound" data-category="Adventure Arcade" data-description="platformer jump platforms collect gems">
         <a href="games/skybound/"><div class="cover sky"><span class="tag">ADVENTURE</span><span class="emoji">🧗</span></div></a>
