@@ -33,12 +33,8 @@ The game pages are stored in this repository. Some gameplay is loaded in an embe
 - Favorites saved on this device
 - Light and dark themes
 - Compact card and reduced-motion settings
-- A built-in player that loads local game files without sending players to outside game sites
+- A built-in player that opens the local game pages, with a direct-open fallback if a third-party embed is blocked
 
-## Game credits and licenses
+## Game hosting and credits
 
-Six games (Mini Golf, Bowling, Gem Match, Water Sort, Sokoban, and Rush Hour) are included from [mashukui/web-games](https://github.com/mashukui/web-games) under the MIT License. Their creator credits and license are retained in the game files and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-Crystal Match, Paddle Pop, Rabbit Run, and Skybound are Lemon Games original projects.
-
-The MIT license in this repository covers the Lemon Games website code written for this project. Third-party names, trademarks, and artwork remain with their respective owners.
+The Lemon Games catalog and wrapper pages are maintained in this repository. Gameplay for some titles is embedded from third-party hosts, so those games depend on the host's availability and embedding rules. Game names, trademarks, and third-party game content remain the property of their respective owners. The Lemon Games site UI and original code are maintained separately from those third-party games.
