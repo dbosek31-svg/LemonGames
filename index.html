@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101722">
-<meta name="description" content="Lemon Games — your favorite browser games in one place.">
-<title>Lemon Games 🍋</title>
+<meta name="application-name" content="Lemon Games">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="description" content="Play free browser games hosted directly on Lemon Games. Discover arcade, puzzle, sports, and runner games.">
+<title>Lemon Games 🍋 — Play Free Browser Games</title>
 <style>
 :root{
   color-scheme:dark;
@@ -87,7 +90,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 .play-btn{border:0;border-radius:9px;background:var(--lemon);color:#272a22;padding:8px 12px;font-size:10px;font-weight:950}
 .play-btn:hover{filter:brightness(1.07)}
 .toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:18px 0}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.sort-label{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;font-weight:800}.sort-label select{border:1px solid var(--line);border-radius:9px;background:#151f2c;color:var(--text);padding:8px 10px;font:inherit}
 .filter{border:1px solid var(--line);border-radius:99px;background:#151f2c;color:var(--muted);padding:8px 12px;font-size:10px;font-weight:850}
 .filter.active,.filter:hover{border-color:#d3c24d;background:#f7dc5b;color:#2b2d24}
 .result-count{margin-left:auto;color:var(--muted);font-size:10px}
@@ -162,11 +165,11 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
           <button class="btn-secondary" data-page="categories">Explore categories</button>
         </div>
       </div>
-      <button class="hero-visual" data-play="snow-rider-3d" aria-label="Play Snow Rider 3D">
-        <div class="hero-image-shell"><img src="https://enygames.com/files/images/snow-rider-3d-unblocked-game.webp?v=1767064824" alt="Snow Rider 3D gameplay thumbnail" onerror="this.style.display='none'"></div>
-        <div class="hero-game-tag"><strong>🛷 Snow Rider 3D</strong><span>PLAY NOW ↗</span></div>
+      <button class="hero-visual" data-play="mini-golf" aria-label="Play Mini Golf">
+        <div class="hero-image-shell"><img src="./covers/mini-golf.svg" alt="Mini Golf game cover" onerror="this.style.display='none'"></div>
+        <div class="hero-game-tag"><strong>⛳ Mini Golf</strong><span>PLAY NOW ↗</span></div>
       </button>
-      <div class="hero-stats"><span class="stat">11 games</span><span class="stat">Game-focused</span></div>
+      <div class="hero-stats"><span class="stat">10 games</span><span class="stat">Game-focused</span></div>
     </div>
 
     <div class="section-head"><div><h2>Jump back in</h2><p>A few of the games in your collection.</p></div><button class="text-link" data-page="games">See all games →</button></div>
@@ -177,8 +180,8 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
   </section>
 
   <section class="page" id="page-games">
-    <div class="section-head"><div><h2>All games</h2><p>Your selected browser games, all in one collection.</p></div><span class="result-count" id="gameCount">11 games</span></div>
-    <div class="toolbar"><div class="filters" id="gameFilters"></div></div>
+    <div class="section-head"><div><h2>All games</h2><p>Your selected browser games, all in one collection.</p></div><span class="result-count" id="gameCount">10 games</span></div>
+    <div class="toolbar"><div class="filters" id="gameFilters"></div><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
     <div class="grid" id="gameGrid"></div>
     <div class="empty" id="gameEmpty">No games match that search. Try another title or category.</div>
   </section>
@@ -199,14 +202,14 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
     <div class="more-grid">
       <button class="more-card" data-page="recent"><span class="more-icon">🕘</span><h3>Recently played</h3><p>Pick up with the games you opened most recently.</p></button>
       <button class="more-card" data-page="favorites"><span class="more-icon">⭐</span><h3>Saved games</h3><p>Keep your favorite titles in one quick-access list.</p></button>
-      <div class="more-card"><span class="more-icon">🎮</span><h3>About this collection</h3><p>Lemon Games is a simple launcher for the games you selected. Game content is loaded from each game's provider.</p></div>
+      <div class="more-card"><span class="more-icon">🎮</span><h3>About this collection</h3><p>Lemon Games hosts its playable game pages directly. Your favorites and recent games stay saved on this device.</p></div>
     </div>
     <div class="section-head"><div><h2>Good to know</h2><p>A couple of things about browser games.</p></div></div>
     <div class="info-panel">
       <h3>Why might a game show a blank screen?</h3>
-      <p>Some game providers allow their games to be embedded, while others block it or require their own site. Use “Open game ↗” in the player when an embed stays blank. Network filters can also block a game provider; Lemon Games cannot override those rules.</p>
+      <p>Every game in this collection has its own page hosted on Lemon Games. If the player does not load, use “Open game ↗” to open that same local game page in a new tab, or reload the game.</p>
       <h3>About thumbnails and ratings</h3>
-      <p>Game thumbnails are sourced from the game pages or related game artwork. Lemon Games does not invent player counts or ratings.</p>
+      <p>Game covers are original illustrations made for Lemon Games. We do not display fake player counts or ratings.</p>
     </div>
   </section>
 
@@ -216,7 +219,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
     <div class="empty" id="recentEmpty">You haven't opened a game yet.</div>
   </section>
 
-  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>Game content is supplied by third-party providers.</span></footer>
+  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>10 games hosted directly on Lemon Games.</span></footer>
 </main>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -231,7 +234,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
       </div>
     </header>
     <div class="player-frame">
-      <div class="loading" id="loading"><div class="spinner"></div><span>Connecting to the game provider…</span></div>
+      <div class="loading" id="loading"><div class="spinner"></div><span>Loading your game…</span></div>
       <iframe id="gameFrame" title="Game player" loading="eager" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture; encrypted-media; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
     <div class="player-foot"><strong id="playerStatus">Connecting…</strong><span>If it stays blank, use Open game ↗</span></div>
@@ -242,7 +245,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 <script>
 (()=>{
 "use strict";
-const games=[{"id":"snow-rider-3d","name":"Snow Rider 3D","category":"Adventure","emoji":"🛷","description":"Ride snowy slopes, dodge obstacles, and collect gifts.","url":"https://html5.gamedistribution.com/3b79a8537ebc414fb4f9672a9b8c68c8/?gd_sdk_referrer_url=https://snowrider3d.com/snow-rider-3d","image":"https://enygames.com/files/images/snow-rider-3d-unblocked-game.webp?v=1767064824"},{"id":"retro-bowl","name":"Retro Bowl","category":"Sports","emoji":"🏈","description":"Build your team and take it through a retro football season.","url":"https://retrobowl.me/iframe/retro-bowl/latest2.html","image":"https://snowrider3dunblock.github.io/datas/images/Retro-Bowl.jpg"},{"id":"monkey-mart","name":"Monkey Mart","category":"Simulation","emoji":"🐒","description":"Run a supermarket, restock shelves, and grow your store.","url":"https://ubggo.github.io/ub-games/monkeymart/","image":"https://sprunki-retake.io/data/image/monkey-mart-b.jpg"},{"id":"level-devil","name":"Level Devil","category":"Platformer","emoji":"😈","description":"A tricky platformer full of unexpected level surprises.","url":"https://html5.gamedistribution.com/rvvASMiM/acc82d001dfa4471bde0818db2b7c1c4/index.html?gd_zone_config=eyJwYXJlbnRVUkwiOiJodHRwczovL2xldmVsZGV2aWxkYXNoLmNvbS8iLCJwYXJlbnREb21haW4iOiJsZXZlbGRldmlsZGFzaC5jb20iLCJ0b3BEb21haW4iOiJsZXZlbGRldmlsZGFzaC5jb20iLCJoYXNJbXByZXNzaW9uIjp0cnVlLCJsb2FkZXJFbmFibGVkIjp0cnVlLCJob3N0IjoiaHRtbDUuZ2FtZWRpc3RyaWJ1dGlvbi5jb20iLCJ2ZXJzaW9uIjoiMS41LjE3In0%253D","image":"https://snowrider3dunblock.github.io/datas/images/Level-Devil.jpg"},{"id":"geometry-game","name":"Geometry Game","category":"Arcade","emoji":"🟩","description":"Jump and fly through fast rhythm-based platforming levels.","url":"https://games.crazygames.com/en_US/geometry-dash-online/index.html","image":"https://snowrider3dunblock.github.io/datas/images/Geometry-Game.png"},{"id":"geometry-dash-world","name":"Geometry Dash World","category":"Arcade","emoji":"🟪","description":"Take on quick rhythm-platforming levels in a neon world.","url":"https://geometrydashworld.net/game/geometry-world/","image":"https://snowrider3dunblock.github.io/datas/images/Geometry-Dash-World.jpg"},{"id":"sprunki","name":"Sprunki","category":"Music","emoji":"🎧","description":"Mix beats, melodies, effects, and character sounds.","url":"https://sprunki.com/g/sprunki-optimized-6a5c73e93b2d/index.html","image":"https://sprunki.com/static/site/review-sprunki.webp?v=b131f832c9"},{"id":"geometry-dash-spam","name":"Geometry Dash Spam","category":"Arcade","emoji":"⚡","description":"A quick precision challenge through a tight obstacle course.","url":"https://geometrydashlitepc.io/geometry-dash-spam.embed","image":"https://snowrider3dunblock.github.io/datas/images/Geometry-Dash-Spam.jpg"},{"id":"drive-mad","name":"Drive Mad","category":"Racing","emoji":"🚙","description":"Balance your car across physics-based tracks.","url":"https://drivemad.me/iframe/index.html","image":"https://snowrider3dunblock.github.io/datas/images/Drive-mad.jpg"},{"id":"subway-surfers","name":"Subway Surfers","category":"Runner","emoji":"🚆","description":"Dash through the tracks, dodge trains, and collect coins.","url":"https://subwaysurf.io/subway-surfers.play","image":"https://snowrider3dunblock.github.io/datas/images/Subway-Surfers.jpg"},{"id":"temple-run-2","name":"Temple Run 2","category":"Runner","emoji":"🏃","description":"Run through jungle paths and dodge obstacles.","url":"https://archive777.com/Temple%20Run/Temple%20Run%202%20Game/","image":"https://snowrider3dunblock.github.io/datas/images/Temple-Run-2.jpg"}];
+const games=[{"id":"bowling","name":"Bowling","category":"Sports","emoji":"🎳","description":"Line up your shot, add spin, and chase a perfect game.","image":"./covers/bowling.svg","url":"./games/bowling/"},{"id":"crystal-match","name":"Crystal Match","category":"Puzzle","emoji":"💎","description":"Match sparkling crystals and build satisfying combos.","image":"./covers/crystal-match.svg","url":"./games/crystal-match/"},{"id":"gem-match","name":"Gem Match","category":"Puzzle","emoji":"🔷","description":"Swap colorful gems, clear the board, and chain cascades.","image":"./covers/gem-match.svg","url":"./games/gem-match/"},{"id":"mini-golf","name":"Mini Golf","category":"Sports","emoji":"⛳","description":"Take on nine hand-built holes with tricky obstacles.","image":"./covers/mini-golf.svg","url":"./games/mini-golf/"},{"id":"paddle-pop","name":"Paddle Pop","category":"Arcade","emoji":"🟣","description":"Keep the ball alive and clear every brick on screen.","image":"./covers/paddle-pop.svg","url":"./games/paddle-pop/"},{"id":"rabbit-run","name":"Rabbit Run","category":"Runner","emoji":"🐇","description":"Hop through a lively endless run and beat your best.","image":"./covers/rabbit-run.svg","url":"./games/rabbit-run/"},{"id":"rush-hour","name":"Rush Hour","category":"Puzzle","emoji":"🚗","description":"Slide the traffic out of the way and free the red car.","image":"./covers/rush-hour.svg","url":"./games/rush-hour/"},{"id":"skybound","name":"Skybound","category":"Arcade","emoji":"☁️","description":"Leap between platforms and see how high you can climb.","image":"./covers/skybound.svg","url":"./games/skybound/"},{"id":"sokoban","name":"Sokoban","category":"Puzzle","emoji":"📦","description":"Push every crate onto its target across clever levels.","image":"./covers/sokoban.svg","url":"./games/sokoban/"},{"id":"water-sort","name":"Water Sort","category":"Puzzle","emoji":"🧪","description":"Pour and sort the colors until every tube is complete.","image":"./covers/water-sort.svg","url":"./games/water-sort/"}];
 const $=id=>document.getElementById(id);
 const allCats=[...new Set(games.map(g=>g.category))];
 let activeGame=null,activeCategory="All",toastTimer=null,loadTimer=null;
@@ -283,7 +286,7 @@ function card(g){
    '<span class="cover-emoji">'+g.emoji+'</span></button>'+
   '<button class="fav-btn" data-fav="'+g.id+'" type="button" aria-label="Toggle favorite" aria-pressed="'+fav+'">'+(fav?"★":"☆")+'</button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+g.name+'</h3><span class="pill">'+g.category+'</span></div>'+
-  '<p>'+g.description+'</p><div class="card-bottom"><span class="provider-note">● BROWSER GAME</span><button class="play-btn" data-play="'+g.id+'" type="button">PLAY ▶</button></div></div></article>';
+  '<p>'+g.description+'</p><div class="card-bottom"><span class="provider-note">● HOSTED HERE</span><button class="play-btn" data-play="'+g.id+'" type="button">PLAY ▶</button></div></div></article>';
 }
 function renderGrid(target,list,empty,countEl){
  $(target).innerHTML=list.map(card).join("");
@@ -291,9 +294,9 @@ function renderGrid(target,list,empty,countEl){
  if(countEl)$(countEl).textContent=list.length+" games";
 }
 function renderHome(){
- const featured=["snow-rider-3d","retro-bowl","monkey-mart","level-devil"].map(id=>games.find(g=>g.id===id));
+ const featured=["mini-golf","bowling","rabbit-run","skybound"].map(id=>games.find(g=>g.id===id));
  renderGrid("homeFeatured",featured);
- const icons={Adventure:"🗺️",Sports:"🏈",Simulation:"🏪",Platformer:"🧩",Arcade:"⚡",Music:"🎧",Racing:"🏁",Runner:"🏃"};
+ const icons={Sports:"🏆",Puzzle:"🧩",Arcade:"⚡",Runner:"🏃"};
  $("homeCategories").innerHTML=allCats.slice(0,6).map(cat=>{
   const n=games.filter(g=>g.category===cat).length;
   return '<button class="quick-cat" data-cat="'+cat+'"><span class="cat-icon">'+(icons[cat]||"🎮")+'</span><span><strong>'+cat+'</strong><small>'+n+' game'+(n===1?"":"s")+'</small></span></button>';
@@ -305,7 +308,11 @@ function renderFilters(){
 }
 function renderGames(){
  const q=$("globalSearch").value.trim().toLowerCase();
- const list=games.filter(g=>(activeCategory==="All"||g.category===activeCategory)&&(!q||(g.name+" "+g.category+" "+g.description).toLowerCase().includes(q)));
+ let list=games.filter(g=>(activeCategory==="All"||g.category===activeCategory)&&(!q||(g.name+" "+g.category+" "+g.description).toLowerCase().includes(q)));
+ const sort=$("sortGames")?.value||"featured";
+ if(sort==="az")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+ if(sort==="za")list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
+ if(sort==="recent")list=[...list].sort((a,b)=>recent.indexOf(a.id)===-1?1:recent.indexOf(b.id)===-1?-1:recent.indexOf(a.id)-recent.indexOf(b.id));
  renderGrid("gameGrid",list,"gameEmpty","gameCount");
  renderFilters();
 }
@@ -320,7 +327,7 @@ function renderRecent(){
  $("recentEmpty").style.display=list.length?"none":"block";
 }
 function renderCategories(){
- const icons={Adventure:"🗺️",Sports:"🏈",Simulation:"🏪",Platformer:"🧩",Arcade:"⚡",Music:"🎧",Racing:"🏁",Runner:"🏃"};
+ const icons={Sports:"🏆",Puzzle:"🧩",Arcade:"⚡",Runner:"🏃"};
  $("categoryGrid").innerHTML=allCats.map(cat=>{
   const n=games.filter(g=>g.category===cat).length;
   return '<button class="category-card" data-cat="'+cat+'"><span class="category-art">'+(icons[cat]||"🎮")+'</span><span><strong>'+cat+'</strong><small>'+n+' game'+(n===1?"":"s")+' · Browse category →</small></span></button>';
@@ -331,7 +338,7 @@ function openGame(id){
  activeGame=game;
  $("playerTitle").textContent=game.emoji+" "+game.name;
  $("openTab").href=game.url;
- $("playerStatus").textContent="Connecting to the provider…";
+ $("playerStatus").textContent="Loading your game…";
  loading.classList.remove("hidden");
  player.classList.add("show");
  document.body.style.overflow="hidden";
@@ -342,7 +349,7 @@ function openGame(id){
  loadTimer=setTimeout(()=>{
   if(activeGame===game&&!loading.classList.contains("hidden")){
    loading.classList.add("hidden");
-   $("playerStatus").textContent="No response yet. The provider or network may be blocking this embed.";
+   $("playerStatus").textContent="The game is taking a while. Try opening it in a new tab.";
   }
  },15000);
 }
@@ -359,7 +366,7 @@ function reloadGame(){
  loadTimer=setTimeout(()=>{
   if(activeGame&&!loading.classList.contains("hidden")){
    loading.classList.add("hidden");
-   $("playerStatus").textContent="No response yet. The provider or network may be blocking this embed.";
+   $("playerStatus").textContent="The game is taking a while. Try opening it in a new tab.";
   }
  },15000);
 }
@@ -404,11 +411,12 @@ document.addEventListener("keydown",e=>{
 frame.addEventListener("load",()=>{
  if(!activeGame||frame.src==="about:blank")return;
  loading.classList.add("hidden");clearTimeout(loadTimer);
- $("playerStatus").textContent="Game frame opened. If it stays blank, use Open game ↗.";
+ $("playerStatus").textContent="Game page loaded. Have fun!";
 });
 $("clearRecent").addEventListener("click",()=>{recent=[];store("lemon-recent-v3",recent);renderRecent();toast("Recently played cleared")});
 
 renderHome();renderCategories();renderFilters();renderGames();renderFavorites();renderRecent();
+$("sortGames").addEventListener("change",renderGames);
 const first=location.hash.slice(1);if(first&&$("page-"+first))setPageNoHash(first);
 })();
 </script>
