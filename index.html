@@ -119,7 +119,7 @@ const games=[
 const grid=document.getElementById("gameGrid"),search=document.getElementById("search"),player=document.getElementById("player"),frame=document.getElementById("gameFrame");
 let category="All";
 function card(g){
- return '<article class="card"><a class="cover" href="#" data-play="'+g.id+'" aria-label="Play '+g.name+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+g.image+'" alt="'+g.name+' gameplay thumbnail" onerror="this.style.display=\'none\'"><span class="cover-emoji">'+g.emoji+'</span></a><div class="card-body"><div class="card-top"><h2>'+g.name+'</h2><span class="category">'+g.category+'</span></div><p>'+g.desc+'</p><button class="play" type="button" data-play="'+g.id+'">PLAY ▶</button></div></article>';
+ return '<article class="card"><a class="cover" href="#" data-play="'+g.id+'" aria-label="Play '+g.name+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+g.image+'" alt="'+g.name+' gameplay thumbnail" onerror="this.hidden=true"><span class="cover-emoji">'+g.emoji+'</span></a><div class="card-body"><div class="card-top"><h2>'+g.name+'</h2><span class="category">'+g.category+'</span></div><p>'+g.desc+'</p><button class="play" type="button" data-play="'+g.id+'">PLAY ▶</button></div></article>';
 }
 function render(){
  const q=search.value.trim().toLowerCase();
