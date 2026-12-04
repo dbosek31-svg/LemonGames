@@ -64,14 +64,14 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 .more-grid .info p{min-height:34px}
 .more-grid .card .bottom{margin-top:2px}
 .player-backdrop{z-index:130}
-.player-shell{width:min(1220px,96vw);height:min(90vh,900px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #555078;border-radius:18px;background:#0c1020;box-shadow:0 28px 90px #000c}
+.player-shell{width:min(1500px,98vw);height:94vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid #555078;border-radius:14px;background:#0c1020;box-shadow:0 28px 90px #000c}
 .player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:#171a30;border-bottom:1px solid #303653;color:#f7f6ff}
 .player-head strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player-actions{display:flex;align-items:center;gap:8px;flex:none}
 .player-action{border:1px solid #424969;background:#222844;color:#f4f4ff;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:850}
 .player-action:hover{border-color:#9b80ff;color:#fff}
 .player-frame{flex:1;min-height:0;background:#060811}
-.player-frame iframe{width:100%;height:100%;border:0;display:block;background:#080b16}
+.player-frame iframe{width:100%;height:100%;border:0;display:block;background:#080b16}.cover-missing{background:linear-gradient(135deg,#18233f,#47306a)}.cover-missing:before{content:"🎮";position:absolute;inset:0;display:grid;place-items:center;font-size:64px}
 .player-note{padding:9px 14px;background:#12172a;border-top:1px solid #303653;color:#aeb7d5;font-size:10px;line-height:1.5}
 @media(max-width:1050px){.more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:740px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.player-shell{height:94vh;width:98vw}.player-head{padding:9px}.player-action{padding:7px 8px}}
@@ -93,7 +93,7 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 <div class="hero-copy">
 <div class="eyebrow">13 game pages added to Lemon Games</div>
 <h1>Find your next<br><span>favorite game.</span></h1>
-<p>Pick a game below and launch its page inside the Lemon Games player.</p>
+<p>Pick a game. Lemon Games opens the game itself, without the extra website page.</p>
 <div class="hero-actions"><a class="primary" href="#games">Browse games ↓</a><a class="secondary" href="#more">More games ↓</a></div>
 <div class="hero-meta"><span>🎮 <b id="heroCount">13</b> games</span><span>⭐ Save favorites</span><span>🍋 Play from one place</span></div>
 </div>
@@ -143,9 +143,9 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 
 <div class="modal-backdrop player-backdrop" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
 <div class="player-shell">
-<div class="player-head"><strong id="playerTitle">Now playing</strong><div class="player-actions"><span class="player-action" id="playerHostBadge">🍋 ON LEMON GAMES</span><button class="player-action" id="playerFullscreen" type="button">Full screen</button><button class="player-action" id="closePlayer" type="button" aria-label="Close game">✕</button></div></div>
+<div class="player-head"><strong id="playerTitle">Now playing</strong><div class="player-actions"><span class="player-action" id="playerHostBadge">LEMON GAMES PLAYER</span><a class="player-action" id="playerOpenDirect" href="#" target="_blank" rel="noopener noreferrer">Open directly ↗</a><button class="player-action" id="playerFullscreen" type="button">Full screen</button><button class="player-action" id="closePlayer" type="button" aria-label="Close game">✕</button></div></div>
 <div class="player-frame"><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="player-note" id="playerNote">Some original publishers prevent embedding. When that happens, use the original game link.</div>
+<div class="player-note" id="playerNote">If the game stays blank, use Open directly if your network allows it.</div>
 </div>
 </div>
 <script>
@@ -175,20 +175,18 @@ function thumbSVG(g,index){
 }
 
 const games=[
-{id:"snow-rider-3d",name:"Snow Rider 3D",category:"Adventure",host:"Uploaded HTML",url:"games/snow-rider-3d/index.html",emoji:"🛷",desc:"Race down snowy slopes and avoid obstacles.",tag:"NEW PAGE",local:true},
-{id:"retro-bowl",name:"Retro Bowl",category:"Sports",host:"Uploaded HTML",url:"games/retro-bowl/index.html",emoji:"🏈",desc:"A retro-style football game.",tag:"NEW PAGE",local:true},
-{id:"monkey-mart",name:"Monkey Mart",category:"Arcade",host:"Uploaded HTML",url:"games/monkey-mart/index.html",emoji:"🍌",desc:"Run a busy little supermarket.",tag:"NEW PAGE",local:true},
-{id:"level-devil",name:"Level Devil",category:"Arcade",host:"Uploaded HTML",url:"games/level-devil/index.html",emoji:"😈",desc:"Try to beat tricky platforming levels.",tag:"NEW PAGE",local:true},
-{id:"geometry-game",name:"Geometry Game",category:"Arcade",host:"Uploaded HTML",url:"games/geometry-game/index.html",emoji:"🔷",desc:"Take on a geometric arcade challenge.",tag:"NEW PAGE",local:true},
-{id:"geometry-dash-world",name:"Geometry Dash World",category:"Arcade",host:"Uploaded HTML",url:"games/geometry-dash-world/index.html",emoji:"🟦",desc:"Jump through rhythm-based platforming levels.",tag:"NEW PAGE",local:true},
-{id:"sprunki",name:"Sprunki",category:"Arcade",host:"Uploaded HTML",url:"games/sprunki/index.html",emoji:"🎵",desc:"Experiment with sounds and characters.",tag:"NEW PAGE",local:true},
-{id:"geometry-dash-spam",name:"Geometry Dash Spam",category:"Arcade",host:"Uploaded HTML",url:"games/geometry-dash-spam/index.html",emoji:"⚡",desc:"Test your timing in a fast-paced challenge.",tag:"NEW PAGE",local:true},
-{id:"drive-mad",name:"Drive Mad",category:"Sports",host:"Uploaded HTML",url:"games/drive-mad/index.html",emoji:"🚙",desc:"Drive across tricky obstacle courses.",tag:"NEW PAGE",local:true},
-{id:"disaster-arena",name:"Disaster Arena",category:"Arcade",host:"Uploaded HTML",url:"games/disaster-arena/index.html",emoji:"🌪️",desc:"Stay on your feet through chaotic rounds.",tag:"NEW PAGE",local:true},
-{id:"crazy-cattle-3d",name:"Crazy Cattle 3D",category:"Arcade",host:"Uploaded HTML",url:"games/crazy-cattle-3d/index.html",emoji:"🐑",desc:"A chaotic 3D cattle arena game.",tag:"NEW PAGE",local:true},
-{id:"subway-surfers",name:"Subway Surfers",category:"Adventure",host:"Uploaded HTML",url:"games/subway-surfers/index.html",emoji:"🚆",desc:"Run, dodge, and collect your way forward.",tag:"NEW PAGE",local:true},
-{id:"temple-run-2",name:"Temple Run 2",category:"Adventure",host:"Uploaded HTML",url:"games/temple-run-2/index.html",emoji:"🏃",desc:"Escape through an endless running adventure.",tag:"NEW PAGE",local:true}
-
+{id:"snow-rider-3d",name:"Snow Rider 3D",category:"Adventure",host:"Browser game",embed:"https://html5.gamedistribution.com/3b79a8537ebc414fb4f9672a9b8c68c8/?gd_sdk_referrer_url=https://snowrider3d.com/snow-rider-3d",image:"https://snowrider.com/assets/img/snowrider.png",emoji:"🛷",desc:"Race down snowy slopes and dodge obstacles.",tag:"GAME",local:true},
+{id:"retro-bowl",name:"Retro Bowl",category:"Sports",host:"Browser game",embed:"https://retrobowl.me/iframe/retro-bowl/latest2.html",image:"https://retrobowl76.io/data/image/game/retrobowl.jpg",emoji:"🏈",desc:"A retro-style football challenge.",tag:"GAME",local:true},
+{id:"monkey-mart",name:"Monkey Mart",category:"Arcade",host:"Browser game",embed:"https://ubggo.github.io/ub-games/monkeymart/",image:"https://games.kidzsearch.com/computer/thumbs/gamemntze-monkey-farm-24267-img.png",emoji:"🍌",desc:"Run a busy little supermarket.",tag:"GAME",local:true},
+{id:"level-devil",name:"Level Devil",category:"Arcade",host:"Browser game",embed:"https://html5.gamedistribution.com/rvvASMiM/acc82d001dfa4471bde0818db2b7c1c4/index.html?gd_zone_config=eyJwYXJlbnRVUkwiOiJodHRwczovL2xldmVsZGV2aWxkYXNoLmNvbS8iLCJwYXJlbnREb21haW4iOiJsZXZlbGRldmlsZGFzaC5jb20iLCJ0b3BEb21haW4iOiJsZXZlbGRldmlsZGFzaC5jb20iLCJoYXNJbXByZXNzaW9uIjp0cnVlLCJsb2FkZXJFbmFibGVkIjp0cnVlLCJob3N0IjoiaHRtbDUuZ2FtZWRpc3RyaWJ1dGlvbi5jb20iLCJ2ZXJzaW9uIjoiMS41LjE3In0%253D",image:"https://img.poki-cdn.com/cdn-cgi/image/quality%3D78%2Cwidth%3D1200%2Cheight%3D1200%2Cfit%3Dcover%2Cf%3Dpng/0c3d1446c6992c2b88a9498de054688b/level-devil.png",emoji:"😈",desc:"Beat tricky platforming levels.",tag:"GAME",local:true},
+{id:"geometry-game",name:"Geometry Dash Online",category:"Arcade",host:"Browser game",embed:"https://games.crazygames.com/en_US/geometry-dash-online/index.html",image:"https://fk.market/_next/image?q=75&url=https%3A%2F%2Ffk.market%2Fstorage%2Fproviders%2Ffkwallet%2Fcategories%2Fa2%2Fa24f7a6580ba9e8216b69daf62ca5f217802122c.jpg&w=3840",emoji:"🔷",desc:"Jump and dodge in a geometric platformer.",tag:"GAME",local:true},
+{id:"geometry-dash-world",name:"Geometry Dash World",category:"Arcade",host:"Browser game",embed:"https://geometrydashworld.net/game/geometry-world/",image:"https://zapgames.io/data/image/play-geometry-dash-world.jpg",emoji:"🟦",desc:"A rhythm-platforming challenge.",tag:"GAME",local:true},
+{id:"geometry-dash-lite",name:"Geometry Dash Lite",category:"Arcade",host:"Browser game",embed:"https://geometrygame.org/game/geometry-dash-lite/",image:"https://geometry-lite2.io/data/image/game/geometry-dash-lite/geometry-dash-lite.png",emoji:"🔺",desc:"The uploaded Sprunki file actually opens Geometry Dash Lite.",tag:"GAME",local:true},
+{id:"geometry-dash-spam",name:"Geometry Dash Spam",category:"Arcade",host:"Browser game",embed:"https://geometrydashlitepc.io/geometry-dash-spam.embed",image:"https://geometryworld.io/data/image/game/geometry-dash-spam/geometry-dash-spam.png",emoji:"⚡",desc:"A fast reaction and timing challenge.",tag:"GAME",local:true},
+{id:"drive-mad",name:"Drive Mad",category:"Sports",host:"Browser game",embed:"https://drivemad.me/iframe/index.html",image:"https://subwaygames.io/data/image/game/drive-mad.jpg",emoji:"🚙",desc:"Drive across tricky obstacle courses.",tag:"GAME",local:true},
+{id:"crazy-cattle-3d",name:"Crazy Cattle 3D",category:"Arcade",host:"Browser game",embed:"https://crazycattle3d.io/crazy-cattle-3d.embed",image:"https://speedstarsfree.io/data/image/crazy-cattle-3d.jpg",emoji:"🐑",desc:"A chaotic sheep arena game.",tag:"GAME",local:true},
+{id:"subway-surfers",name:"Subway Surfers",category:"Adventure",host:"Browser game",embed:"https://subwaysurf.io/subway-surfers.play",image:"https://image.jeuxvideo.com/images/jaquettes/00044850/jaquette-subway-surfers-iphone-ipod-cover-avant-g-1336744308.jpg",emoji:"🚆",desc:"Run, dodge, and collect your way forward.",tag:"GAME",local:true},
+{id:"temple-run-2",name:"Temple Run 2",category:"Adventure",host:"Browser game",embed:"https://archive777.com/Temple%20Run/Temple%20Run%202%20Game/",image:"https://thashree43.github.io/Imangi/Games_tr2_b.png",emoji:"🏃",desc:"Escape through an endless temple adventure.",tag:"GAME",local:true}
 ];
 const featuredGames=games.slice(0,6);
 const moreGames=games.slice(6);
@@ -202,7 +200,10 @@ function applySettings(){document.body.classList.toggle("light",settings.theme==
 function toggleVisual(id,on){const el=document.getElementById(id);el.classList.toggle("on",!!on);el.setAttribute("aria-pressed",String(!!on))}
 function saveSettings(){localStorage.setItem("lemon-settings",JSON.stringify(settings));applySettings()}
 function match(g){const q=search.value.trim().toLowerCase();const text=(g.name+" "+g.category+" "+g.host+" "+g.desc).toLowerCase();return (!q||text.includes(q))&&(category==="All"||g.category===category)&&(!favoritesOnly||favorites.has(g.id))}
-function cardMarkup(g){const image='<img loading="lazy" src="'+(g.image||thumbSVG(g,g.id.length))+'" alt="'+g.name+' game thumbnail">';return '<article class="card"><a class="gameLink" data-play="'+g.id+'" href="'+g.url+'" aria-label="Play '+g.name+' inside Lemon Games"><div class="cover">'+image+'<span class="pill">'+g.tag+'</span><span class="cover-title">'+g.name+'</span></div><div class="info"><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="bottom"><span class="source">'+g.host+'</span><span class="play">PLAY ▶</span></div></div></a><button class="save '+(favorites.has(g.id)?"saved":"")+'" data-save="'+g.id+'" aria-label="Save '+g.name+'" aria-pressed="'+favorites.has(g.id)+'">'+(favorites.has(g.id)?"★":"☆")+'</button></article>'}
+function cardMarkup(g){
+const image='<img loading="lazy" decoding="async" src="'+g.image+'" alt="'+g.name+' thumbnail" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'cover-missing\')">';
+return '<article class="card"><a class="gameLink" data-play="'+g.id+'" href="'+g.embed+'" aria-label="Play '+g.name+' in Lemon Games"><div class="cover">'+image+'<span class="pill">'+g.tag+'</span><span class="cover-title">'+g.name+'</span></div><div class="info"><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="bottom"><span class="source">'+g.host+'</span><span class="play">PLAY ▶</span></div></div></a><button class="save '+(favorites.has(g.id)?"saved":"")+'" data-save="'+g.id+'" aria-label="Save '+g.name+'" aria-pressed="'+favorites.has(g.id)+'">'+(favorites.has(g.id)?"★":"☆")+'</button></article>'}
+}
 function moreMarkup(g){return cardMarkup(g)}
 function render(){const visibleFeatured=featuredGames.filter(match);const visibleMore=moreGames.filter(match);featureGrid.innerHTML=visibleFeatured.map(cardMarkup).join("");moreGrid.innerHTML=visibleMore.map(moreMarkup).join("");document.getElementById("featuredCount").textContent=visibleFeatured.length+" games";document.getElementById("moreCount").textContent=visibleMore.length+" more";document.getElementById("featuredEmpty").style.display=visibleFeatured.length?"none":"block";document.getElementById("moreEmpty").style.display=visibleMore.length?"none":"block";document.getElementById("heroCount").textContent=allGames.length;document.querySelector(".search input").placeholder="Search "+allGames.length+" games...";document.querySelectorAll("[data-save]").forEach(btn=>btn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const id=btn.getAttribute("data-save");favorites.has(id)?favorites.delete(id):favorites.add(id);localStorage.setItem("lemon-favorites",JSON.stringify([...favorites]));render();renderFavorites()}))}
 function renderFavorites(){const section=document.getElementById("favorites"),grid=document.getElementById("favoriteGrid");const list=allGames.filter(g=>favorites.has(g.id));grid.innerHTML=list.map(cardMarkup).join("");section.style.display=list.length?"block":"none";grid.querySelectorAll("[data-save]").forEach(btn=>btn.addEventListener("click",e=>{e.preventDefault();const id=btn.getAttribute("data-save");favorites.delete(id);localStorage.setItem("lemon-favorites",JSON.stringify([...favorites]));render();renderFavorites()}))}
@@ -215,7 +216,7 @@ document.getElementById("compactSetting").addEventListener("click",()=>{settings
 document.getElementById("motionSetting").addEventListener("click",()=>{settings.motion=!settings.motion;saveSettings()});
 document.getElementById("clearFavorites").addEventListener("click",()=>{favorites.clear();localStorage.setItem("lemon-favorites","[]");render();renderFavorites()});
 const playerModal=document.getElementById("playerModal"),gameFrame=document.getElementById("gameFrame");
-function openGame(g){if(!g||!g.local)return;document.getElementById("playerTitle").textContent=g.name;document.getElementById("playerHostBadge").textContent="🍋 PLAYING ON LEMON GAMES";document.getElementById("playerNote").textContent="This game page is part of Lemon Games. Some gameplay content may load from its original provider.";gameFrame.src=g.url;playerModal.classList.add("show");}
+function openGame(g){if(!g||!g.local)return;document.getElementById("playerTitle").textContent=g.name;document.getElementById("playerHostBadge").textContent="LEMON GAMES PLAYER";document.getElementById("playerOpenDirect").href=g.embed;document.getElementById("playerNote").textContent="The game loads directly from its provider. If it stays blank, the provider or your network may block embedding.";gameFrame.title=g.name;gameFrame.src=g.embed;playerModal.classList.add("show");}
 function closeGame(){playerModal.classList.remove("show");gameFrame.src="about:blank";}
 document.addEventListener("click",e=>{const link=e.target.closest("[data-play]");if(link){e.preventDefault();openGame(byId.get(link.getAttribute("data-play")));}});
 document.getElementById("closePlayer").onclick=closeGame;
