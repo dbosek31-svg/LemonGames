@@ -190,7 +190,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 
   <section class="page" id="page-categories">
     <div class="section-head"><div><h2>Categories</h2><p>Categories will appear automatically when you add games.</p></div></div>
-    <div class="category-grid" id="categoryGrid"></div>
+    <div class="category-grid" id="categoryGrid"></div><div class="empty" id="categoryEmpty" style="display:block">Categories will appear automatically when you add games.</div>
   </section>
 
   <section class="page" id="page-favorites">
@@ -297,7 +297,7 @@ function renderGrid(target,list,empty,countEl){
  if(countEl)$(countEl).textContent=list.length+" games";
 }
 function renderHome(){
- const featured=["mini-golf","bowling","rabbit-run","skybound"].map(id=>games.find(g=>g.id===id));
+ const featured=games.slice(0,4);
  renderGrid("homeFeatured",featured);
  const icons={Sports:"🏆",Puzzle:"🧩",Arcade:"⚡",Runner:"🏃"};
  $("homeCategories").innerHTML=allCats.slice(0,6).map(cat=>{
@@ -398,6 +398,7 @@ $("globalSearch").addEventListener("input",()=>{
  renderGames();
 });
 $("randomGame").addEventListener("click",()=>{
+ if(!games.length){toast("Add your first game in GitHub to use Random Game.");return;}
  const g=games[Math.floor(Math.random()*games.length)];openGame(g.id);
 });
 $("close").addEventListener("click",closeGame);
