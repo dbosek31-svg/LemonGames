@@ -2,15 +2,17 @@
 
 Lemon Games is a static browser-game website hosted on Cloudflare Pages.
 
-**The game library is currently empty by design.** The existing game files have been cleared so you can add games yourself through GitHub's website without downloading ZIP files.
-
 ## Live website
 
 https://lemon-games.pages.dev/
 
 The `main` branch publishes automatically to Cloudflare Pages.
 
-## Add a game without downloading it
+## Current catalog
+
+- **Snow Rider 3D** — Racing. The card opens the official developer's game page at [gamebiz.com/game/snow-rider-3d](https://gamebiz.com/game/snow-rider-3d). The game itself is hosted by its developer, not copied into this repository.
+
+## Add a self-hosted game without downloading it
 
 1. Find a GitHub project whose license allows redistribution. Keep the required license and attribution.
 2. Open its `index.html` on GitHub and click **Raw**.
@@ -20,9 +22,9 @@ The `main` branch publishes automatically to Cloudflare Pages.
 6. Repeat for every required CSS, JavaScript, image, audio, font, or other asset file, preserving each file's relative folder path.
 7. Open this repository's root `index.html`, find `const games = [`, and add the game to the array.
 8. Set the catalog `id` to `game-name` and `url` to `./games/game-name/`. Add a matching cover path under `./covers/`.
-9. Wait for Cloudflare Pages to publish the commit, then test the game on the live site.
+9. Wait for the site to publish, then test the game.
 
-The `games/README.md` file is also a quick reminder of these steps.
+The `games/README.md` file is a quick reminder of these steps.
 
 ## Catalog entry format
 
@@ -38,16 +40,17 @@ The `games/README.md` file is also a quick reminder of these steps.
 }
 ```
 
-The `id`, directory name, cover file, and local URL must match. Separate each entry with a comma.
+For an official game that remains hosted by its creator, use an external link instead of copying its code, and set `external: true`. External entries open in a new tab.
 
-## Existing website features
+The `id`, directory name, cover file, and local URL must match for self-hosted games. Separate each entry with a comma.
+
+## Website features
 
 - Search and category filters
 - A–Z and recently played sorting
 - Favorites and recently played games saved on the device
-- Full-size in-page player with reload and fullscreen controls
 - Responsive desktop and mobile layout
-- Locally hosted SVG cover artwork
+- Original SVG cover artwork
 - Web app manifest and service-worker caching for repeat visits
 
 ## Credits and licenses
