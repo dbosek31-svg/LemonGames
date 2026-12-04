@@ -97,7 +97,7 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 <div class="hero-actions"><a class="primary" href="#games">Browse games ↓</a><a class="secondary" href="#more">More games ↓</a></div>
 <div class="hero-meta"><span>🎮 <b id="heroCount">10</b> games</span><span>⭐ Save favorites</span><span>🍋 All hosted here</span></div>
 </div>
-<a class="feature" href="/games/rabbit-run/index.html" data-play="rabbit-run" aria-label="Play Rabbit Run on Lemon Games">
+<a class="feature" href="games/rabbit-run/index.html" data-play="rabbit-run" aria-label="Play Rabbit Run on Lemon Games">
 <img src="covers/rabbit-run.svg" alt="Rabbit Run game thumbnail">
 <div class="feature-label"><strong>🐇 Rabbit Run</strong><span>Play on Lemon Games →</span></div>
 </a>
@@ -175,16 +175,16 @@ function thumbSVG(g,index){
 }
 
 const games=[
-{id:"bowling",name:"Bowling",category:"Sports",host:"Lemon Games",url:"/games/bowling/index.html",image:thumbSVG({name:"Bowling"},0),emoji:"🎳",desc:"Aim, add spin, and knock down all ten pins.",tag:"ON SITE",local:true},
-{id:"crystal-match",name:"Crystal Match",category:"Puzzle",host:"Lemon Games Original",url:"/games/crystal-match/index.html",image:thumbSVG({name:"Crystal Match"},1),emoji:"💎",desc:"Match glowing crystals and build bigger combos.",tag:"ORIGINAL",local:true},
-{id:"gem-match",name:"Gem Match",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/gem-match/index.html",image:thumbSVG({name:"Gem Match"},2),emoji:"💠",desc:"Match gems and chain colorful cascades.",tag:"ON SITE",local:true},
-{id:"mini-golf",name:"Mini Golf",category:"Sports",host:"Lemon Games · Open source",url:"/games/mini-golf/index.html",image:thumbSVG({name:"Mini Golf"},3),emoji:"⛳",desc:"Play nine creative putting holes with physics.",tag:"ON SITE",local:true},
-{id:"paddle-pop",name:"Paddle Pop",category:"Arcade",host:"Lemon Games Original",url:"/games/paddle-pop/index.html",image:thumbSVG({name:"Paddle Pop"},4),emoji:"🏓",desc:"Keep the ball bouncing and clear every block.",tag:"ORIGINAL",local:true},
-{id:"rabbit-run",name:"Rabbit Run",category:"Adventure",host:"Lemon Games Original",url:"/games/rabbit-run/index.html",image:thumbSVG({name:"Rabbit Run"},5),emoji:"🐇",desc:"Dash, jump, and dodge obstacles on the way.",tag:"ORIGINAL",local:true},
-{id:"rush-hour",name:"Rush Hour",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/rush-hour/index.html",image:thumbSVG({name:"Rush Hour"},6),emoji:"🚗",desc:"Slide the cars to clear a path to the exit.",tag:"ON SITE",local:true},
-{id:"skybound",name:"Skybound",category:"Adventure",host:"Lemon Games Original",url:"/games/skybound/index.html",image:thumbSVG({name:"Skybound"},7),emoji:"☁️",desc:"Leap between floating platforms in the sky.",tag:"ORIGINAL",local:true},
-{id:"sokoban",name:"Sokoban",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/sokoban/index.html",image:thumbSVG({name:"Sokoban"},8),emoji:"📦",desc:"Push every crate onto its target in 30 levels.",tag:"ON SITE",local:true},
-{id:"water-sort",name:"Water Sort",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/water-sort/index.html",image:thumbSVG({name:"Water Sort"},9),emoji:"🧪",desc:"Sort the colors into matching tubes.",tag:"ON SITE",local:true}
+{id:"bowling",name:"Bowling",category:"Sports",host:"Lemon Games",url:"games/bowling/index.html",image:thumbSVG({name:"Bowling"},0),emoji:"🎳",desc:"Aim, add spin, and knock down all ten pins.",tag:"ON SITE",local:true},
+{id:"crystal-match",name:"Crystal Match",category:"Puzzle",host:"Lemon Games Original",url:"games/crystal-match/index.html",image:thumbSVG({name:"Crystal Match"},1),emoji:"💎",desc:"Match glowing crystals and build bigger combos.",tag:"ORIGINAL",local:true},
+{id:"gem-match",name:"Gem Match",category:"Puzzle",host:"Lemon Games · Open source",url:"games/gem-match/index.html",image:thumbSVG({name:"Gem Match"},2),emoji:"💠",desc:"Match gems and chain colorful cascades.",tag:"ON SITE",local:true},
+{id:"mini-golf",name:"Mini Golf",category:"Sports",host:"Lemon Games · Open source",url:"games/mini-golf/index.html",image:thumbSVG({name:"Mini Golf"},3),emoji:"⛳",desc:"Play nine creative putting holes with physics.",tag:"ON SITE",local:true},
+{id:"paddle-pop",name:"Paddle Pop",category:"Arcade",host:"Lemon Games Original",url:"games/paddle-pop/index.html",image:thumbSVG({name:"Paddle Pop"},4),emoji:"🏓",desc:"Keep the ball bouncing and clear every block.",tag:"ORIGINAL",local:true},
+{id:"rabbit-run",name:"Rabbit Run",category:"Adventure",host:"Lemon Games Original",url:"games/rabbit-run/index.html",image:thumbSVG({name:"Rabbit Run"},5),emoji:"🐇",desc:"Dash, jump, and dodge obstacles on the way.",tag:"ORIGINAL",local:true},
+{id:"rush-hour",name:"Rush Hour",category:"Puzzle",host:"Lemon Games · Open source",url:"games/rush-hour/index.html",image:thumbSVG({name:"Rush Hour"},6),emoji:"🚗",desc:"Slide the cars to clear a path to the exit.",tag:"ON SITE",local:true},
+{id:"skybound",name:"Skybound",category:"Adventure",host:"Lemon Games Original",url:"games/skybound/index.html",image:thumbSVG({name:"Skybound"},7),emoji:"☁️",desc:"Leap between floating platforms in the sky.",tag:"ORIGINAL",local:true},
+{id:"sokoban",name:"Sokoban",category:"Puzzle",host:"Lemon Games · Open source",url:"games/sokoban/index.html",image:thumbSVG({name:"Sokoban"},8),emoji:"📦",desc:"Push every crate onto its target in 30 levels.",tag:"ON SITE",local:true},
+{id:"water-sort",name:"Water Sort",category:"Puzzle",host:"Lemon Games · Open source",url:"games/water-sort/index.html",image:thumbSVG({name:"Water Sort"},9),emoji:"🧪",desc:"Sort the colors into matching tubes.",tag:"ON SITE",local:true}
 ];
 const featuredGames=games.slice(0,6);
 const moreGames=games.slice(6);
