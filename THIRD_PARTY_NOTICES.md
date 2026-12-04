@@ -68,3 +68,7 @@ Third-party names, trademarks, and game concepts remain with their respective ow
 
 - **Rabbit Run** — from [viveknaskar/rabbit-game](https://github.com/viveknaskar/rabbit-game), copyright (c) 2025 Vivek Naskar, under the MIT License. Its optional remote Google Font import was removed. See `LICENSES/rabbit-game-MIT.txt`.
 - **Box Runner** — from [JohnDev19/Box-Runner](https://github.com/JohnDev19/Box-Runner), copyright (c) 2024 JohnDev19, under the MIT License. Original author credits in the source were retained. See `LICENSES/box-runner-MIT.txt`.
+
+## Additional MIT-licensed strategy game
+
+- **Chess** — adapted from [NullCipherr/Retro-Games-Hub](https://github.com/NullCipherr/Retro-Games-Hub), copyright (c) 2026 NullCipherr, under the MIT License. Google Fonts requests were removed and the game's styles/scripts are hosted locally. See `LICENSES/retro-games-hub-MIT.txt`.
