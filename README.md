@@ -1,16 +1,16 @@
 # Lemon Games 🍋
 
-Lemon Games is a static browser-game website hosted on Cloudflare Pages.
+Lemon Games is a static browser-game website hosted on GitHub Pages.
 
 ## Live website
 
-https://lemon-games.pages.dev/
+https://dbosek31-svg.github.io/LemonGames/
 
-The `main` branch publishes automatically to Cloudflare Pages.
+The `main` branch publishes through GitHub Pages.
 
 ## Current catalog
 
-- **Snow Rider 3D** — Racing. The card opens the official developer's game page at [gamebiz.com/game/snow-rider-3d](https://gamebiz.com/game/snow-rider-3d). The game itself is hosted by its developer, not copied into this repository.
+The catalog is temporarily empty while the game collection is being rebuilt. No game cards currently send visitors to third-party gaming portals.
 
 ## Add a self-hosted game without downloading it
 
@@ -40,7 +40,7 @@ The `games/README.md` file is a quick reminder of these steps.
 }
 ```
 
-For an official game that remains hosted by its creator, use an external link instead of copying its code, and set `external: true`. External entries open in a new tab.
+Prefer self-hosted game files. Do not add external game-portal redirects to the catalog.
 
 The `id`, directory name, cover file, and local URL must match for self-hosted games. Separate each entry with a comma.
 
