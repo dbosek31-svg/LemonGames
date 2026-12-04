@@ -199,8 +199,9 @@ const games=[
 const $=id=>document.getElementById(id);
 const grid=$("grid"),favoriteGrid=$("favoriteGrid"),search=$("search"),player=$("player"),frame=$("gameFrame"),loading=$("loading");
 let category="All",favorites=new Set(),recent=[];
-try{favorites=new Set(JSON.parse(localStorage.getItem("lemon-favorites-v2")||"[]"))}catch(_){}
-try{recent=JSON.parse(localStorage.getItem("lemon-recent-v2")||"[]")}catch(_){recent=[]}
+try{const saved=JSON.parse(localStorage.getItem("lemon-favorites-v2")||"[]");favorites=new Set(Array.isArray(saved)?saved:[])}catch(_){}
+try{const saved=JSON.parse(localStorage.getItem("lemon-recent-v2")||"[]");recent=Array.isArray(saved)?saved.filter(x=>typeof x==="string"):[]}catch(_){}
+function safeStore(key,value){try{localStorage.setItem(key,value)}catch(_){}}
 let activeGame=null,loadTimer=null,toastTimer=null,favoritesOnly=false;
 
 function gameCard(g){
