@@ -1,27 +1,9 @@
-const CACHE_NAME = "lemon-games-v1";
+const CACHE_NAME = "lemon-games-v2";
 const CORE = [
-  "./", "./index.html", "./manifest.webmanifest", "./favicon.svg", "./games/i18n.js",
-  "./games/rabbit-run/game.js", "./games/rabbit-run/music.js", "./games/rabbit-run/style.css",
-  "./games/bowling/",
-  "./games/crystal-match/",
-  "./games/gem-match/",
-  "./games/mini-golf/",
-  "./games/paddle-pop/",
-  "./games/rabbit-run/",
-  "./games/rush-hour/",
-  "./games/skybound/",
-  "./games/sokoban/",
-  "./games/water-sort/",
-  "./covers/bowling.svg",
-  "./covers/crystal-match.svg",
-  "./covers/gem-match.svg",
-  "./covers/mini-golf.svg",
-  "./covers/paddle-pop.svg",
-  "./covers/rabbit-run.svg",
-  "./covers/rush-hour.svg",
-  "./covers/skybound.svg",
-  "./covers/sokoban.svg",
-  "./covers/water-sort.svg"
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./favicon.svg"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
