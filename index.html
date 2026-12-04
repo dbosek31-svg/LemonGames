@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0c18">
-<meta name="description" content="Lemon Games — original and open-source browser games, hosted and played right here.">
+<meta name="description" content="Lemon Games — browser game pages in one place.">
 <title>Lemon Games — Play games here</title>
 <style>
 :root{color-scheme:dark;--bg:#0d120e;--panel:#171e18;--panel2:#1d281f;--line:#2d3a2e;--text:#f3f7ef;--muted:#a2b09f;--lime:#d4fa73;--lime-ink:#1b2811;--shadow:0 20px 55px #0005}
@@ -84,27 +84,27 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 <nav class="nav">
 <a class="brand" href="./"><span class="brand-mark">🍋</span><span>Lemon <em>Games</em></span></a>
 <div class="navlinks"><a href="#games">Games</a><a href="#more">More games</a><a href="#favorites">Favorites</a></div>
-<label class="search" aria-label="Search games"><span>⌕</span><input id="search" type="search" placeholder="Search 10 games..." autocomplete="off"><span class="shortcut">/</span></label>
+<label class="search" aria-label="Search games"><span>⌕</span><input id="search" type="search" placeholder="Search 15 games..." autocomplete="off"><span class="shortcut">/</span></label>
 <button class="navbtn" id="settingsBtn" type="button">⚙ Settings</button>
 </nav>
 </header>
 <main>
 <section class="hero">
 <div class="hero-copy">
-<div class="eyebrow">Original &amp; open-source games · hosted here</div>
+<div class="eyebrow">15 game pages added to Lemon Games</div>
 <h1>Find your next<br><span>favorite game.</span></h1>
-<p>Every game below is hosted right here on Lemon Games. Pick one and play without being sent to another website.</p>
+<p>Pick a game below and launch its page inside the Lemon Games player.</p>
 <div class="hero-actions"><a class="primary" href="#games">Browse games ↓</a><a class="secondary" href="#more">More games ↓</a></div>
-<div class="hero-meta"><span>🎮 <b id="heroCount">10</b> games</span><span>⭐ Save favorites</span><span>🍋 All hosted here</span></div>
+<div class="hero-meta"><span>🎮 <b id="heroCount">15</b> games</span><span>⭐ Save favorites</span><span>🍋 All hosted here</span></div>
 </div>
-<a class="feature" href="games/rabbit-run/index.html" data-play="rabbit-run" aria-label="Play Rabbit Run on Lemon Games">
-<img src="covers/rabbit-run.svg" alt="Rabbit Run game thumbnail">
-<div class="feature-label"><strong>🐇 Rabbit Run</strong><span>Play on Lemon Games →</span></div>
+<a class="feature" href="games/snow-rider-3d/index.html" data-play="snow-rider-3d" aria-label="Play Snow Rider 3D on Lemon Games">
+<img src="covers/slope.svg" alt="Snow Rider 3D game thumbnail">
+<div class="feature-label"><strong>🛷 Snow Rider 3D</strong><span>Play on Lemon Games →</span></div>
 </a>
 </section>
 
 <section id="games">
-<div class="section-head"><div><h2>Featured games</h2><p>Original and open-source games hosted directly on Lemon Games.</p></div><span class="count" id="featuredCount">6 games</span></div>
+<div class="section-head"><div><h2>Featured games</h2><p>Choose a game and start playing.</p></div><span class="count" id="featuredCount">6 games</span></div>
 <div class="filters" id="filters">
 <button class="filter active" data-cat="All">All</button>
 <button class="filter" data-cat="Adventure">Adventure</button>
@@ -117,7 +117,7 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 </section>
 
 <section id="more">
-<div class="section-head"><div><h2>More games</h2><p>More games that run from this website.</p></div><span class="count" id="moreCount">4 games</span></div>
+<div class="section-head"><div><h2>More games</h2><p>More games to launch from Lemon Games.</p></div><span class="count" id="moreCount">4 games</span></div>
 <div class="more-grid" id="moreGrid"></div>
 <div class="empty" id="moreEmpty">No other games match that search.</div>
 </section>
@@ -127,8 +127,8 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 <div class="grid" id="favoriteGrid"></div>
 </section>
 
-<div class="note"><strong>About the games:</strong> Lemon Games originals and open-source games are hosted here. The open-source games retain their creator credits and MIT license notices. Game names and trademarks remain with their respective owners.</div>
-<footer class="footer"><span><strong>🍋 Lemon Games</strong> · all games hosted here.</span><span>Built for playing, not redirecting.</span></footer>
+<div class="note"><strong>About the games:</strong> The uploaded HTML pages are saved on Lemon Games. Some game content may still load from its original provider.</div>
+<footer class="footer"><span><strong>🍋 Lemon Games</strong> · your game hub.</span><span>Built for playing, not redirecting.</span></footer>
 </main>
 
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -175,17 +175,22 @@ function thumbSVG(g,index){
 }
 
 const games=[
-{id:"bowling",name:"Bowling",category:"Sports",host:"Lemon Games",url:"games/bowling/index.html",image:thumbSVG({name:"Bowling"},0),emoji:"🎳",desc:"Aim, add spin, and knock down all ten pins.",tag:"ON SITE",local:true},
-{id:"crystal-match",name:"Crystal Match",category:"Puzzle",host:"Lemon Games Original",url:"games/crystal-match/index.html",image:thumbSVG({name:"Crystal Match"},1),emoji:"💎",desc:"Match glowing crystals and build bigger combos.",tag:"ORIGINAL",local:true},
-{id:"gem-match",name:"Gem Match",category:"Puzzle",host:"Lemon Games · Open source",url:"games/gem-match/index.html",image:thumbSVG({name:"Gem Match"},2),emoji:"💠",desc:"Match gems and chain colorful cascades.",tag:"ON SITE",local:true},
-{id:"mini-golf",name:"Mini Golf",category:"Sports",host:"Lemon Games · Open source",url:"games/mini-golf/index.html",image:thumbSVG({name:"Mini Golf"},3),emoji:"⛳",desc:"Play nine creative putting holes with physics.",tag:"ON SITE",local:true},
-{id:"paddle-pop",name:"Paddle Pop",category:"Arcade",host:"Lemon Games Original",url:"games/paddle-pop/index.html",image:thumbSVG({name:"Paddle Pop"},4),emoji:"🏓",desc:"Keep the ball bouncing and clear every block.",tag:"ORIGINAL",local:true},
-{id:"rabbit-run",name:"Rabbit Run",category:"Adventure",host:"Lemon Games Original",url:"games/rabbit-run/index.html",image:thumbSVG({name:"Rabbit Run"},5),emoji:"🐇",desc:"Dash, jump, and dodge obstacles on the way.",tag:"ORIGINAL",local:true},
-{id:"rush-hour",name:"Rush Hour",category:"Puzzle",host:"Lemon Games · Open source",url:"games/rush-hour/index.html",image:thumbSVG({name:"Rush Hour"},6),emoji:"🚗",desc:"Slide the cars to clear a path to the exit.",tag:"ON SITE",local:true},
-{id:"skybound",name:"Skybound",category:"Adventure",host:"Lemon Games Original",url:"games/skybound/index.html",image:thumbSVG({name:"Skybound"},7),emoji:"☁️",desc:"Leap between floating platforms in the sky.",tag:"ORIGINAL",local:true},
-{id:"sokoban",name:"Sokoban",category:"Puzzle",host:"Lemon Games · Open source",url:"games/sokoban/index.html",image:thumbSVG({name:"Sokoban"},8),emoji:"📦",desc:"Push every crate onto its target in 30 levels.",tag:"ON SITE",local:true},
-{id:"water-sort",name:"Water Sort",category:"Puzzle",host:"Lemon Games · Open source",url:"games/water-sort/index.html",image:thumbSVG({name:"Water Sort"},9),emoji:"🧪",desc:"Sort the colors into matching tubes.",tag:"ON SITE",local:true}
-];
+{id:"snow-rider-3d",name:"Snow Rider 3D",category:"Adventure",host:"Uploaded HTML",url:"games/snow-rider-3d/index.html",emoji:"🛷",desc:"Race down snowy slopes and avoid obstacles.",tag:"NEW PAGE",local:true},
+{id:"retro-bowl",name:"Retro Bowl",category:"Sports",host:"Uploaded HTML",url:"games/retro-bowl/index.html",emoji:"🏈",desc:"A retro-style football game.",tag:"NEW PAGE",local:true},
+{id:"ragdoll-hit",name:"Ragdoll Hit",category:"Arcade",host:"Uploaded HTML",url:"games/ragdoll-hit/index.html",emoji:"🥊",desc:"Jump into a physics-based arcade challenge.",tag:"NEW PAGE",local:true},
+{id:"monkey-mart",name:"Monkey Mart",category:"Arcade",host:"Uploaded HTML",url:"games/monkey-mart/index.html",emoji:"🍌",desc:"Run a busy little supermarket.",tag:"NEW PAGE",local:true},
+{id:"level-devil",name:"Level Devil",category:"Arcade",host:"Uploaded HTML",url:"games/level-devil/index.html",emoji:"😈",desc:"Try to beat tricky platforming levels.",tag:"NEW PAGE",local:true},
+{id:"hills-of-steel",name:"Hills of Steel",category:"Sports",host:"Uploaded HTML",url:"games/hills-of-steel/index.html",emoji:"🛞",desc:"Drive a tank across hilly terrain.",tag:"NEW PAGE",local:true},
+{id:"geometry-game",name:"Geometry Game",category:"Arcade",host:"Uploaded HTML",url:"games/geometry-game/index.html",emoji:"🔷",desc:"Take on a geometric arcade challenge.",tag:"NEW PAGE",local:true},
+{id:"geometry-dash-world",name:"Geometry Dash World",category:"Arcade",host:"Uploaded HTML",url:"games/geometry-dash-world/index.html",emoji:"🟦",desc:"Jump through rhythm-based platforming levels.",tag:"NEW PAGE",local:true},
+{id:"sprunki",name:"Sprunki",category:"Arcade",host:"Uploaded HTML",url:"games/sprunki/index.html",emoji:"🎵",desc:"Experiment with sounds and characters.",tag:"NEW PAGE",local:true},
+{id:"geometry-dash-spam",name:"Geometry Dash Spam",category:"Arcade",host:"Uploaded HTML",url:"games/geometry-dash-spam/index.html",emoji:"⚡",desc:"Test your timing in a fast-paced challenge.",tag:"NEW PAGE",local:true},
+{id:"drive-mad",name:"Drive Mad",category:"Sports",host:"Uploaded HTML",url:"games/drive-mad/index.html",emoji:"🚙",desc:"Drive across tricky obstacle courses.",tag:"NEW PAGE",local:true},
+{id:"disaster-arena",name:"Disaster Arena",category:"Arcade",host:"Uploaded HTML",url:"games/disaster-arena/index.html",emoji:"🌪️",desc:"Stay on your feet through chaotic rounds.",tag:"NEW PAGE",local:true},
+{id:"crazy-cattle-3d",name:"Crazy Cattle 3D",category:"Arcade",host:"Uploaded HTML",url:"games/crazy-cattle-3d/index.html",emoji:"🐑",desc:"A chaotic 3D cattle arena game.",tag:"NEW PAGE",local:true},
+{id:"subway-surfers",name:"Subway Surfers",category:"Adventure",host:"Uploaded HTML",url:"games/subway-surfers/index.html",emoji:"🚆",desc:"Run, dodge, and collect your way forward.",tag:"NEW PAGE",local:true},
+{id:"temple-run-2",name:"Temple Run 2",category:"Adventure",host:"Uploaded HTML",url:"games/temple-run-2/index.html",emoji:"🏃",desc:"Escape through an endless running adventure.",tag:"NEW PAGE",local:true}
+
 const featuredGames=games.slice(0,6);
 const moreGames=games.slice(6);
 const allGames=games;
@@ -211,7 +216,7 @@ document.getElementById("compactSetting").addEventListener("click",()=>{settings
 document.getElementById("motionSetting").addEventListener("click",()=>{settings.motion=!settings.motion;saveSettings()});
 document.getElementById("clearFavorites").addEventListener("click",()=>{favorites.clear();localStorage.setItem("lemon-favorites","[]");render();renderFavorites()});
 const playerModal=document.getElementById("playerModal"),gameFrame=document.getElementById("gameFrame");
-function openGame(g){if(!g||!g.local)return;document.getElementById("playerTitle").textContent=g.name;document.getElementById("playerHostBadge").textContent="🍋 PLAYING ON LEMON GAMES";document.getElementById("playerNote").textContent="This game is served from Lemon Games. You are staying on this website.";gameFrame.src=g.url;playerModal.classList.add("show");}
+function openGame(g){if(!g||!g.local)return;document.getElementById("playerTitle").textContent=g.name;document.getElementById("playerHostBadge").textContent="🍋 PLAYING ON LEMON GAMES";document.getElementById("playerNote").textContent="This game page is part of Lemon Games. Some gameplay content may load from its original provider.";gameFrame.src=g.url;playerModal.classList.add("show");}
 function closeGame(){playerModal.classList.remove("show");gameFrame.src="about:blank";}
 document.addEventListener("click",e=>{const link=e.target.closest("[data-play]");if(link){e.preventDefault();openGame(byId.get(link.getAttribute("data-play")));}});
 document.getElementById("closePlayer").onclick=closeGame;
