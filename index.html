@@ -49,7 +49,7 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 .btn-primary{background:var(--lemon);color:#272a22;box-shadow:0 7px 22px #f7dc5b25;border:0}
 .btn-secondary{background:#132a31;border:1px solid #76908a;color:#f2f7ef}
 .btn-primary:hover,.btn-secondary:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.hero-visual{position:relative;z-index:1;justify-self:end;width:min(100%,440px);aspect-ratio:1.45/1}
+.hero-visual{position:relative;z-index:1;justify-self:end;width:min(100%,440px);aspect-ratio:1.45/1;border:0;padding:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
 .hero-image-shell{position:absolute;inset:0 14px 12px 0;overflow:hidden;border-radius:19px;border:1px solid #ffffff40;background:#203342;transform:rotate(2deg);box-shadow:0 24px 48px #0008}
 .hero-image-shell img{display:block;width:100%;height:100%;object-fit:cover}
 .hero-game-tag{position:absolute;z-index:3;left:6px;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #ffffff32;border-radius:13px;background:#0e1824ed;backdrop-filter:blur(12px)}
@@ -336,8 +336,7 @@ function openGame(id){
  player.classList.add("show");
  document.body.style.overflow="hidden";
  clearTimeout(loadTimer);
- frame.src="about:blank";
- setTimeout(()=>{if(activeGame===game)frame.src=game.url},80);
+ frame.src=game.url;
  recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store("lemon-recent-v3",recent);
  renderRecent();
  loadTimer=setTimeout(()=>{
@@ -353,9 +352,16 @@ function closeGame(){
 }
 function reloadGame(){
  if(!activeGame)return;
- const id=activeGame.id;loading.classList.remove("hidden");
+ loading.classList.remove("hidden");
  $("playerStatus").textContent="Reloading game…";
- clearTimeout(loadTimer);openGame(id);
+ clearTimeout(loadTimer);
+ frame.src=activeGame.url;
+ loadTimer=setTimeout(()=>{
+  if(activeGame&&!loading.classList.contains("hidden")){
+   loading.classList.add("hidden");
+   $("playerStatus").textContent="No response yet. The provider or network may be blocking this embed.";
+  }
+ },15000);
 }
 document.addEventListener("click",e=>{
  const fav=e.target.closest("[data-fav]");
