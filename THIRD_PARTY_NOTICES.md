@@ -63,3 +63,8 @@ The pages are hosted locally under `games/<game-id>/index.html`. The shared lang
 - **Spacebar Clicker** — original Lemon Games clicker.
 
 Third-party names, trademarks, and game concepts remain with their respective owners.
+
+## Additional MIT-licensed runner games
+
+- **Rabbit Run** — from [viveknaskar/rabbit-game](https://github.com/viveknaskar/rabbit-game), copyright (c) 2025 Vivek Naskar, under the MIT License. Its optional remote Google Font import was removed. See `LICENSES/rabbit-game-MIT.txt`.
+- **Box Runner** — from [JohnDev19/Box-Runner](https://github.com/JohnDev19/Box-Runner), copyright (c) 2024 JohnDev19, under the MIT License. Original author credits in the source were retained. See `LICENSES/box-runner-MIT.txt`.

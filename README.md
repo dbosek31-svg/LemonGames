@@ -10,9 +10,9 @@ The `main` branch publishes through GitHub Pages.
 
 ## Current catalog
 
-The collection has 49 locally hosted browser games. The game pages are stored under `games/`; catalog cards open local Lemon Games URLs rather than third-party game portals.
+The collection has 51 locally hosted browser games. The game pages are stored under `games/`; catalog cards open local Lemon Games URLs rather than third-party game portals.
 
-The collection includes arcade, puzzle, sports, board, and clicker games. The source and license credits are documented in `THIRD_PARTY_NOTICES.md`.
+The collection includes arcade, puzzle, sports, board, clicker, and runner games. The source and license credits are documented in `THIRD_PARTY_NOTICES.md`.
 
 ## Add a self-hosted game without downloading it
 
