@@ -1,40 +1,37 @@
 # Lemon Games 🍋
 
-Lemon Games is a small browser-game site where every catalog game is hosted in this repository and opens inside the Lemon Games player. The catalog currently includes 13 game pages.
+Lemon Games is a browser arcade with ten small games hosted directly in this repository.
 
-## Open the website
+## Live website
 
 https://lemon-games.pages.dev/
 
-The `main` branch is connected to Cloudflare Pages and publishes automatically to the URL above.
+The `main` branch publishes automatically to Cloudflare Pages.
 
-## Games included
+## Games on the homepage
 
-- Crazy Cattle 3D
-- Disaster Arena
-- Drive Mad
-- Geometry Dash Spam
-- Geometry Dash World
-- Geometry Game
-- Level Devil
-- Monkey Mart
-- Retro Bowl
-- Snow Rider 3D
-- Sprunki
-- Subway Surfers
-- Temple Run 2
+- Bowling
+- Crystal Match
+- Gem Match
+- Mini Golf
+- Paddle Pop
+- Rabbit Run
+- Rush Hour
+- Skybound
+- Sokoban
+- Water Sort
 
-The game pages are stored in this repository. Some gameplay is loaded in an embedded frame from a third-party game host, so availability and embedding permissions depend on that provider.
+These ten games are self-contained local game pages. The homepage opens the local pages in its player; the featured gameplay does not depend on third-party game-host iframe embeds.
 
 ## Website features
 
-- A custom illustrated thumbnail for every game
 - Search and category filters
-- Favorites saved on this device
-- Light and dark themes
-- Compact card and reduced-motion settings
-- A built-in player that opens the local game pages, with a direct-open fallback if a third-party embed is blocked
+- Favorites and recently played games saved on the device
+- Random game picker
+- Large in-page game player with restart and fullscreen controls
+- Responsive cards and layouts
+- Web-sourced gameplay thumbnails (image sources are listed in `THUMBNAIL_CREDITS.md`)
 
-## Game hosting and credits
+## Credits and licenses
 
-The Lemon Games catalog and wrapper pages are maintained in this repository. Gameplay for some titles is embedded from third-party hosts, so those games depend on the host's availability and embedding rules. Game names, trademarks, and third-party game content remain the property of their respective owners. The Lemon Games site UI and original code are maintained separately from those third-party games.
+Game source, artwork, and bundled libraries retain the licenses and attribution notices included with their files. The project-wide license is MIT. Names and trademarks remain with their respective owners.
