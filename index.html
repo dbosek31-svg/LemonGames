@@ -254,7 +254,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
 
 <main>
   <section class="page active" id="page-home">
-    <div class="hero">
+    <div class="hero" style="grid-template-columns:1fr">
       <div class="hero-copy">
         <span class="eyebrow">A better place to play</span>
         <h1>Your games.<br><span>One place.</span></h1>
@@ -264,14 +264,10 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
           <button class="btn-secondary" data-page="categories">Explore categories</button>
         </div>
       </div>
-      <button class="hero-visual" data-play="snow-rider-3d" aria-label="Open Snow Rider 3D">
-        <div class="hero-image-shell"><img src="https://raw.githubusercontent.com/gio2131/nexusgames2/main/assets/img/snow-rider-3d.webp" alt="Snow Rider 3D gameplay thumbnail"></div>
-        <div class="hero-game-tag"><strong>Snow Rider 3D</strong><span>PLAY ↗</span></div>
-      </button>
-      <div class="hero-stats"><span class="stat">1 game</span><span class="stat">Official version</span></div>
+
     </div>
 
-    <div class="section-head"><div><h2>Featured game</h2><p>Start with the game you just added.</p></div><button class="text-link" data-page="games">See all games →</button></div>
+    <div class="section-head"><div><h2>Game library</h2><p>New games are being added.</p></div><button class="text-link" data-page="games">See all games →</button></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
 
     <div class="section-head"><div><h2>Browse by category</h2><p>Pick the kind of game you feel like playing.</p></div><button class="text-link" data-page="categories">All categories →</button></div>
@@ -279,21 +275,21 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
   </section>
 
   <section class="page" id="page-games">
-    <div class="section-head"><div><h2>All games</h2><p>Your selected browser games, all in one collection.</p></div><span class="result-count" id="gameCount">10 games</span></div>
+    <div class="section-head"><div><h2>All games</h2><p>Your selected browser games, all in one collection.</p></div><span class="result-count" id="gameCount">0 games</span></div>
     <div class="toolbar"><div class="filters" id="gameFilters"></div><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
     <div class="grid" id="gameGrid"></div>
     <div class="empty" id="gameEmpty">No games match that search. Try another title or category.</div>
   </section>
 
   <section class="page" id="page-categories">
-    <div class="section-head"><div><h2>Categories</h2><p>Choose Racing to find Snow Rider 3D.</p></div></div>
+    <div class="section-head"><div><h2>Categories</h2><p>Browse games by category as the collection grows.</p></div></div>
     <div class="category-grid" id="categoryGrid"></div><div class="empty" id="categoryEmpty" style="display:none">No categories yet.</div>
   </section>
 
   <section class="page" id="page-favorites">
     <div class="section-head"><div><h2>Your favorites</h2><p>Games you save on this device.</p></div><span class="result-count" id="favoriteCount">0 saved</span></div>
     <div class="grid" id="favoriteGrid"></div>
-    <div class="empty" id="favoriteEmpty">No saved games yet. Tap the ☆ on Snow Rider 3D to save it here.</div>
+    <div class="empty" id="favoriteEmpty">No saved games yet. Add games to your favorites as the library grows.</div>
   </section>
 
   <section class="page" id="page-more">
@@ -319,7 +315,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
     <div class="empty" id="recentEmpty">You haven't opened a game yet.</div>
   </section>
 
-  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>One game · official developer link.</span></footer>
+  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>No external game redirects.</span></footer>
 </main>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -345,7 +341,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
 <script>
 (()=>{
 "use strict";
-const games=[{"id":"snow-rider-3d","name":"Snow Rider 3D","category":"Racing","emoji":"","description":"Race down snowy slopes, dodge obstacles, and collect gifts in the official game.","image":"https://raw.githubusercontent.com/gio2131/nexusgames2/main/assets/img/snow-rider-3d.webp","url":"https://gamebiz.com/game/snow-rider-3d","external":true}];
+const games=[];
 const $=id=>document.getElementById(id);
 const allCats=[...new Set(games.map(g=>g.category))];
 let activeGame=null,activeCategory="All",toastTimer=null,loadTimer=null;
