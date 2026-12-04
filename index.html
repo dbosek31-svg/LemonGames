@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0c18">
-<meta name="description" content="Lemon Games — a clean directory of real browser games from their original publishers.">
-<title>Lemon Games — Play real browser games</title>
+<meta name="description" content="Lemon Games — original and open-source browser games, hosted and played right here.">
+<title>Lemon Games — Play games here</title>
 <style>
 :root{color-scheme:dark;--bg:#0d120e;--panel:#171e18;--panel2:#1d281f;--line:#2d3a2e;--text:#f3f7ef;--muted:#a2b09f;--lime:#d4fa73;--lime-ink:#1b2811;--shadow:0 20px 55px #0005}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 76% -18%,#2a472b 0,transparent 37%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
@@ -84,42 +84,40 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 <nav class="nav">
 <a class="brand" href="./"><span class="brand-mark">🍋</span><span>Lemon <em>Games</em></span></a>
 <div class="navlinks"><a href="#games">Games</a><a href="#more">More games</a><a href="#favorites">Favorites</a></div>
-<label class="search" aria-label="Search games"><span>⌕</span><input id="search" type="search" placeholder="Search 49 games..." autocomplete="off"><span class="shortcut">/</span></label>
+<label class="search" aria-label="Search games"><span>⌕</span><input id="search" type="search" placeholder="Search 10 games..." autocomplete="off"><span class="shortcut">/</span></label>
 <button class="navbtn" id="settingsBtn" type="button">⚙ Settings</button>
 </nav>
 </header>
 <main>
 <section class="hero">
 <div class="hero-copy">
-<div class="eyebrow">Real games · Original publishers</div>
+<div class="eyebrow">Original &amp; open-source games · hosted here</div>
 <h1>Find your next<br><span>favorite game.</span></h1>
-<p>Browse real browser games and open-source games from their creators. Pick a game and play right here whenever its source allows it.</p>
-<div class="hero-actions"><a class="primary" href="#games">Browse games ↓</a><a class="secondary" href="https://poki.com/en" target="_blank" rel="noopener noreferrer">Explore Poki ↗</a></div>
-<div class="hero-meta"><span>🎮 <b id="heroCount">49</b> game links</span><span>⭐ Save favorites</span><span>⚡ Opens on the game host</span></div>
+<p>Every game below is hosted right here on Lemon Games. Pick one and play without being sent to another website.</p>
+<div class="hero-actions"><a class="primary" href="#games">Browse games ↓</a><a class="secondary" href="#more">More games ↓</a></div>
+<div class="hero-meta"><span>🎮 <b id="heroCount">10</b> games</span><span>⭐ Save favorites</span><span>🍋 All hosted here</span></div>
 </div>
-<a class="feature" href="https://gamebiz.com/game/snow-rider-3d" data-play="snow" aria-label="Play official Snow Rider 3D on gamebiz">
-<img src="https://gamebiz.com/_next/image?q=75&url=%2Fimg%2Fsnow-rider-3d.webp&w=3840" alt="Snow Rider 3D official game artwork">
-<div class="feature-label"><strong>❄ Snow Rider 3D</strong><span>Official creator page ↗</span></div>
+<a class="feature" href="/games/rabbit-run/index.html" data-play="rabbit-run" aria-label="Play Rabbit Run on Lemon Games">
+<img src="covers/rabbit-run.svg" alt="Rabbit Run game thumbnail">
+<div class="feature-label"><strong>🐇 Rabbit Run</strong><span>Play on Lemon Games →</span></div>
 </a>
 </section>
 
 <section id="games">
-<div class="section-head"><div><h2>Featured games</h2><p>Featured picks, including games hosted on Lemon Games and original publisher pages.</p></div><span class="count" id="featuredCount">12 games</span></div>
+<div class="section-head"><div><h2>Featured games</h2><p>Original and open-source games hosted directly on Lemon Games.</p></div><span class="count" id="featuredCount">6 games</span></div>
 <div class="filters" id="filters">
 <button class="filter active" data-cat="All">All</button>
-<button class="filter" data-cat="Racing">Racing</button>
-<button class="filter" data-cat="Runner">Runners</button>
-<button class="filter" data-cat="Sports">Sports</button>
-<button class="filter" data-cat="Skill">Skill</button>
-<button class="filter" data-cat="Casual">Casual</button>
+<button class="filter" data-cat="Adventure">Adventure</button>
+<button class="filter" data-cat="Arcade">Arcade</button>
 <button class="filter" data-cat="Puzzle">Puzzle</button>
+<button class="filter" data-cat="Sports">Sports</button>
 </div>
 <div class="grid" id="featuredGrid"></div>
 <div class="empty" id="featuredEmpty">No featured games match that search.</div>
 </section>
 
 <section id="more">
-<div class="section-head"><div><h2>More games</h2><p>More games with illustrated thumbnails and a mix of original hosts.</p></div><span class="count" id="moreCount">36 more</span></div>
+<div class="section-head"><div><h2>More games</h2><p>More games that run from this website.</p></div><span class="count" id="moreCount">4 games</span></div>
 <div class="more-grid" id="moreGrid"></div>
 <div class="empty" id="moreEmpty">No other games match that search.</div>
 </section>
@@ -129,8 +127,8 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 <div class="grid" id="favoriteGrid"></div>
 </section>
 
-<div class="note"><strong>About the games:</strong> Some games are hosted here from open-source HTML projects under their published licenses. Other games remain on their original publishers; those may not embed if the publisher blocks it. Game names and original artwork belong to their respective owners.</div>
-<footer class="footer"><span><strong>🍋 Lemon Games</strong> · pick a game and go.</span><span><a href="https://poki.com/en" target="_blank" rel="noopener noreferrer">Poki</a> · <a href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer">CrazyGames</a> · <a href="https://gamebiz.com/" target="_blank" rel="noopener noreferrer">gamebiz</a></span></footer>
+<div class="note"><strong>About the games:</strong> Lemon Games originals and open-source games are hosted here. The open-source games retain their creator credits and MIT license notices. Game names and trademarks remain with their respective owners.</div>
+<footer class="footer"><span><strong>🍋 Lemon Games</strong> · all games hosted here.</span><span>Built for playing, not redirecting.</span></footer>
 </main>
 
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -145,7 +143,7 @@ body.light{color-scheme:light;--bg:#f4f2ff;--panel:#fff;--panel2:#efedfc;--line:
 
 <div class="modal-backdrop player-backdrop" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
 <div class="player-shell">
-<div class="player-head"><strong id="playerTitle">Now playing</strong><div class="player-actions"><a class="player-action" id="playerOriginal" href="#" target="_blank" rel="noopener noreferrer">Open original ↗</a><button class="player-action" id="playerFullscreen" type="button">Full screen</button><button class="player-action" id="closePlayer" type="button" aria-label="Close game">✕</button></div></div>
+<div class="player-head"><strong id="playerTitle">Now playing</strong><div class="player-actions"><span class="player-action" id="playerHostBadge">🍋 ON LEMON GAMES</span><button class="player-action" id="playerFullscreen" type="button">Full screen</button><button class="player-action" id="closePlayer" type="button" aria-label="Close game">✕</button></div></div>
 <div class="player-frame"><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div class="player-note" id="playerNote">Some original publishers prevent embedding. When that happens, use the original game link.</div>
 </div>
@@ -156,7 +154,15 @@ function thumbSVG(g,index){
  const palettes=[["#101b3a","#533d9c","#65d8ff","#ffd166"],["#1b1640","#6b3ba8","#ff8fba","#76e5dc"],["#112c4b","#245c91","#7ce4ff","#fbbf6b"],["#25173c","#703f88","#ff9f6e","#a9e3ff"],["#152640","#405ba4","#ffd166","#c39bff"],["#202044","#794b9f","#ff76a8","#70e0ef"]];
  const p=palettes[Math.abs(index)%palettes.length],n=(g.name||"game").toLowerCase();let art="";
  const stars='<g fill="#fff" opacity=".72"><circle cx="54" cy="42" r="2"/><circle cx="396" cy="49" r="2"/><circle cx="347" cy="91" r="1.6"/><circle cx="105" cy="97" r="1.5"/><circle cx="432" cy="140" r="1.4"/></g>';
- if(/hill|drive|drift|car|race|rush hour/.test(n)) art='<path d="M0 198 Q120 145 230 202 T480 175 V270 H0Z" fill="#161b35"/><path d="M0 215 Q120 163 230 220 T480 193" fill="none" stroke="#e3d7ff" stroke-width="5" stroke-dasharray="19 18"/><g transform="translate(170 132)"><path d="M0 45 L19 17 Q26 8 42 8 H94 Q109 8 119 25 L139 45 L133 63 H8Z" fill="'+p[2]+'"/><path d="M35 15 H90 L108 38 H23Z" fill="#c8eaff"/><circle cx="34" cy="63" r="14" fill="#101426" stroke="#cbd5ff" stroke-width="5"/><circle cx="111" cy="63" r="14" fill="#101426" stroke="#cbd5ff" stroke-width="5"/></g>';
+ if(/water sort/.test(n)) art='<g transform="translate(105 52)"><g stroke="#e7f7ff" stroke-width="7" fill="#ffffff" fill-opacity=".12"><path d="M18 8 H76 L70 167 Q47 188 24 167Z"/><path d="M105 8 H163 L157 167 Q134 188 111 167Z"/><path d="M192 8 H250 L244 167 Q221 188 198 167Z"/></g><path d="M25 118 H69 L68 164 Q47 181 27 164Z" fill="#ff79a9"/><path d="M112 92 H156 L155 164 Q134 181 114 164Z" fill="#66d9ff"/><path d="M199 64 H243 L242 164 Q221 181 201 164Z" fill="#f6cf63"/><path d="M24 119 H69 M111 93 H156 M198 65 H243" stroke="#fff" stroke-width="3" opacity=".65"/></g>';
+ else if(/bowling/.test(n)) art='<ellipse cx="240" cy="229" rx="175" ry="22" fill="#10172c"/><path d="M135 212 L174 75 Q240 48 306 75 L345 212Z" fill="#d8f4e5" opacity=".18"/><g fill="#fff5e6" stroke="#d8e5ff" stroke-width="4"><path d="M190 79 Q181 42 207 36 Q233 37 224 77Z"/><path d="M229 65 Q216 18 244 15 Q270 22 258 68Z"/><path d="M266 80 Q258 42 282 35 Q308 43 297 83Z"/><path d="M212 117 Q203 80 229 75 Q255 80 246 119Z"/><path d="M252 121 Q243 84 269 80 Q293 86 284 124Z"/></g><path d="M194 45 H225 M232 29 H260 M269 45 H299" stroke="#ef697c" stroke-width="10" stroke-linecap="round"/><circle cx="240" cy="189" r="35" fill="'+p[2]+'" stroke="#fff" stroke-width="5"/><circle cx="229" cy="180" r="5" fill="#14233b"/><circle cx="249" cy="180" r="5" fill="#14233b"/><circle cx="239" cy="198" r="5" fill="#14233b"/>';
+ else if(/mini golf/.test(n)) art='<path d="M0 205 Q110 147 230 192 T480 170 V270 H0Z" fill="#25885c"/><path d="M0 218 Q110 160 230 205 T480 183" fill="none" stroke="#a8f09a" stroke-width="7"/><ellipse cx="337" cy="190" rx="44" ry="12" fill="#0a201e"/><path d="M123 54 V192" stroke="#f4f7ff" stroke-width="7"/><path d="M130 57 L208 82 L130 109Z" fill="'+p[3]+'"/><circle cx="244" cy="184" r="13" fill="#fff" stroke="#d8e9ff" stroke-width="4"/><path d="M244 167 Q265 127 292 153" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 8"/>';
+ else if(/crystal match/.test(n)) art='<g stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M240 36 L304 105 L240 221 L176 105Z" fill="'+p[2]+'"/><path d="M240 36 L240 221 L176 105Z" fill="#fff" opacity=".22"/><path d="M240 36 L304 105 L240 105Z" fill="'+p[3]+'"/><path d="M95 131 L126 166 L95 220 L64 166Z" fill="#ff8fba"/><path d="M379 92 L411 130 L379 185 L347 130Z" fill="#fbd36a"/></g><path d="M240 19 V0 M322 57 L338 41 M145 77 L129 62" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+ else if(/gem match/.test(n)) art='<g transform="translate(114 48) rotate(-6 120 90)" stroke="#fff" stroke-width="3"><rect width="252" height="180" rx="19" fill="#11172f" stroke="#a5a4ff" stroke-width="5"/><g fill="'+p[2]+'"><path d="M41 20 L65 43 L41 68 L17 43Z"/><path d="M123 20 L147 43 L123 68 L99 43Z"/><path d="M205 20 L229 43 L205 68 L181 43Z"/></g><g fill="'+p[3]+'"><path d="M82 82 L106 105 L82 130 L58 105Z"/><path d="M164 82 L188 105 L164 130 L140 105Z"/></g><g fill="#ff80ac"><path d="M41 140 L65 163 L41 186 L17 163Z"/><path d="M205 140 L229 163 L205 186 L181 163Z"/></g></g>';
+ else if(/paddle pop/.test(n)) art='<g transform="translate(72 42)"><g fill="#ffcf72"><rect x="38" y="10" width="80" height="22" rx="7"/><rect x="132" y="10" width="80" height="22" rx="7"/><rect x="226" y="10" width="80" height="22" rx="7"/></g><g fill="#ff8caf"><rect x="38" y="40" width="80" height="22" rx="7"/><rect x="132" y="40" width="80" height="22" rx="7"/><rect x="226" y="40" width="80" height="22" rx="7"/></g><path d="M35 184 H315" stroke="#66d9ff" stroke-width="17" stroke-linecap="round"/><path d="M172 153 Q194 127 214 106" stroke="#fff" stroke-width="4" stroke-dasharray="7 8" fill="none"/><circle cx="229" cy="88" r="18" fill="'+p[3]+'" stroke="#fff" stroke-width="4"/></g>';
+ else if(/rabbit run/.test(n)) art='<path d="M0 216 Q100 181 212 216 T480 205 V270 H0Z" fill="#248b60"/><path d="M0 226 Q100 191 212 226 T480 215" stroke="#9ce47c" stroke-width="8" fill="none"/><ellipse cx="238" cy="166" rx="54" ry="40" fill="#f4f0ec"/><circle cx="280" cy="132" r="32" fill="#fffaf4"/><path d="M267 108 Q247 27 267 20 Q288 24 284 111Z M290 107 Q307 34 324 41 Q332 66 308 120Z" fill="#fffaf4" stroke="#e6d9ec" stroke-width="4"/><circle cx="290" cy="131" r="5" fill="#24243c"/><circle cx="313" cy="144" r="6" fill="#f18cae"/><path d="M194 185 Q143 184 156 140" stroke="#fffaf4" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M92 189 L110 153 L128 189Z" fill="#ff9b55"/><path d="M103 165 V146" stroke="#74bf67" stroke-width="5"/>';
+ else if(/skybound/.test(n)) art='<circle cx="365" cy="64" r="37" fill="#ffe39b"/><path d="M0 222 L96 132 L160 190 L260 80 L350 170 L426 112 L480 166 V270 H0Z" fill="#324b83"/><path d="M0 246 L115 177 L188 226 L289 151 L380 220 L480 168 V270 H0Z" fill="#25395d"/><g fill="#65d8ff"><rect x="62" y="183" width="98" height="15" rx="7"/><rect x="220" y="131" width="110" height="15" rx="7"/><rect x="355" y="183" width="84" height="15" rx="7"/></g><circle cx="245" cy="109" r="16" fill="'+p[3]+'" stroke="#fff" stroke-width="3"/><path d="M245 125 V151 M245 135 L227 145 M245 135 L261 145 M245 151 L230 168 M245 151 L260 168" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
+ else if(/hill|drive|drift|car|race|rush hour/.test(n)) art='<path d="M0 198 Q120 145 230 202 T480 175 V270 H0Z" fill="#161b35"/><path d="M0 215 Q120 163 230 220 T480 193" fill="none" stroke="#e3d7ff" stroke-width="5" stroke-dasharray="19 18"/><g transform="translate(170 132)"><path d="M0 45 L19 17 Q26 8 42 8 H94 Q109 8 119 25 L139 45 L133 63 H8Z" fill="'+p[2]+'"/><path d="M35 15 H90 L108 38 H23Z" fill="#c8eaff"/><circle cx="34" cy="63" r="14" fill="#101426" stroke="#cbd5ff" stroke-width="5"/><circle cx="111" cy="63" r="14" fill="#101426" stroke="#cbd5ff" stroke-width="5"/></g>';
  else if(/water|aquapark|pool/.test(n)) art='<path d="M0 178 Q65 150 120 178 T240 178 T360 178 T480 178 V270 H0Z" fill="#1d6b9c"/><path d="M-10 120 Q80 20 165 105 T340 105 T500 60" fill="none" stroke="'+p[2]+'" stroke-width="27" stroke-linecap="round"/><path d="M-10 120 Q80 20 165 105 T340 105 T500 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><circle cx="315" cy="185" r="17" fill="'+p[3]+'" stroke="#fff" stroke-width="4"/>';
  else if(/ping|basket|soccer|football|cricket|tennis|bowling|golf|stars/.test(n)) art='<ellipse cx="240" cy="222" rx="170" ry="24" fill="#111b34"/><path d="M55 211 Q240 130 425 211" fill="none" stroke="'+p[2]+'" stroke-width="8"/><circle cx="298" cy="132" r="48" fill="'+p[3]+'" stroke="#fff" stroke-width="5"/><path d="M262 132 Q298 95 334 132 M298 84 V180 M263 132 H333" stroke="#fff" stroke-width="4" fill="none" opacity=".82"/><path d="M100 68 V205 M100 68 H145" stroke="#dbe9ff" stroke-width="9" stroke-linecap="round"/>';
  else if(/watermelon|fruit|pizza|goods|toy|repair/.test(n)) art='<circle cx="232" cy="151" r="75" fill="'+p[3]+'"/><circle cx="232" cy="151" r="60" fill="'+p[2]+'"/><path d="M232 92 Q202 142 232 210 Q262 142 232 92Z" fill="#fff" opacity=".72"/><g fill="#1c1e36"><ellipse cx="214" cy="145" rx="4" ry="8"/><ellipse cx="246" cy="160" rx="4" ry="8"/><ellipse cx="230" cy="181" rx="4" ry="8"/></g><circle cx="340" cy="90" r="19" fill="#ffca66"/><circle cx="122" cy="197" r="13" fill="#ff84ad"/>';
@@ -169,67 +175,20 @@ function thumbSVG(g,index){
 }
 
 const games=[
-{id:"snow",name:"Snow Rider 3D",category:"Racing",host:"gamebiz",url:"https://gamebiz.com/game/snow-rider-3d",image:"https://gamebiz.com/_next/image?q=75&url=%2Fimg%2Fsnow-rider-3d.webp&w=3840",emoji:"❄️",desc:"The official sled-racing game from its creator.",tag:"OFFICIAL"},
-{id:"subway",name:"Subway Surfers",category:"Runner",host:"Poki",url:"https://poki.com/en/g/subway-surfers",image:"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D363%2Cheight%3D204%2Cfit%3Dcover%2Cf%3Dauto/39b7761b597b91d0a9386f93640fd5a0/c/subway-surfers-train-obstacles.png",emoji:"🚆",desc:"Dodge trains, grab coins, and keep the run going.",tag:"POPULAR"},
-{id:"drive",name:"Drive Mad",category:"Racing",host:"Poki",url:"https://poki.com/en/g/drive-mad",image:"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D363%2Cheight%3D204%2Cfit%3Dcover%2Cf%3Dauto/4c94ff6d0b540d8b3c449b10e13e243c/c/drive-mad-first-gear.png",emoji:"🚙",desc:"Balance your car across wild physics levels.",tag:"POPULAR"},
-{id:"polytrack",name:"PolyTrack",category:"Racing",host:"Poki",url:"https://poki.com/en/g/polytrack",image:"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D363%2Cheight%3D204%2Cfit%3Dcover%2Cf%3Dauto/823b4e5514d0f42a7e5e1cce72c3c89b/c/polytrack-racing-circuit-corner.png",emoji:"🏎️",desc:"Low-poly time trials and custom race tracks.",tag:"RACING"},
-{id:"drift",name:"Drift Boss",category:"Racing",host:"Poki",url:"https://poki.com/en/g/drift-boss",image:"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D363%2Cheight%3D204%2Cfit%3Dcover%2Cf%3Dauto/8117d934ac67ffc90c6dc639f293eab8/c/drift-boss-main-menu.png",emoji:"🚘",desc:"One-button drifting on a narrow track.",tag:"ARCADE"},
-{id:"hook",name:"Stickman Hook",category:"Skill",host:"Poki",url:"https://poki.com/en/g/stickman-hook",image:"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D363%2Cheight%3D204%2Cfit%3Dcover%2Cf%3Dauto/5f0e2dce53bd9929e0d4feaee103b81a/c/stickman-hook-level-cleared.png",emoji:"🪝",desc:"Swing through levels using timing and momentum.",tag:"SKILL"},
-{id:"retro",name:"Retro Bowl",category:"Sports",host:"Poki",url:"https://poki.com/en/g/retro-bowl",image:"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D363%2Cheight%3D204%2Cfit%3Dcover%2Cf%3Dauto/50263b0ff141f0a253152ce2f3e8ccac/c/retro-bowl-offensive-play-routes-first-quarter.png",emoji:"🏈",desc:"Build a team and run your own football season.",tag:"SPORTS"},
-{id:"monkey",name:"Monkey Mart",category:"Casual",host:"Poki",url:"https://poki.com/en/g/monkey-mart",image:"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D363%2Cheight%3D204%2Cfit%3Dcover%2Cf%3Dauto/4c99063cc6f70aa0b4fc523dfc9acfe5/c/monkey-mart-banana-stand.png",emoji:"🐒",desc:"Run a store, stock shelves, and grow your market.",tag:"SIM"},
-{id:"tunnel",name:"Tunnel Rush",category:"Skill",host:"Poki",url:"https://poki.com/en/g/tunnel-rush",image:"",emoji:"🌈",desc:"React quickly as colorful tunnels twist around you.",tag:"FAST"},
-{id:"temple",name:"Temple Run 2",category:"Runner",host:"Poki",url:"https://poki.com/en/g/temple-run-2",image:"https://a.poki-cdn.com/cdn-cgi/image/f%3Dauto%2Cquality%3D78/brand-assets/temple-run-2-l-background.png",emoji:"🏃",desc:"Run, jump, and slide through ancient paths.",tag:"RUNNER"},
-{id:"crossy",name:"Crossy Road",category:"Skill",host:"Poki",url:"https://poki.com/en/g/crossy-road",image:"https://a.poki-cdn.com/cdn-cgi/image/f%3Dauto%2Cquality%3D78/brand-assets/crossy/bg-l-background.png",emoji:"🐔",desc:"Hop across roads, rivers, and busy tracks.",tag:"CLASSIC"},
-{id:"basketball",name:"Basketball Stars",category:"Sports",host:"Poki",url:"https://poki.com/en/g/basketball-stars",image:"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D363%2Cheight%3D204%2Cfit%3Dcover%2Cf%3Dauto/5f1cdb5df9353605de687c90311ffb28/c/basketball-stars-dunk-gameplay.png",emoji:"🏀",desc:"Fast one-on-one and two-on-two basketball.",tag:"SPORTS"}
+{id:"bowling",name:"Bowling",category:"Sports",host:"Lemon Games",url:"/games/bowling/index.html",image:thumbSVG({name:"Bowling"},0),emoji:"🎳",desc:"Aim, add spin, and knock down all ten pins.",tag:"ON SITE",local:true},
+{id:"crystal-match",name:"Crystal Match",category:"Puzzle",host:"Lemon Games Original",url:"/games/crystal-match/index.html",image:thumbSVG({name:"Crystal Match"},1),emoji:"💎",desc:"Match glowing crystals and build bigger combos.",tag:"ORIGINAL",local:true},
+{id:"gem-match",name:"Gem Match",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/gem-match/index.html",image:thumbSVG({name:"Gem Match"},2),emoji:"💠",desc:"Match gems and chain colorful cascades.",tag:"ON SITE",local:true},
+{id:"mini-golf",name:"Mini Golf",category:"Sports",host:"Lemon Games · Open source",url:"/games/mini-golf/index.html",image:thumbSVG({name:"Mini Golf"},3),emoji:"⛳",desc:"Play nine creative putting holes with physics.",tag:"ON SITE",local:true},
+{id:"paddle-pop",name:"Paddle Pop",category:"Arcade",host:"Lemon Games Original",url:"/games/paddle-pop/index.html",image:thumbSVG({name:"Paddle Pop"},4),emoji:"🏓",desc:"Keep the ball bouncing and clear every block.",tag:"ORIGINAL",local:true},
+{id:"rabbit-run",name:"Rabbit Run",category:"Adventure",host:"Lemon Games Original",url:"/games/rabbit-run/index.html",image:thumbSVG({name:"Rabbit Run"},5),emoji:"🐇",desc:"Dash, jump, and dodge obstacles on the way.",tag:"ORIGINAL",local:true},
+{id:"rush-hour",name:"Rush Hour",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/rush-hour/index.html",image:thumbSVG({name:"Rush Hour"},6),emoji:"🚗",desc:"Slide the cars to clear a path to the exit.",tag:"ON SITE",local:true},
+{id:"skybound",name:"Skybound",category:"Adventure",host:"Lemon Games Original",url:"/games/skybound/index.html",image:thumbSVG({name:"Skybound"},7),emoji:"☁️",desc:"Leap between floating platforms in the sky.",tag:"ORIGINAL",local:true},
+{id:"sokoban",name:"Sokoban",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/sokoban/index.html",image:thumbSVG({name:"Sokoban"},8),emoji:"📦",desc:"Push every crate onto its target in 30 levels.",tag:"ON SITE",local:true},
+{id:"water-sort",name:"Water Sort",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/water-sort/index.html",image:thumbSVG({name:"Water Sort"},9),emoji:"🧪",desc:"Sort the colors into matching tubes.",tag:"ON SITE",local:true}
 ];
-games.push(
-{id:"local-mini-golf",name:"Mini Golf",category:"Sports",host:"Lemon Games · Open source",url:"/games/mini-golf/index.html",image:thumbSVG({name:"Mini Golf",category:"Sports"},41),desc:"Play nine creative putting holes with physics.",tag:"ON SITE",local:true},
-{id:"local-bowling",name:"Bowling",category:"Sports",host:"Lemon Games · Open source",url:"/games/bowling/index.html",image:thumbSVG({name:"Bowling",category:"Sports"},42),desc:"Aim, add spin, and bowl through ten frames.",tag:"ON SITE",local:true},
-{id:"local-gem-match",name:"Gem Match",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/gem-match/index.html",image:thumbSVG({name:"Gem Match",category:"Puzzle"},43),desc:"Match gems and chain colorful cascades.",tag:"ON SITE",local:true},
-{id:"local-water-sort",name:"Water Sort",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/water-sort/index.html",image:thumbSVG({name:"Water Sort",category:"Puzzle"},44),desc:"Sort the colors into matching tubes.",tag:"ON SITE",local:true},
-{id:"local-sokoban",name:"Sokoban",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/sokoban/index.html",image:thumbSVG({name:"Sokoban",category:"Puzzle"},45),desc:"Push every crate onto its target in 30 levels.",tag:"ON SITE",local:true},
-{id:"local-rush-hour",name:"Rush Hour",category:"Puzzle",host:"Lemon Games · Open source",url:"/games/rush-hour/index.html",image:thumbSVG({name:"Rush Hour",category:"Puzzle"},46),desc:"Slide the cars to clear a path to the exit.",tag:"ON SITE",local:true}
-);
-const moreGames=[
-["Hill Climb Racing Lite","Racing","https://poki.com/en/g/hill-climb-racing-lite","Poki","🚗"],
-["Speed Stars","Sports","https://poki.com/en/g/speed-stars","Poki","🏃"],
-["Aquapark.io","Racing","https://poki.com/en/g/aquaparkio","Poki","🌊"],
-["Ping Pong Go!","Sports","https://poki.com/en/g/ping-pong-go","Poki","🏓"],
-["Watermelon Drop","Puzzle","https://poki.com/en/g/watermelon-drop","Poki","🍉"],
-["My Perfect Hotel","Casual","https://poki.com/en/g/my-perfect-hotel","Poki","🏨"],
-["Hole.io","Casual","https://poki.com/en/g/hole-io","Poki","🕳️"],
-["Paper.io 2","Skill","https://poki.com/en/g/paper-io-2","Poki","🟦"],
-["Chess Pro","Puzzle","https://poki.com/en/g/chess-pro","Poki","♟️"],
-["Master Chess","Puzzle","https://poki.com/en/g/master-chess","Poki","♟️"],
-["Blocky Blast Puzzle","Puzzle","https://poki.com/en/g/blocky-blast-puzzle","Poki","🧩"],
-["Plonky","Skill","https://poki.com/en/g/plonky","Poki","🧍"],
-["Rainbow Obby","Skill","https://poki.com/en/g/rainbow-obby","Poki","🌈"],
-["Vortella's Dress Up","Casual","https://poki.com/en/g/vortellas-dress-up","Poki","🎨"],
-["Color Artist","Puzzle","https://poki.com/en/g/color-artist","Poki","🎨"],
-["Goods Master","Puzzle","https://poki.com/en/g/goods-master","Poki","🛍️"],
-["Hide and Paint","Puzzle","https://poki.com/en/g/hide-and-paint","Poki","🖌️"],
-["Perfect Shape","Puzzle","https://poki.com/en/g/perfect-shape","Poki","🔷"],
-["Tap Away Arrows","Puzzle","https://poki.com/en/g/tap-away-arrows","Poki","➡️"],
-["Longcat","Casual","https://poki.com/en/g/longcat","Poki","🐈"],
-["Cat Pizza","Casual","https://poki.com/en/g/cat-pizza","Poki","🍕"],
-["Soccer Skills 2 World Cup","Sports","https://poki.com/en/g/soccer-skills-2-world-cup","Poki","⚽"],
-["Soccer REAL","Sports","https://poki.com/en/g/soccer-real","Poki","⚽"],
-["Basketball REAL","Sports","https://poki.com/en/g/basketball-real","Poki","🏀"],
-["Little Master Cricket","Sports","https://poki.com/en/g/little-master-cricket","Poki","🏏"],
-["4th and Goal 2026","Sports","https://poki.com/en/g/4th-and-goal-2026","Poki","🏈"],
-["Pool","Sports","https://poki.com/en/g/pool","Poki","🎱"],
-["Sprint League","Sports","https://poki.com/en/g/sprint-league","Poki","🏁"],
-["Blumgi Bounce","Skill","https://poki.com/en/g/blumgi-bounce","Poki","🟣"],
-["Blumgi Slime","Skill","https://poki.com/en/g/blumgi-slime","Poki","🟢"],
-["Red Ball 4","Adventure","https://poki.com/en/g/red-ball-4","Poki","🔴"],
-["Stickman Climb 2","Skill","https://poki.com/en/g/stickman-climb-2","Poki","🧗"],
-["Toy Repair Shop","Casual","https://poki.com/en/g/toy-repair-shop","Poki","🧸"],
-["Tennis Masters","Sports","https://poki.com/en/g/tennis-masters","Poki","🎾"],
-["Bouncy Basketball","Sports","https://poki.com/en/g/bouncy-basketball","Poki","🏀"],
-["Doodle Jump","Arcade","https://www.coolmathgames.com/0-doodle-jump","Coolmath Games","⬆️"],
-["Slope","Runner","https://www.crazygames.com/game/slope","CrazyGames","🔻"]
-];
-const allGames=games.concat(moreGames.map((x,i)=>({id:"more-"+i,name:x[0],category:x[1],url:x[2],host:x[3],emoji:x[4],desc:"Open the real game on "+x[3]+".",image:thumbSVG({id:"more-"+i,name:x[0],category:x[1]},i),tag:"MORE"})));
+const featuredGames=games.slice(0,6);
+const moreGames=games.slice(6);
+const allGames=games;
 const byId=new Map(allGames.map(g=>[g.id,g]));
 const featureGrid=document.getElementById("featuredGrid"),moreGrid=document.getElementById("moreGrid"),search=document.getElementById("search");
 const filters=[...document.querySelectorAll(".filter")];let category="All",favorites=new Set(),favoritesOnly=false;
@@ -241,7 +200,7 @@ function saveSettings(){localStorage.setItem("lemon-settings",JSON.stringify(set
 function match(g){const q=search.value.trim().toLowerCase();const text=(g.name+" "+g.category+" "+g.host+" "+g.desc).toLowerCase();return (!q||text.includes(q))&&(category==="All"||g.category===category)&&(!favoritesOnly||favorites.has(g.id))}
 function cardMarkup(g){const image='<img loading="lazy" src="'+(g.image||thumbSVG(g,g.id.length))+'" alt="'+g.name+' game thumbnail">';return '<article class="card"><a class="gameLink" data-play="'+g.id+'" href="'+g.url+'" aria-label="Play '+g.name+' inside Lemon Games"><div class="cover">'+image+'<span class="pill">'+g.tag+'</span><span class="cover-title">'+g.name+'</span></div><div class="info"><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="bottom"><span class="source">'+g.host+'</span><span class="play">PLAY ▶</span></div></div></a><button class="save '+(favorites.has(g.id)?"saved":"")+'" data-save="'+g.id+'" aria-label="Save '+g.name+'" aria-pressed="'+favorites.has(g.id)+'">'+(favorites.has(g.id)?"★":"☆")+'</button></article>'}
 function moreMarkup(g){return cardMarkup(g)}
-function render(){const visibleFeatured=games.filter(match);const visibleMore=allGames.filter(g=>g.id.indexOf("more-")===0&&match(g));featureGrid.innerHTML=visibleFeatured.map(cardMarkup).join("");moreGrid.innerHTML=visibleMore.map(moreMarkup).join("");document.getElementById("featuredCount").textContent=visibleFeatured.length+" games";document.getElementById("moreCount").textContent=visibleMore.length+" more";document.getElementById("featuredEmpty").style.display=visibleFeatured.length?"none":"block";document.getElementById("moreEmpty").style.display=visibleMore.length?"none":"block";document.getElementById("heroCount").textContent=allGames.length;document.querySelector(".search input").placeholder="Search "+allGames.length+" games...";document.querySelectorAll("[data-save]").forEach(btn=>btn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const id=btn.getAttribute("data-save");favorites.has(id)?favorites.delete(id):favorites.add(id);localStorage.setItem("lemon-favorites",JSON.stringify([...favorites]));render();renderFavorites()}))}
+function render(){const visibleFeatured=featuredGames.filter(match);const visibleMore=moreGames.filter(match);featureGrid.innerHTML=visibleFeatured.map(cardMarkup).join("");moreGrid.innerHTML=visibleMore.map(moreMarkup).join("");document.getElementById("featuredCount").textContent=visibleFeatured.length+" games";document.getElementById("moreCount").textContent=visibleMore.length+" more";document.getElementById("featuredEmpty").style.display=visibleFeatured.length?"none":"block";document.getElementById("moreEmpty").style.display=visibleMore.length?"none":"block";document.getElementById("heroCount").textContent=allGames.length;document.querySelector(".search input").placeholder="Search "+allGames.length+" games...";document.querySelectorAll("[data-save]").forEach(btn=>btn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const id=btn.getAttribute("data-save");favorites.has(id)?favorites.delete(id):favorites.add(id);localStorage.setItem("lemon-favorites",JSON.stringify([...favorites]));render();renderFavorites()}))}
 function renderFavorites(){const section=document.getElementById("favorites"),grid=document.getElementById("favoriteGrid");const list=allGames.filter(g=>favorites.has(g.id));grid.innerHTML=list.map(cardMarkup).join("");section.style.display=list.length?"block":"none";grid.querySelectorAll("[data-save]").forEach(btn=>btn.addEventListener("click",e=>{e.preventDefault();const id=btn.getAttribute("data-save");favorites.delete(id);localStorage.setItem("lemon-favorites",JSON.stringify([...favorites]));render();renderFavorites()}))}
 filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(b=>b.classList.toggle("active",b===btn));category=btn.dataset.cat;render()}));
 search.addEventListener("input",render);
@@ -252,7 +211,7 @@ document.getElementById("compactSetting").addEventListener("click",()=>{settings
 document.getElementById("motionSetting").addEventListener("click",()=>{settings.motion=!settings.motion;saveSettings()});
 document.getElementById("clearFavorites").addEventListener("click",()=>{favorites.clear();localStorage.setItem("lemon-favorites","[]");render();renderFavorites()});
 const playerModal=document.getElementById("playerModal"),gameFrame=document.getElementById("gameFrame");
-function openGame(g){if(!g)return;document.getElementById("playerTitle").textContent=g.name;const src=document.getElementById("playerOriginal");src.href=g.local?"https://github.com/mashukui/web-games":g.url;src.textContent=g.local?"Source code ↗":"Open original ↗";document.getElementById("playerNote").textContent=g.local?"This open-source game is hosted on Lemon Games. Its source and MIT license are credited in the repository.":"The game is shown from its original publisher. Some publishers block embedding, and school networks may also block individual games.";gameFrame.src=g.url;playerModal.classList.add("show");}
+function openGame(g){if(!g||!g.local)return;document.getElementById("playerTitle").textContent=g.name;document.getElementById("playerHostBadge").textContent="🍋 PLAYING ON LEMON GAMES";document.getElementById("playerNote").textContent="This game is served from Lemon Games. You are staying on this website.";gameFrame.src=g.url;playerModal.classList.add("show");}
 function closeGame(){playerModal.classList.remove("show");gameFrame.src="about:blank";}
 document.addEventListener("click",e=>{const link=e.target.closest("[data-play]");if(link){e.preventDefault();openGame(byId.get(link.getAttribute("data-play")));}});
 document.getElementById("closePlayer").onclick=closeGame;
