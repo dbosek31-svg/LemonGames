@@ -1,23 +1,19 @@
 # Lemon Games 🍋
 
-A polished, responsive browser-game hub. Built as a static site so it can run on GitHub Pages or another static host.
-
-## Play
-
-After GitHub Pages is enabled, the site will be available at:
-
-https://dbosek31-svg.github.io/LemonGames/
+A polished, mobile-friendly browser-game hub. No downloads or accounts required.
 
 ## Games
 
-- **SnowAnsher** — 3D snowboarding game from [anshlabs716/snowansher](https://github.com/anshlabs716/snowansher). The bundled single-file version is distributed under Apache License 2.0. Three.js is also included under its MIT license; see the game folder's notices.
-- **Turbo Drift** — original Lemon Games arcade racer.
-- **Skybound** — original Lemon Games platformer.
-- **Rabbit Run** — from [viveknaskar/rabbit-game](https://github.com/viveknaskar/rabbit-game), distributed under MIT. The original copyright and license are preserved in its folder.
+- **Skybound** — original platform adventure: explore floating islands and collect crystals.
+- **Crystal Match** — original match-three gem puzzle.
+- **Paddle Pop** — original brick-breaker arcade game.
+- **Rabbit Run** — by [Vivek Naskar](https://github.com/viveknaskar/rabbit-game), included under its MIT license. See `games/rabbit-run/LICENSE`.
+
+The original Lemon Games site and games are covered by the root MIT license. Third-party code keeps its own license in its game folder; the root license does not replace those notices.
 
 ## Local preview
 
-Open `index.html` in a browser. For best results, use a local static server:
+Open `index.html` in a browser, or run:
 
 ```bash
 python -m http.server 8000
@@ -25,10 +21,10 @@ python -m http.server 8000
 
 Then visit http://localhost:8000.
 
-## Publishing with GitHub Pages
+## Publish
 
-The repository includes a Pages workflow. In GitHub, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, then push to `main`. The workflow will publish the site.
+This repository includes a GitHub Pages workflow at `.github/workflows/pages.yml`. In GitHub, open **Settings → Pages**, choose **GitHub Actions** as the deployment source, then push to `main`.
 
-## Licensing
+When published, the expected URL is:
 
-The root MIT license applies to original Lemon Games website code. Third-party games keep their own licenses and attributions in their respective folders. Do not treat the root license as replacing those separate notices.
+https://dbosek31-svg.github.io/LemonGames/
