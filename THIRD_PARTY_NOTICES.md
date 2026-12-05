@@ -1,20 +1,9 @@
 # Third-party game notices
 
-All imported game code is hosted locally in this repository. Original MIT license texts are retained alongside each game.
+## 15 additional browser games
 
-## SkiFree '91
-- Source: https://github.com/warboy176/skifree-warboy
-- License: MIT
-- Local folder: `games/skifree/`
+The following standalone HTML games and shared browser assets were imported from https://github.com/NnopponS/100-games under its MIT License. The complete license is reproduced in `games/IMPORTED_GAMES_LICENSE.md`.
 
-## One More Jump
-- Source: https://github.com/mert574/one-more-jump
-- License: MIT
-- Local folder: `games/one-more-jump/`, including its JavaScript modules, CSS, SVG background, and WAV sounds.
+Local folders: `games/lunar-lander/`, `games/typing-racer/`, `games/fishing-frenzy/`, `games/dance-arrows/`, `games/flags-quiz/`, `games/color-flood/`, `games/pixel-painter/`, `games/etch-a-sketch/`, `games/neon-pinball/`, `games/train-switcher/`, `games/tangram-puzzle/`, `games/jigsaw-lite/`, `games/shadow-guess/`, `games/symbol-match/`, and `games/ice-breaker/`. Shared assets are in `games/assets/`.
 
-## Mining Farm and Neon Snake
-- Source: https://github.com/valentinpo/browser-games
-- License: MIT
-- Local folders: `games/mining-farm/` and `games/neon-snake/`
-
-Game covers were created for Lemon Games and are not official artwork. Game names and trademarks belong to their respective owners.
+Temple Run 2, Snow Rider 3D, and Retro Bowl were preserved in their existing folders and were not rewritten in this update.
