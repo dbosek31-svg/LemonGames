@@ -89,7 +89,7 @@ function ago(seconds){const n=Math.max(0,Number(seconds)||0);return n<60?Math.fl
 function renderPresence(data){
  const guests=Array.isArray(data.visitors)?data.visitors:[];$("onlineCount").textContent=Number(data.online||guests.length);
  if(!guests.length){$("sessionList").innerHTML='<div class="empty">No visitors are currently online. The count updates as people use the site.</div>';return;}
- $("sessionList").innerHTML=guests.map(guest=>'<div class="item"><div class="item-main"><strong><span class="presence-dot online"></span>'+esc(guest.guest||"Guest")+'</strong><small>'+esc(guest.page||"Games")+" · last seen "+esc(ago(guest.secondsAgo))+'</small></div><span class="badge">ONLINE</span></div>').join("");
+ $("sessionList").innerHTML=guests.map(guest=>{const online=!!guest.online;return '<div class="item"><div class="item-main"><strong><span class="presence-dot '+(online?"online":"")+'"></span>'+esc(guest.guest||"Guest")+'</strong><small>'+esc(guest.page||"Games")+" · last seen "+esc(ago(guest.secondsAgo))+'</small></div><span class="badge">'+(online?"ONLINE":"OFFLINE")+'</span></div>';}).join("");
 }
 async function refresh(){
  renderBuiltins();
