@@ -36,73 +36,118 @@ button.secondary{border:1px solid #3c3c3c;background:#1b1b1b;color:var(--text)}b
 <header><div class="brand">🍋 Lemon <b>Games</b> Admin</div><a href="./index.html">← Back to games</a></header>
 <main>
 <section id="loginView" class="login-wrap">
-<h1>Admin access</h1><p class="sub">Manage this browser's custom games and local visitor activity.</p>
+<h1>Admin access</h1><p class="sub">Manage games published for everyone and view live site activity.</p>
 <form id="loginForm" class="panel"><div class="field"><label for="password">Admin password</label><input id="password" type="password" inputmode="numeric" autocomplete="current-password" required></div><button type="submit">Enter admin panel</button><p id="loginMessage" class="status" role="status"></p></form>
-<div class="warning">The password is a basic front-end lock, not secure authentication. This static page exposes its password in the page source.</div>
+<div class="warning">Admin sign-in is verified by the Lemon Games server. Published uploads are stored centrally and are visible to everyone.</div>
 </section>
 <section id="dashboard" hidden>
-<div class="topline"><div><h1>Admin dashboard</h1><p class="sub">Manage local game uploads and check activity in this browser.</p></div><button id="logout" class="secondary" type="button">Log out</button></div>
-<div class="stats"><div class="stat"><span>Built-in games</span><strong id="builtinCount">18</strong></div><div class="stat"><span>Custom games on this browser</span><strong id="customCount">0</strong></div><div class="stat"><span>Online visitor tabs here</span><strong id="onlineCount">0</strong></div></div>
-<div class="warning">Crazy Cattle 3D was not present in the current GitHub game folders, so it was not deleted or replaced with a fake entry. Browser uploads below are local only and do not publish to other visitors.</div>
+<div class="topline"><div><h1>Admin dashboard</h1><p class="sub">Manage the shared game library and visitors across the live site.</p></div><button id="logout" class="secondary" type="button">Log out</button></div>
+<div class="stats"><div class="stat"><span>Built-in games</span><strong id="builtinCount">4</strong></div><div class="stat"><span>Published custom games</span><strong id="customCount">0</strong></div><div class="stat"><span>Visitors online site-wide</span><strong id="onlineCount">0</strong></div></div>
+
 <div class="columns">
-<section class="panel"><h2>Add a game to this browser</h2><form id="gameForm">
+<section class="panel"><h2>Publish a game for everyone</h2><form id="gameForm">
 <div class="field"><label for="gameName">Game name</label><input id="gameName" maxlength="60" required placeholder="My Arcade Game"></div>
-<div class="two"><div class="field"><label for="gameCategory">Category</label><select id="gameCategory"><option>Arcade</option><option>Runner</option><option>Puzzle</option><option>Sports</option><option>Rhythm</option><option>Casual</option><option>Quiz</option><option>Creative</option><option>Skill</option><option>Strategy</option></select></div><div class="field"><label for="gameThumbnail">Thumbnail image</label><input id="gameThumbnail" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div></div>
+<div class="two"><div class="field"><label for="gameCategory">Category</label><select id="gameCategory"><option>Arcade</option><option>Runner</option><option>Puzzle</option><option>Sports</option><option>Rhythm</option><option>Casual</option><option>Quiz</option><option>Creative</option><option>Skill</option><option>Strategy</option></select></div><div class="field"><label for="gameThumbnail">Thumbnail image</label><input id="gameThumbnail" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required></div></div>
 <div class="field"><label for="gameDescription">Description</label><textarea id="gameDescription" maxlength="180" placeholder="What do players do?"></textarea></div>
 <div class="field"><label for="gameFile">Single-file HTML game</label><input id="gameFile" type="file" accept=".html,.htm,text/html" required></div>
-<div class="preview"><img id="thumbnailPreview" alt="Thumbnail preview" hidden><span id="thumbnailHint">Choose a thumbnail; a generated cover is used when none is selected.</span></div>
-<p class="note">Use a self-contained HTML file. Separate folders/assets need to be imported into GitHub instead.</p><button id="addGameButton" type="submit">Add game</button><p id="formMessage" class="status" role="status"></p>
+<div class="preview"><img id="thumbnailPreview" alt="Thumbnail preview" hidden><span id="thumbnailHint">Choose the thumbnail visitors will see in the public game library.</span></div>
+<p class="note">Upload one self-contained HTML file (up to 3 MB) and a thumbnail (up to 2 MB). It is stored online, not just in this browser.</p><button id="addGameButton" type="submit">Publish game</button><p id="formMessage" class="status" role="status"></p>
 </form></section>
-<section class="panel"><h2>Published games</h2><p class="note">These fixed games are published from GitHub. Changes here require a repository update.</p><div id="builtinList"></div></section>
+<section class="panel"><h2>Published games</h2><p class="note">These four built-in games stay in the public library.</p><div id="builtinList"></div></section>
 </div>
-<section class="panel"><div class="topline"><div><h2>Custom games</h2><p class="note">Only visible in this browser profile.</p></div><span class="badge" id="customBadge">0 saved</span></div><div id="customList" class="note">Loading…</div></section>
-<section class="panel"><div class="topline"><div><h2>Visitor activity</h2><p class="note">Tabs recorded in this browser during the last 24 hours.</p></div><button id="refreshPresence" class="secondary" type="button">Refresh</button></div>
-<div class="warning">GitHub Pages does not share browser storage between visitors. This list cannot show people on other devices.</div><div id="sessionList" class="note">Checking activity…</div></section>
+<section class="panel"><div class="topline"><div><h2>Published custom games</h2><p class="note">These uploads are visible to every visitor.</p></div><span class="badge" id="customBadge">0 saved</span></div><div id="customList" class="note">Loading…</div></section>
+<section class="panel"><div class="topline"><div><h2>Live visitor activity</h2><p class="note">Visitors currently online across the public website.</p></div><button id="refreshPresence" class="secondary" type="button">Refresh</button></div>
+<div id="sessionList" class="note">Checking activity…</div></section>
 </section><footer>🍋 Lemon Games · GitHub Pages</footer></main>
 <script>
-(()=>{"use strict";
-const $=id=>document.getElementById(id),DB="lemon-games-admin",STORE="games",PRESENCE="lemon-games-presence-v1";
-const BUILTIN=[["Temple Run 2","Runner"],["Snow Rider 3D","Runner"],["Retro Bowl","Sports"],["Crazy Cattle 3D","Arcade"],["Lunar Lander","Arcade"],["Typing Racer","Skill"],["Fishing Frenzy","Casual"],["Dance Arrows","Rhythm"],["Flags Quiz","Quiz"],["Color Flood","Puzzle"],["Pixel Painter","Creative"],["Etch A Sketch","Creative"],["Neon Pinball","Arcade"],["Train Switcher","Puzzle"],["Tangram Puzzle","Puzzle"],["Jigsaw Lite","Puzzle"],["Shadow Guess","Puzzle"],["Symbol Match","Puzzle"],["Ice Breaker","Arcade"]];
-let dbPromise=null,previewUrl="";
-function status(id,msg,kind){const el=$(id);el.textContent=msg;el.className="status"+(kind?" "+kind:"");}
-function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function openDb(){if(dbPromise)return dbPromise;if(!("indexedDB"in window))return Promise.reject(new Error("IndexedDB is unavailable."));
- dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error("Database open failed."));req.onblocked=()=>reject(new Error("Close other Lemon Games tabs and try again."));});return dbPromise;}
-async function getGames(){const d=await openDb();return new Promise((resolve,reject)=>{const tx=d.transaction(STORE,"readonly"),r=tx.objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error||new Error("Could not read saved games."));});}
-async function putGame(g){const d=await openDb();return new Promise((resolve,reject)=>{const tx=d.transaction(STORE,"readwrite");tx.objectStore(STORE).put(g);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error("Could not save the game."));});}
-async function deleteGame(id){const d=await openDb();return new Promise((resolve,reject)=>{const tx=d.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error("Could not delete the game."));});}
-function fileData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result||""));r.onerror=()=>reject(new Error("Thumbnail read failed."));r.readAsDataURL(file);});}
-function renderBuiltins(){$("builtinCount").textContent=BUILTIN.length;$("builtinList").innerHTML=BUILTIN.map(g=>'<div class="item"><div class="thumb thumb-empty">🎮</div><div class="item-main"><strong>'+esc(g[0])+'</strong><small>'+esc(g[1])+' · Published from GitHub</small></div></div>').join("");}
-function renderCustom(list){$("customCount").textContent=list.length;$("customBadge").textContent=list.length+" saved";if(!list.length){$("customList").innerHTML='<div class="empty">No custom games saved here yet.</div>';return;}
- $("customList").innerHTML=list.map(g=>{const im=g.thumbnail?'<img class="thumb" src="'+esc(g.thumbnail)+'" alt="">':'<div class="thumb thumb-empty">🎮</div>';return '<div class="item">'+im+'<div class="item-main"><strong>'+esc(g.name||"Custom game")+'</strong><small>'+esc(g.category||"Arcade")+' · '+Math.round(String(g.html||"").length/1024)+' KB HTML</small></div><button class="danger" type="button" data-delete="'+esc(g.id)+'">Delete</button></div>';}).join("");}
-function readPresence(){try{const v=JSON.parse(localStorage.getItem(PRESENCE)||"{}");return v&&typeof v==="object"?v:{};}catch(_){return {};}}
-function ago(ts){const n=Math.max(0,Math.floor((Date.now()-ts)/1000));return n<60?n+" sec ago":n<3600?Math.floor(n/60)+" min ago":n<86400?Math.floor(n/3600)+" hr ago":new Date(ts).toLocaleString();}
-function renderPresence(){const now=Date.now(),all=readPresence(),list=Object.values(all).filter(x=>x&&typeof x.lastSeen==="number"&&now-x.lastSeen<86400000&&x.kind!=="admin").sort((a,b)=>b.lastSeen-a.lastSeen),online=list.filter(x=>x.online&&now-x.lastSeen<40000);$("onlineCount").textContent=online.length;
- if(!list.length){$("sessionList").innerHTML='<div class="empty">No visitor tabs have been recorded in this browser yet.</div>';return;}
- $("sessionList").innerHTML=list.map(x=>{const on=!!x.online&&now-x.lastSeen<40000;return '<div class="item"><div class="item-main"><strong><span class="presence-dot '+(on?"online":"")+'"></span>'+(on?"Online":"Offline")+'</strong><small>'+esc(x.page||"Games page")+' · last seen '+esc(ago(x.lastSeen))+'</small></div><span class="badge">'+(on?"ACTIVE":"INACTIVE")+'</span></div>';}).join("");}
-let adminId="";try{adminId=sessionStorage.getItem("lemon-admin-presence")||"";}catch(_){}
-if(!adminId){adminId="admin-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);try{sessionStorage.setItem("lemon-admin-presence",adminId)}catch(_){}}
-function pulseAdmin(isOn){try{const all=readPresence(),now=Date.now();Object.keys(all).forEach(k=>{if(!all[k]||now-(all[k].lastSeen||0)>86400000)delete all[k];});all[adminId]={id:adminId,kind:"admin",page:"Admin panel",online:!!isOn&&document.visibilityState==="visible",lastSeen:now};localStorage.setItem(PRESENCE,JSON.stringify(all));}catch(_){}renderPresence();}
-async function refresh(){renderBuiltins();try{renderCustom(await getGames());}catch(e){$("customList").textContent=e.message||"Could not load games.";}renderPresence();}
-$("loginForm").addEventListener("submit",e=>{e.preventDefault();if($("password").value==="12345"){$("loginView").hidden=true;$("dashboard").hidden=false;try{sessionStorage.setItem("lemon-admin-session","open");}catch(_){}refresh();pulseAdmin(true);}else{$("password").value="";status("loginMessage","Incorrect password.","error");}});
-$("logout").addEventListener("click",()=>{try{sessionStorage.removeItem("lemon-admin-session");}catch(_){}pulseAdmin(false);location.reload();});
-$("gameForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("addGameButton"),file=$("gameFile").files[0],img=$("gameThumbnail").files[0],name=$("gameName").value.trim();
- if(!name||!file){status("formMessage","Add a name and choose an HTML file.","error");return;}
- if(!/\.html?$/i.test(file.name)||file.size>3145728){status("formMessage","Choose an .html file no larger than 3 MB.","error");return;}
- if(img&&(!img.type.startsWith("image/")||img.size>2097152)){status("formMessage","Thumbnail must be an image up to 2 MB.","error");return;}
- btn.disabled=true;btn.textContent="Saving…";
- try{const content=await file.text();if(!/<html[\s>]/i.test(content))throw new Error("That file does not look like a complete HTML page.");
- const thumbnail=img?await fileData(img):"",id="custom-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
- await putGame({id,name,category:$("gameCategory").value,description:$("gameDescription").value.trim(),html:content,thumbnail,createdAt:Date.now()});
- $("gameForm").reset();$("thumbnailPreview").hidden=true;status("formMessage","Saved on this browser. Refresh Lemon Games to see it.","good");
- if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl="";}await refresh();
- }catch(err){status("formMessage",err.message||"Could not save.","error");}finally{btn.disabled=false;btn.textContent="Add game";}
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),API="https://lemon-games-api.danielbosek31.workers.dev";
+const BUILTIN=[["Temple Run 2","Runner","🏃"],["Snow Rider 3D","Runner","❄️"],["Retro Bowl","Sports","🏈"],["Crazy Cattle 3D","Arcade","🐑"]];
+let token="",previewUrl="",refreshTimer=null;
+function status(id,message,kind){const el=$(id);el.textContent=message;el.className="status"+(kind?" "+kind:"");}
+function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function api(path,options={}){
+ const headers=new Headers(options.headers||{});
+ if(token)headers.set("Authorization","Bearer "+token);
+ if(options.body&&typeof options.body==="string"&&!headers.has("Content-Type"))headers.set("Content-Type","application/json");
+ const response=await fetch(API+path,{...options,headers,cache:"no-store"});
+ let data={};try{data=await response.json();}catch(_){}
+ if(!response.ok)throw new Error(data.error||("Request failed ("+response.status+")."));
+ return data;
+}
+function renderBuiltins(){
+ $("builtinCount").textContent=BUILTIN.length;
+ $("builtinList").innerHTML=BUILTIN.map(game=>'<div class="item"><div class="thumb thumb-empty">'+game[2]+'</div><div class="item-main"><strong>'+esc(game[0])+'</strong><small>'+esc(game[1])+' · Built into Lemon Games</small></div><span class="badge">LIVE</span></div>').join("");
+}
+function renderGames(games){
+ $("customCount").textContent=games.length;$("customBadge").textContent=games.length+" published";
+ if(!games.length){$("customList").innerHTML='<div class="empty">No custom games have been published yet.</div>';return;}
+ $("customList").innerHTML=games.map(game=>'<div class="item"><img class="thumb" src="'+esc(game.image)+'" alt=""><div class="item-main"><strong>'+esc(game.name)+'</strong><small>'+esc(game.category)+' · Published '+esc(new Date(game.created_at).toLocaleDateString())+'</small></div><button class="danger" type="button" data-delete="'+esc(game.id)+'">Delete</button></div>').join("");
+}
+function ago(seconds){const n=Math.max(0,Number(seconds)||0);return n<60?Math.floor(n)+" sec ago":n<3600?Math.floor(n/60)+" min ago":Math.floor(n/3600)+" hr ago";}
+function renderPresence(data){
+ const guests=Array.isArray(data.visitors)?data.visitors:[];$("onlineCount").textContent=Number(data.online||guests.length);
+ if(!guests.length){$("sessionList").innerHTML='<div class="empty">No visitors are currently online. The count updates as people use the site.</div>';return;}
+ $("sessionList").innerHTML=guests.map(guest=>'<div class="item"><div class="item-main"><strong><span class="presence-dot online"></span>'+esc(guest.guest||"Guest")+'</strong><small>'+esc(guest.page||"Games")+" · last seen "+esc(ago(guest.secondsAgo))+'</small></div><span class="badge">ONLINE</span></div>').join("");
+}
+async function refresh(){
+ renderBuiltins();
+ const [gameData,presenceData]=await Promise.all([api("/api/admin/games"),api("/api/admin/presence")]);
+ renderGames(gameData.games||[]);renderPresence(presenceData);
+}
+async function refreshVisitors(){try{renderPresence(await api("/api/admin/presence"));}catch(error){status("formMessage",error.message,"error");}}
+function showDashboard(){
+ $("loginView").hidden=true;$("dashboard").hidden=false;
+ refresh().catch(error=>status("formMessage",error.message,"error"));
+ if(refreshTimer)clearInterval(refreshTimer);refreshTimer=setInterval(refreshVisitors,15000);
+}
+function clearLogin(){
+ token="";try{sessionStorage.removeItem("lemon-admin-token");}catch(_){}
+ if(refreshTimer)clearInterval(refreshTimer);$("dashboard").hidden=true;$("loginView").hidden=false;
+}
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();const button=$("loginForm").querySelector('button[type="submit"]');
+ button.disabled=true;status("loginMessage","Signing in…");
+ try{
+  const result=await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:$("password").value})});
+  token=result.token;sessionStorage.setItem("lemon-admin-token",token);$("password").value="";status("loginMessage","Signed in.","good");showDashboard();
+ }catch(error){$("password").value="";status("loginMessage",error.message,"error");}
+ finally{button.disabled=false;}
 });
-$("gameThumbnail").addEventListener("change",()=>{const f=$("gameThumbnail").files[0];if(previewUrl)URL.revokeObjectURL(previewUrl);if(!f){$("thumbnailPreview").hidden=true;return;}previewUrl=URL.createObjectURL(f);$("thumbnailPreview").src=previewUrl;$("thumbnailPreview").hidden=false;});
-$("customList").addEventListener("click",async e=>{const b=e.target.closest("[data-delete]");if(!b)return;if(!confirm("Delete this browser-local game?"))return;try{await deleteGame(b.dataset.delete);await refresh();}catch(err){alert(err.message||"Delete failed.");}});
-$("refreshPresence").addEventListener("click",renderPresence);window.addEventListener("storage",e=>{if(e.key===PRESENCE)renderPresence();});
-document.addEventListener("visibilitychange",()=>pulseAdmin(true));window.addEventListener("beforeunload",()=>pulseAdmin(false));
-setInterval(()=>{if(!$("dashboard").hidden)pulseAdmin(true);},10000);
-try{if(sessionStorage.getItem("lemon-admin-session")==="open"){$("loginView").hidden=true;$("dashboard").hidden=false;refresh();pulseAdmin(true);}}catch(_){}
+$("logout").addEventListener("click",async()=>{try{await api("/api/admin/logout",{method:"POST"});}catch(_){}clearLogin();});
+$("gameForm").addEventListener("submit",async event=>{
+ event.preventDefault();const button=$("addGameButton"),file=$("gameFile").files[0],thumbnail=$("gameThumbnail").files[0],name=$("gameName").value.trim();
+ if(!name||!file||!thumbnail){status("formMessage","Add the game name, HTML file, and thumbnail.","error");return;}
+ if(!/\.html?$/i.test(file.name)||file.size>3*1024*1024){status("formMessage","Choose a complete .html file no larger than 3 MB.","error");return;}
+ if(!["image/png","image/jpeg","image/webp","image/gif"].includes(thumbnail.type)||thumbnail.size>2*1024*1024){status("formMessage","Choose a PNG, JPG, WEBP, or GIF thumbnail up to 2 MB.","error");return;}
+ button.disabled=true;button.textContent="Publishing…";status("formMessage","Uploading to the shared game library…");
+ try{
+  const data=new FormData();data.set("name",name);data.set("category",$("gameCategory").value);data.set("description",$("gameDescription").value.trim());
+  data.set("html",file,file.name);data.set("thumbnail",thumbnail,thumbnail.name);
+  await api("/api/admin/games",{method:"POST",body:data});
+  $("gameForm").reset();$("thumbnailPreview").hidden=true;$("thumbnailHint").textContent="Choose the thumbnail visitors will see in the public game library.";
+  if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl="";}
+  status("formMessage","Published! Everyone can now see it in Lemon Games.","good");await refresh();
+ }catch(error){status("formMessage",error.message,"error");}
+ finally{button.disabled=false;button.textContent="Publish game";}
+});
+$("gameThumbnail").addEventListener("change",()=>{
+ const file=$("gameThumbnail").files[0];if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl="";}
+ if(!file){$("thumbnailPreview").hidden=true;return;}
+ previewUrl=URL.createObjectURL(file);$("thumbnailPreview").src=previewUrl;$("thumbnailPreview").hidden=false;
+});
+$("customList").addEventListener("click",async event=>{
+ const button=event.target.closest("[data-delete]");if(!button)return;
+ if(!confirm("Remove this game from the public website for everyone?"))return;button.disabled=true;
+ try{await api("/api/admin/games/"+encodeURIComponent(button.dataset.delete),{method:"DELETE"});await refresh();}
+ catch(error){alert(error.message||"Could not delete the published game.");button.disabled=false;}
+});
+$("refreshPresence").addEventListener("click",refreshVisitors);
+async function resumeSession(){
+ try{const saved=sessionStorage.getItem("lemon-admin-token");if(!saved)return;token=saved;await api("/api/admin/games");showDashboard();}
+ catch(_){clearLogin();}
+}
+resumeSession();
 })();
 </script></body></html>
