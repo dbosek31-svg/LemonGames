@@ -305,7 +305,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
     <div class="empty" id="recentEmpty">You haven't opened a game yet.</div>
   </section>
 
-  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>No external game redirects.</span></footer>
+  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>All games play inside Lemon Games.</span></footer>
 </main>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -313,7 +313,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
     <header class="player-head">
       <strong id="playerTitle">Now playing</strong>
       <div class="player-actions">
-        <a class="player-action" id="openTab" href="#" target="_blank" rel="noopener noreferrer">Open game ↗</a>
+        
         <button class="player-action" id="restart" type="button">↻ Reload</button>
         <button class="player-action" id="fullscreen" type="button">⛶ Fullscreen</button>
         <button class="player-action" id="close" type="button" aria-label="Close game">✕</button>
@@ -321,9 +321,9 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
     </header>
     <div class="player-frame">
       <div class="loading" id="loading"><div class="spinner"></div><span>Loading your game…</span></div>
-      <iframe id="gameFrame" title="Game player" loading="eager" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture; encrypted-media; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="gameFrame" title="Game player" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture; encrypted-media; clipboard-write; pointer-lock" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
-    <div class="player-foot"><strong id="playerStatus">Connecting…</strong><span>If it stays blank, use Open game ↗</span></div>
+    <div class="player-foot"><strong id="playerStatus">Connecting…</strong><span>The game stays inside Lemon Games. Use Reload if needed.</span></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -331,7 +331,7 @@ main{width:calc(100% - 88px);max-width:1380px;margin:0 auto 0 0;padding:28px cla
 <script>
 (()=>{
 "use strict";
-const games=[{"id":"snow-rider-3d","name":"Snow Rider 3D","category":"Runner","emoji":"❄️","description":"Ride down snowy slopes, dodge obstacles, and collect gifts.","image":"","url":"./games/snow-rider-3d/","embedded":true},{"id":"crazy-cattle-3d","name":"Crazy Cattle 3D","category":"Arcade","emoji":"🐑","description":"A chaotic sheep battle where momentum and timing matter.","image":"","url":"./games/crazy-cattle-3d/","embedded":true},{"id":"retro-bowl","name":"Retro Bowl","category":"Sports","emoji":"🏈","description":"Build a football team, manage the roster, and lead your team to wins.","image":"","url":"./games/retro-bowl/","embedded":true},{"id":"ragdoll-hit","name":"Ragdoll Hit","category":"Arcade","emoji":"🥊","description":"Use physics-based movement and timing in a ragdoll action game.","image":"","url":"./games/ragdoll-hit/","embedded":true},{"id":"monkey-mart","name":"Monkey Mart","category":"Clicker","emoji":"🐒","description":"Run a busy supermarket, stock the shelves, and grow your store.","image":"","url":"./games/monkey-mart/","embedded":true},{"id":"level-devil","name":"Level Devil","category":"Arcade","emoji":"😈","description":"Get through tricky platform levels filled with unexpected traps.","image":"","url":"./games/level-devil/","embedded":true},{"id":"hills-of-steel","name":"Hills of Steel","category":"Arcade","emoji":"🛞","description":"Drive a tank across bumpy terrain and battle your way forward.","image":"","url":"./games/hills-of-steel/","embedded":true},{"id":"geometry-dash-spam","name":"Geometry Dash Spam","category":"Arcade","emoji":"🔺","description":"Jump through a fast rhythm-platform challenge full of hazards.","image":"","url":"./games/geometry-dash-spam/","embedded":true},{"id":"geometry-dash-world","name":"Geometry Dash World","category":"Arcade","emoji":"🎵","description":"Beat rhythm-based platform levels and avoid spikes and obstacles.","image":"","url":"./games/geometry-dash-world/","embedded":true},{"id":"drive-mad","name":"Drive Mad","category":"Runner","emoji":"🚗","description":"Balance unusual vehicles across tricky physics-based courses.","image":"","url":"./games/drive-mad/","embedded":true},{"id":"subway-surfers","name":"Subway Surfers","category":"Runner","emoji":"🚆","description":"Dash along the tracks, dodge trains, and collect coins.","image":"","url":"./games/subway-surfers/","embedded":true},{"id":"temple-run-2","name":"Temple Run 2","category":"Runner","emoji":"🏃","description":"Run through ancient paths, leap over obstacles, and collect treasure.","image":"","url":"./games/temple-run-2/","embedded":true},{"id":"air-hockey","name":"Air Hockey","category":"Sports","emoji":"","description":"Challenge the computer in a fast air-hockey match.","image":"","url":"./games/air-hockey/"},{"id":"ant-flap","name":"Ant Flap","category":"Arcade","emoji":"","description":"Keep the tiny flyer moving and dodge the obstacles.","image":"","url":"./games/ant-flap/"},{"id":"ant-jump","name":"Ant Jump","category":"Arcade","emoji":"","description":"Jump between platforms and climb as high as you can.","image":"","url":"./games/ant-jump/"},{"id":"balloon-pop","name":"Balloon Pop","category":"Arcade","emoji":"","description":"Pop balloons and build your best score.","image":"","url":"./games/balloon-pop/"},{"id":"block-drop","name":"Block Drop","category":"Arcade","emoji":"","description":"Place falling blocks and clear complete rows.","image":"","url":"./games/block-drop/"},{"id":"bowling","name":"Bowling","category":"Sports","emoji":"","description":"Line up your shot and knock down all ten pins.","image":"","url":"./games/bowling/"},{"id":"breakout","name":"Breakout","category":"Arcade","emoji":"","description":"Bounce the ball and clear the wall of bricks.","image":"","url":"./games/breakout/"},{"id":"bubble-shooter","name":"Bubble Shooter","category":"Puzzle","emoji":"","description":"Match bubbles and clear the board.","image":"","url":"./games/bubble-shooter/"},{"id":"checkers","name":"Checkers","category":"Board","emoji":"","description":"Play a classic checkers match against the computer.","image":"","url":"./games/checkers/"},{"id":"connect-four","name":"Connect Four","category":"Board","emoji":"","description":"Connect four pieces before your opponent does.","image":"","url":"./games/connect-four/"},{"id":"cross-road","name":"Cross Road","category":"Runner","emoji":"","description":"Cross the busy lanes and avoid the traffic.","image":"","url":"./games/cross-road/"},{"id":"dino-run","name":"Dino Run","category":"Runner","emoji":"","description":"Run, jump, and dodge obstacles in an endless dash.","image":"","url":"./games/dino-run/"},{"id":"fruit-slice","name":"Fruit Slice","category":"Arcade","emoji":"","description":"Slice the flying fruit and avoid the hazards.","image":"","url":"./games/fruit-slice/"},{"id":"gem-match","name":"Gem Match","category":"Puzzle","emoji":"","description":"Swap colorful gems to create matching groups.","image":"","url":"./games/gem-match/"},{"id":"gomoku","name":"Gomoku","category":"Board","emoji":"","description":"Get five stones in a row to win.","image":"","url":"./games/gomoku/"},{"id":"hanoi","name":"Tower of Hanoi","category":"Puzzle","emoji":"","description":"Move the disks and solve the classic stacking puzzle.","image":"","url":"./games/hanoi/"},{"id":"helicopter","name":"Helicopter Tunnel","category":"Arcade","emoji":"","description":"Pilot through the tunnel and avoid the walls.","image":"","url":"./games/helicopter/"},{"id":"helix-drop","name":"Helix Drop","category":"Arcade","emoji":"","description":"Guide the ball down through the twisting tower.","image":"","url":"./games/helix-drop/"},{"id":"hoop-shot","name":"Hoop Shot","category":"Sports","emoji":"","description":"Aim your shots and score baskets.","image":"","url":"./games/hoop-shot/"},{"id":"lights-out","name":"Lights Out","category":"Puzzle","emoji":"","description":"Turn off every light using the fewest moves.","image":"","url":"./games/lights-out/"},{"id":"mahjong-link","name":"Mahjong Link","category":"Puzzle","emoji":"","description":"Match open pairs of tiles to clear the board.","image":"","url":"./games/mahjong-link/"},{"id":"mancala","name":"Mancala","category":"Board","emoji":"","description":"Collect the most stones in this strategy game.","image":"","url":"./games/mancala/"},{"id":"maze-muncher","name":"Maze Muncher","category":"Arcade","emoji":"","description":"Find your way through the maze and collect the dots.","image":"","url":"./games/maze-muncher/"},{"id":"memory-match","name":"Memory Match","category":"Puzzle","emoji":"","description":"Flip cards and find matching pairs.","image":"","url":"./games/memory-match/"},{"id":"merge-drop","name":"Merge Drop","category":"Puzzle","emoji":"","description":"Drop matching numbers together to make bigger tiles.","image":"","url":"./games/merge-drop/"},{"id":"minesweeper","name":"Minesweeper","category":"Puzzle","emoji":"","description":"Clear the grid without uncovering a mine.","image":"","url":"./games/minesweeper/"},{"id":"nonogram","name":"Nonogram","category":"Puzzle","emoji":"","description":"Use the row and column clues to reveal the picture.","image":"","url":"./games/nonogram/"},{"id":"penalty-kick","name":"Penalty Kick","category":"Sports","emoji":"","description":"Take your shot and beat the goalkeeper.","image":"","url":"./games/penalty-kick/"},{"id":"piano-tap","name":"Piano Tap","category":"Music","emoji":"","description":"Tap the keys in time and keep your streak going.","image":"","url":"./games/piano-tap/"},{"id":"pipe-connect","name":"Pipe Connect","category":"Puzzle","emoji":"","description":"Rotate the pipes and connect the whole path.","image":"","url":"./games/pipe-connect/"},{"id":"reversi","name":"Reversi","category":"Board","emoji":"","description":"Flip your opponent's pieces and control the board.","image":"","url":"./games/reversi/"},{"id":"rush-hour","name":"Rush Hour","category":"Puzzle","emoji":"","description":"Slide the cars and clear a path to the exit.","image":"","url":"./games/rush-hour/"},{"id":"simon-says","name":"Simon Says","category":"Memory","emoji":"","description":"Repeat the growing sequence of lights and sounds.","image":"","url":"./games/simon-says/"},{"id":"slide-puzzle","name":"Slide Puzzle","category":"Puzzle","emoji":"","description":"Slide the numbered tiles back into order.","image":"","url":"./games/slide-puzzle/"},{"id":"snake","name":"Snake","category":"Arcade","emoji":"","description":"Collect food, grow longer, and avoid your tail.","image":"","url":"./games/snake/"},{"id":"snakes-ladders","name":"Snakes and Ladders","category":"Board","emoji":"","description":"Climb the ladders and watch out for the snakes.","image":"","url":"./games/snakes-ladders/"},{"id":"sokoban","name":"Sokoban","category":"Puzzle","emoji":"","description":"Push every crate onto its target without getting stuck.","image":"","url":"./games/sokoban/"},{"id":"stack-tower","name":"Stack Tower","category":"Arcade","emoji":"","description":"Stack moving blocks and build the tallest tower.","image":"","url":"./games/stack-tower/"},{"id":"sudoku","name":"Sudoku","category":"Puzzle","emoji":"","description":"Fill every row, column, and box with the numbers one to nine.","image":"","url":"./games/sudoku/"},{"id":"tic-tac-toe","name":"Tic Tac Toe","category":"Board","emoji":"","description":"Get three marks in a row to win.","image":"","url":"./games/tic-tac-toe/"},{"id":"water-sort","name":"Water Sort","category":"Puzzle","emoji":"","description":"Sort the colored liquid into matching tubes.","image":"","url":"./games/water-sort/"},{"id":"flappy-bird","name":"Flappy Bird · Retro Clone","category":"Arcade","emoji":"","description":"A self-contained retro flying game with difficulty modes.","image":"","url":"./games/flappy-bird/"},{"id":"cookie-clicker","name":"Cookie Clicker · MIT Clone","category":"Clicker","emoji":"","description":"Click cookies, buy buildings, and grow your cookie production.","image":"","url":"./games/cookie-clicker/"},{"id":"doge-miner","name":"Doge Miner","category":"Clicker","emoji":"","description":"Mine coins, upgrade your tools, and build an automatic mining crew.","image":"","url":"./games/doge-miner/"},{"id":"spacebar-clicker","name":"Spacebar Clicker","category":"Clicker","emoji":"","description":"Mash the spacebar, unlock upgrades, and beat your personal best.","image":"","url":"./games/spacebar-clicker/"},{"id":"2048","name":"2048","category":"Puzzle","description":"Slide and combine numbered tiles to reach 2048.","image":"","url":"./games/2048/"},{"id":"mini-golf","name":"Mini Golf","category":"Sports","description":"Put the ball through nine mini-golf holes.","image":"","url":"./games/mini-golf/"},{"id":"paddle-duel","name":"Paddle Duel","category":"Sports","description":"Play a fast paddle-and-ball game.","image":"","url":"./games/paddle-duel/"},{"id":"whack-a-mole","name":"Whack-a-Mole","category":"Arcade","description":"Hit the moles as they pop up and beat the timer.","image":"","url":"./games/whack-a-mole/"},{"id":"rabbit-run","name":"Rabbit Run","category":"Runner","description":"Help the rabbit jump over obstacles in a day-to-night endless run.","image":"","url":"./games/rabbit-run/"},{"id":"box-runner","name":"Box Runner","category":"Runner","description":"Jump over obstacles, collect power-ups, and explore changing environments.","image":"","url":"./games/box-runner/"},{"id":"chess","name":"Chess","category":"Board","description":"Play chess with a neon board, legal moves, checkmate, castling, and promotion.","image":"","url":"./games/chess/"}];
+const games=[{"id":"snow-rider-3d","name":"Snow Rider 3D","category":"Runner","emoji":"❄️","description":"Ride down snowy slopes, dodge obstacles, and collect gifts.","image":"","url":"./games/snow-rider-3d/"},{"id":"crazy-cattle-3d","name":"Crazy Cattle 3D","category":"Arcade","emoji":"🐑","description":"Control a sheep, race around the arena, and try to be the last one standing.","image":"","url":"./games/crazy-cattle-3d/"},{"id":"retro-bowl","name":"Retro Bowl","category":"Sports","emoji":"🏈","description":"Manage a retro-style football team and lead your franchise to victory.","image":"","url":"./games/retro-bowl/"},{"id":"monkey-mart","name":"Monkey Mart","category":"Clicker","emoji":"🐒","description":"Run a supermarket, stock shelves, serve customers, and grow your store.","image":"","url":"./games/monkey-mart/"},{"id":"level-devil","name":"Level Devil","category":"Arcade","emoji":"😈","description":"Get through tricky platform levels where the floor and obstacles can surprise you.","image":"","url":"./games/level-devil/"},{"id":"hills-of-steel","name":"Hills of Steel","category":"Arcade","emoji":"🛞","description":"Drive across hilly battlefields in a tank-based action game.","image":"","url":"./games/hills-of-steel/"},{"id":"geometry-game","name":"Geometry Game","category":"Arcade","emoji":"🔺","description":"Jump, dash, and fly through a rhythm-based platform challenge.","image":"","url":"./games/geometry-game/"},{"id":"geometry-dash-world","name":"Geometry Dash World","category":"Arcade","emoji":"🎵","description":"Jump through rhythm-based levels and avoid the obstacles.","image":"","url":"./games/geometry-dash-world/"},{"id":"geometry-dash-lite","name":"Geometry Dash Lite","category":"Arcade","emoji":"🟦","description":"A fast-paced rhythm platform game with jumps and obstacles.","image":"","url":"./games/geometry-dash-lite/"},{"id":"geometry-dash-spam","name":"Geometry Dash Spam","category":"Arcade","emoji":"⚡","description":"A quick-reaction rhythm platform challenge.","image":"","url":"./games/geometry-dash-spam/"},{"id":"drive-mad","name":"Drive Mad","category":"Driving","emoji":"🚗","description":"Balance unusual vehicles across tricky physics-based courses.","image":"","url":"./games/drive-mad/"},{"id":"disaster-arena","name":"Disaster Arena","category":"Arcade","emoji":"🏟️","description":"An arena-style mini-game with quick rounds and challenges.","image":"","url":"./games/disaster-arena/"},{"id":"subway-surfers","name":"Subway Surfers","category":"Runner","emoji":"🚆","description":"Dash along subway tracks, dodge obstacles, and collect coins.","image":"","url":"./games/subway-surfers/"},{"id":"temple-run-2","name":"Temple Run 2","category":"Runner","emoji":"🏃","description":"Run through ancient paths, leap over obstacles, and collect treasure.","image":"","url":"./games/temple-run-2/"}];
 function makeGameCover(g){
  const safe=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
  const palette=["#f5d547","#f18c62","#75c9ca","#a58add","#8acb76","#e77b91"];
@@ -383,15 +383,13 @@ function setPageNoHash(name){
 
 function card(g){
  const fav=favorites.includes(g.id);
- const sourceLabel=g.external?"OFFICIAL GAME":g.embedded?"EMBEDDED GAME":"HOSTED HERE";
- const playLabel=g.external?"OPEN ↗":"PLAY ▶";
  return '<article class="game-card">'+
-  '<button class="cover" data-play="'+g.id+'" aria-label="Open '+g.name+'">'+
-   '<img loading="lazy" decoding="async" src="'+g.image+'" alt="'+g.name+' gameplay thumbnail" onerror="this.style.display=\'none\'">'+
+  '<button class="cover" data-play="'+g.id+'" aria-label="Play '+g.name+'">'+
+   '<img loading="lazy" decoding="async" src="'+g.image+'" alt="'+g.name+' thumbnail">'+
   '</button>'+
   '<button class="fav-btn" data-fav="'+g.id+'" type="button" aria-label="Toggle favorite" aria-pressed="'+fav+'">'+(fav?"★":"☆")+'</button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+g.name+'</h3><span class="pill">'+g.category+'</span></div>'+
-  '<p>'+g.description+'</p><div class="card-bottom"><span class="provider-note">● '+sourceLabel+'</span><button class="play-btn" data-play="'+g.id+'" type="button">'+playLabel+'</button></div></div></article>';
+  '<p>'+g.description+'</p><div class="card-bottom"><span class="provider-note">● PLAYS HERE</span><button class="play-btn" data-play="'+g.id+'" type="button">PLAY ▶</button></div></div></article>';
 }
 
 function renderGrid(target,list,empty,countEl){
@@ -425,18 +423,9 @@ function renderRecent(){
 
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
- if(game.external){
-  recent=[id,...recent.filter(x=>x!==id)].slice(0,8);
-  store("lemon-recent-v3",recent);
-  renderRecent();
-  window.open(game.url,"_blank","noopener,noreferrer");
-  toast("Opened the official game in a new tab.");
-  return;
- }
  activeGame=game;
  $("playerTitle").textContent=game.emoji+" "+game.name;
- $("openTab").href=game.url;
- $("playerStatus").textContent="Loading your game…";
+ $("playerStatus").textContent="Loading "+game.name+"…";
  loading.classList.remove("hidden");
  player.classList.add("show");
  document.body.style.overflow="hidden";
@@ -447,9 +436,9 @@ function openGame(id){
  loadTimer=setTimeout(()=>{
   if(activeGame===game&&!loading.classList.contains("hidden")){
    loading.classList.add("hidden");
-   $("playerStatus").textContent="The game is taking a while. Try opening it in a new tab.";
+   $("playerStatus").textContent="Still loading? Press Reload or close the game and try again.";
   }
- },15000);
+ },30000);
 }
 function closeGame(){
  clearTimeout(loadTimer);player.classList.remove("show");frame.src="about:blank";
@@ -461,12 +450,13 @@ function reloadGame(){
  $("playerStatus").textContent="Reloading game…";
  clearTimeout(loadTimer);
  frame.src=activeGame.url;
+ const game=activeGame;
  loadTimer=setTimeout(()=>{
-  if(activeGame&&!loading.classList.contains("hidden")){
+  if(activeGame===game&&!loading.classList.contains("hidden")){
    loading.classList.add("hidden");
-   $("playerStatus").textContent="The game is taking a while. Try opening it in a new tab.";
+   $("playerStatus").textContent="Still loading? Press Reload or close the game and try again.";
   }
- },15000);
+ },30000);
 }
 document.addEventListener("click",e=>{
  const fav=e.target.closest("[data-fav]");
@@ -493,7 +483,7 @@ $("randomGame").addEventListener("click",()=>{
 $("close").addEventListener("click",closeGame);
 $("restart").addEventListener("click",reloadGame);
 $("fullscreen").addEventListener("click",()=>{
- const target=$(".player-panel");
+ const target=document.querySelector(".player-panel");
  if(target.requestFullscreen)target.requestFullscreen().catch(()=>toast("Fullscreen is not available here."));
 });
 player.addEventListener("click",e=>{if(e.target===player)closeGame()});
