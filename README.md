@@ -2,22 +2,29 @@
 
 Live site: https://dbosek31-svg.github.io/LemonGames/
 
-## Games
+## Public game library
 
-The public catalog keeps Temple Run 2, Snow Rider 3D, and Retro Bowl, and adds 15 different standalone browser games: Lunar Lander, Typing Racer, Fishing Frenzy, Dance Arrows, Flags Quiz, Color Flood, Pixel Painter, Etch A Sketch, Neon Pinball, Train Switcher, Tangram Puzzle, Jigsaw Lite, Shadow Guess, Symbol Match, and Ice Breaker.
+The built-in public catalog contains only:
 
-The imported HTML games are stored under `games/<id>/`; shared scripts and styles are stored locally in `games/assets/`. These pages open inside the Lemon Games player instead of redirecting the main page to a different game portal.
+- Temple Run 2
+- Snow Rider 3D
+- Retro Bowl
+- Crazy Cattle 3D
 
-**Crazy Cattle 3D was not in the existing Lemon Games repository when this update was checked.** No Crazy Cattle files were deleted or replaced. The available compiled build was not imported because it includes very large engine binaries and did not provide a clear redistribution license.
+The order is shuffled when the games page loads. There is no single featured-game banner. Other game source folders and assets remain in the repository, but they are not listed in the public catalog.
+
+Crazy Cattle 3D is currently embedded from its hosted HTML5 page; it is not stored in this repository.
 
 ## Admin panel
 
-Open `admin.html` and enter `12345`. The panel can add a single-file HTML game and thumbnail to this browser's IndexedDB, list local additions, and delete them. These uploads only appear in the same browser profile; they do not publish to all visitors.
+Open `admin.html` from the live site and sign in. The Add Game form publishes a self-contained HTML game and its thumbnail to shared Cloudflare storage and adds it to the shared game catalog. Once published, it appears for all visitors, not only the admin's browser.
 
-The password check is client-side and is not secure authentication. Do not put passwords, tokens, or API keys in this static page.
+The admin dashboard also lists published custom games and shows site-wide online visitor activity. Admin authentication is checked by the server; the password and session credentials are not stored in the page source.
 
-## Visitor activity
+Uploads currently support one self-contained HTML file (up to 3 MB) and one PNG, JPG, WEBP, or GIF thumbnail (up to 2 MB). Games that rely on separate folders or asset files must be packaged into a self-contained HTML file before upload.
 
-The admin panel shows online/offline tabs recorded in the same browser profile. It is not a global visitor counter. Global presence needs a shared backend.
+## Backend
+
+The public game catalog and uploads use a Cloudflare Worker API backed by D1 and Workers KV. The frontend is hosted on GitHub Pages. The API restricts browser requests to the Lemon Games site origin, validates uploaded HTML and image files, and requires an authenticated admin session for management endpoints.
 
 See `THIRD_PARTY_NOTICES.md` for imported game licensing and attribution.
