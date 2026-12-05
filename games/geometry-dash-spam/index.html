@@ -2,15 +2,233 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Geometry Dash Spam — Lemon Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Geometry Dash Spam — Wave Challenge</title>
 <style>
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050505}
-iframe{display:block;width:100%;height:100%;border:0;background:#050505}
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#070b18;color:#f5f7ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;inset:14px 16px auto;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;z-index:5}
+  .hud-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:auto}
+  .badge{padding:7px 12px;border-radius:999px;background:rgba(10,16,36,.78);border:1px solid rgba(116,184,255,.32);backdrop-filter:blur(8px);font-size:12px;font-weight:800;letter-spacing:.03em;color:#e7f0ff}
+  .badge b{color:#ffe234}
+  .mode-btn{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 12px;background:rgba(12,18,38,.82);color:#cdd8f5;font-size:12px;font-weight:800;cursor:pointer;transition:.14s}
+  .mode-btn:hover,.mode-btn.active{border-color:#ffe234;background:#ffe234;color:#111420}
+  .hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(8,12,26,.78);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:700;color:#b8c7ea;pointer-events:none;z-index:5;white-space:nowrap}
 </style>
 </head>
 <body>
-<iframe src="https://geometrydashlitepc.io/geometry-dash-spam.embed" title="Geometry Dash Spam" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture; encrypted-media; clipboard-write; pointer-lock" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="hud">
+  <div class="hud-group">
+    <div class="badge">SCORE <b id="scoreEl">0</b></div>
+    <div class="badge">BEST <b id="bestEl">0</b></div>
+    <div class="badge">ATTEMPT <b id="attemptEl">1</b></div>
+    <div class="badge">CPS <b id="cpsEl">0</b></div>
+  </div>
+  <div class="hud-group">
+    <button class="mode-btn active" data-speed="1">1x Wave</button>
+    <button class="mode-btn" data-speed="1.45">2x Spam</button>
+    <button class="mode-btn" data-speed="1.95">4x Insane</button>
+    <button class="mode-btn" id="miniBtn">Mini: OFF</button>
+  </div>
+</div>
+<canvas id="c"></canvas>
+<div class="hint">Hold / Tap Space, Click, ↑ or W to fly up · Release to dive</div>
+<script>
+(()=>{
+"use strict";
+const canvas=document.getElementById("c"),ctx=canvas.getContext("2d");
+const scoreEl=document.getElementById("scoreEl"),bestEl=document.getElementById("bestEl"),attemptEl=document.getElementById("attemptEl"),cpsEl=document.getElementById("cpsEl"),miniBtn=document.getElementById("miniBtn");
+let W=0,H=0,dpr=1;
+function resize(){dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+resize();window.addEventListener("resize",resize);
+
+let audioCtx=null;
+function beep(freq,dur,type,vol){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"triangle";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.06,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(_){}
+}
+
+let best=Number(localStorage.getItem("gd-spam-best")||0);
+bestEl.textContent=best;
+let speedMult=1,miniMode=false,attempt=1;
+let holding=false,dead=false,deadTimer=0,dist=0,score=0;
+let clickTimes=[];
+let wave={x:180,y:0,vy:0,size:13};
+let trail=[],particles=[],corridors=[],bgHue=215;
+
+document.querySelectorAll("[data-speed]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-speed]").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");speedMult=Number(b.dataset.speed)||1;resetRun(false);
+}));
+miniBtn.addEventListener("click",()=>{
+  miniMode=!miniMode;miniBtn.textContent="Mini: "+(miniMode?"ON":"OFF");
+  miniBtn.classList.toggle("active",miniMode);resetRun(false);
+});
+
+function genCorridor(startX){
+  const prev=corridors[corridors.length-1];
+  const margin=Math.max(44,H*0.09);
+  const gap=Math.max(miniMode?92:118,Math.min(200,H*(miniMode?0.23:0.29)-Math.min(score*0.35,48)));
+  let center=prev?prev.center:H*0.5;
+  const maxShift=Math.min(130,H*0.26);
+  center+=(Math.random()-0.5)*2*maxShift;
+  center=Math.max(margin+gap/2,Math.min(H-margin-gap/2,center));
+  const width=86+Math.random()*75;
+  const spikeChance=score>12?0.42:0.22;
+  const hasTopSpike=Math.random()<spikeChance;
+  const hasBotSpike=!hasTopSpike&&Math.random()<spikeChance;
+  corridors.push({x:startX,w:width,top:center-gap/2,bot:center+gap/2,center,hasTopSpike,hasBotSpike,passed:false});
+}
+
+function resetRun(countAttempt){
+  if(countAttempt){attempt++;attemptEl.textContent=attempt;}
+  dead=false;deadTimer=0;dist=0;score=0;scoreEl.textContent="0";
+  wave.x=Math.min(220,W*0.24);wave.y=H*0.5;wave.vy=0;wave.size=miniMode?9:13;
+  trail=[];particles=[];corridors=[];
+  let x=wave.x+240;
+  for(let i=0;i<18;i++){genCorridor(x);x+=corridors[corridors.length-1].w;}
+}
+resetRun(false);
+
+function setHold(on){
+  if(on&&!holding){
+    const now=performance.now();clickTimes.push(now);
+    beep(holding?520:460,0.04,"sine",0.025);
+  }
+  holding=on;
+  if(dead&&deadTimer>0.22)resetRun(true);
+}
+window.addEventListener("keydown",e=>{
+  if(["Space","ArrowUp","KeyW"].includes(e.code)){e.preventDefault();if(!e.repeat)setHold(true);}
+});
+window.addEventListener("keyup",e=>{
+  if(["Space","ArrowUp","KeyW"].includes(e.code)){e.preventDefault();setHold(false);}
+});
+canvas.addEventListener("pointerdown",e=>{e.preventDefault();setHold(true);});
+window.addEventListener("pointerup",()=>setHold(false));
+window.addEventListener("pointercancel",()=>setHold(false));
+
+function explode(){
+  dead=true;deadTimer=0;beep(140,0.22,"sawtooth",0.09);
+  for(let i=0;i<24;i++){
+    const a=Math.random()*Math.PI*2,sp=90+Math.random()*320;
+    particles.push({x:wave.x,y:wave.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.5+Math.random()*0.35,max:0.85,c:i%2?"#ffe234":"#3df0ff"});
+  }
+}
+
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.033,(now-last)/1000);last=now;
+  clickTimes=clickTimes.filter(t=>now-t<1000);
+  cpsEl.textContent=clickTimes.length;
+  bgHue=(205+score*1.8)%360;
+
+  if(!dead){
+    const baseSpeed=(360+Math.min(score*3.2,220))*speedMult;
+    const slope=miniMode?1.52:1.08;
+    const targetVy=(holding?-baseSpeed:baseSpeed)*slope;
+    wave.vy+=(targetVy-wave.vy)*Math.min(1,dt*34);
+    wave.y+=wave.vy*dt;
+    dist+=baseSpeed*dt;
+    trail.push({x:wave.x,y:wave.y});
+    for(const t of trail)t.x-=baseSpeed*dt;
+    trail=trail.filter(t=>t.x>-40);
+
+    for(const seg of corridors){
+      seg.x-=baseSpeed*dt;
+      if(!seg.passed&&seg.x+seg.w<wave.x){
+        seg.passed=true;score++;scoreEl.textContent=score;
+        if(score>best){best=score;bestEl.textContent=best;localStorage.setItem("gd-spam-best",String(best));}
+      }
+      if(wave.x+wave.size*0.7>seg.x&&wave.x-wave.size*0.7<seg.x+seg.w){
+        const r=wave.size*0.68;
+        if(wave.y-r<=seg.top||wave.y+r>=seg.bot){explode();break;}
+        const sx=seg.x+seg.w*0.5;
+        if(seg.hasTopSpike&&Math.abs(wave.x-sx)<14&&wave.y-r<seg.top+24){explode();break;}
+        if(seg.hasBotSpike&&Math.abs(wave.x-sx)<14&&wave.y+r>seg.bot-24){explode();break;}
+      }
+    }
+    if(wave.y-wave.size<14||wave.y+wave.size>H-14)explode();
+    corridors=corridors.filter(s=>s.x+s.w>-120);
+    while(corridors.length<18){
+      const tail=corridors[corridors.length-1];
+      genCorridor(tail?tail.x+tail.w:wave.x+240);
+    }
+  }else{
+    deadTimer+=dt;
+    if(deadTimer>0.72)resetRun(true);
+  }
+  particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;});
+  particles=particles.filter(p=>p.life>0);
+
+  // Draw background
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,`hsl(${bgHue},65%,11%)`);
+  g.addColorStop(1,`hsl(${(bgHue+28)%360},72%,6%)`);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle="rgba(255,255,255,0.045)";ctx.lineWidth=1;
+  const gridOff=-(dist*0.45)%64;
+  for(let gx=gridOff;gx<W;gx+=64){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+  for(let gy=0;gy<H;gy+=64){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+
+  // Corridors
+  for(const seg of corridors){
+    ctx.fillStyle="rgba(7,12,26,0.92)";
+    ctx.fillRect(seg.x,0,seg.w+1,seg.top);
+    ctx.fillRect(seg.x,seg.bot,seg.w+1,H-seg.bot);
+    ctx.strokeStyle="#4ef0ff";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(seg.x,seg.top);ctx.lineTo(seg.x+seg.w+1,seg.top);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(seg.x,seg.bot);ctx.lineTo(seg.x+seg.w+1,seg.bot);ctx.stroke();
+    const sx=seg.x+seg.w*0.5;
+    if(seg.hasTopSpike){
+      ctx.fillStyle="#ff4d6d";
+      ctx.beginPath();ctx.moveTo(sx-15,seg.top);ctx.lineTo(sx,seg.top+28);ctx.lineTo(sx+15,seg.top);ctx.closePath();ctx.fill();
+    }
+    if(seg.hasBotSpike){
+      ctx.fillStyle="#ff4d6d";
+      ctx.beginPath();ctx.moveTo(sx-15,seg.bot);ctx.lineTo(sx,seg.bot-28);ctx.lineTo(sx+15,seg.bot);ctx.closePath();ctx.fill();
+    }
+  }
+
+  // Wave trail
+  if(trail.length>1){
+    ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.strokeStyle="rgba(61,240,255,0.28)";ctx.lineWidth=wave.size*1.35;
+    ctx.beginPath();trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+    ctx.strokeStyle="#ffe234";ctx.lineWidth=Math.max(3,wave.size*0.55);
+    ctx.beginPath();trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+  }
+
+  // Wave dart
+  if(!dead){
+    ctx.save();
+    ctx.translate(wave.x,wave.y);
+    ctx.rotate(Math.atan2(wave.vy,420));
+    const s=wave.size;
+    ctx.fillStyle="#ffe234";ctx.strokeStyle="#fff";ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.moveTo(s*1.25,0);ctx.lineTo(-s,-s*0.82);ctx.lineTo(-s*0.52,0);ctx.lineTo(-s,s*0.82);ctx.closePath();
+    ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
+
+  for(const p of particles){
+    ctx.globalAlpha=Math.max(0,p.life/p.max);
+    ctx.fillStyle=p.c;ctx.fillRect(p.x-3,p.y-3,6,6);
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <meta name="description" content="Play free browser games hosted directly on Lemon Games. Discover arcade, puzzle, sports, and runner games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <title>Lemon Games 🍋 — Play Free Browser Games</title>
 <style>
 
@@ -261,24 +261,183 @@ h1,h2,h3,h4,.brand,.nav-tab,.play-btn,.pill{font-family:var(--rounded-font)!impo
 input,select,textarea{border-radius:15px}
 </style>
 <style id="blosl-app-tile">
-.blosl-app-tile{display:flex;align-items:center;gap:14px;max-width:580px;padding:15px 17px;border:1px solid #f7dc5b55;border-radius:18px;background:linear-gradient(120deg,#f7dc5b12,#1b2938 70%);color:var(--text);transition:transform .16s,border-color .16s,box-shadow .16s}
+.blosl-app-tile{display:flex;align-items:center;gap:14px;max-width:580px;padding:15px 17px;border:1px solid #ffe2344d;border-radius:18px;background:linear-gradient(120deg,#ffe23414,#13231d 70%);color:var(--text);transition:transform .16s,border-color .16s,box-shadow .16s}
 .blosl-app-tile:hover{transform:translateY(-2px);border-color:var(--lemon);box-shadow:0 12px 28px #0004}
 .blosl-app-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:transparent;color:#f8faff}.blosl-app-icon svg{display:block;width:46px;height:46px;overflow:visible;filter:drop-shadow(0 0 8px #dbe7ff25)}
 .blosl-app-copy{display:grid;gap:4px;min-width:0}.blosl-app-copy strong{font-size:13px}.blosl-app-copy small{font-size:10px;color:var(--muted);line-height:1.5}
 .blosl-app-action{margin-left:auto;white-space:nowrap;color:var(--lemon);font-size:10px;font-weight:950}
 @media(max-width:520px){.blosl-app-tile{align-items:flex-start}.blosl-app-action{font-size:9px}.blosl-app-copy small{max-width:210px}}
 </style>
-<style>.hero{grid-template-columns:1fr!important}.hero-copy{max-width:760px!important}</style>
-
 
 <style id="lemon-rounded-refresh">
-:root{--display:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;--font-rounded:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+:root{
+  --display:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  --font-rounded:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  --lemon-display:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif;
+  --lemon:#ffe234;
+  --lemon2:#fff38c;
+  --mint:#ffe234;
+  --blue:#ffe234;
+  --xmas-pine:#183a2d;
+  --xmas-red:#e63946;
+  --xmas-gold:#ffe234;
+}
 html,body,button,input,select,textarea{font-family:var(--font-rounded)!important}
-body{font-weight:500;letter-spacing:-.012em}
+body{
+  font-weight:500;letter-spacing:-.012em;
+  background:
+    radial-gradient(ellipse at 14% 8%,rgba(24,58,45,.42),transparent 42%),
+    radial-gradient(ellipse at 86% 14%,rgba(168,36,48,.22),transparent 38%),
+    radial-gradient(ellipse at 52% 100%,rgba(255,226,52,.07),transparent 46%),
+    #07090b!important;
+}
 h1,h2,h3,h4,.brand,.game-card h3,.hero-game-tag strong,.section-head h2{font-family:var(--font-rounded)!important;font-weight:850;letter-spacing:-.045em}
-.hero h1{font-weight:900;letter-spacing:-.065em}
+.hero{
+  position:relative;
+  grid-template-columns:minmax(0,1.2fr) minmax(250px,315px)!important;
+  gap:clamp(22px,3.5vw,44px)!important;
+  min-height:clamp(340px,36vw,430px)!important;
+  padding:clamp(34px,4.5vw,56px) clamp(26px,4.5vw,54px)!important;
+  border-radius:30px!important;
+  border:1px solid rgba(255,226,52,.26)!important;
+  background:
+    radial-gradient(circle at 82% 28%,rgba(255,226,52,.13),transparent 34%),
+    radial-gradient(circle at 18% 85%,rgba(24,84,58,.36),transparent 46%),
+    linear-gradient(132deg,#101a16 0%,#0f1316 52%,#1c1114 100%)!important;
+}
+.hero::before{
+  background:radial-gradient(circle,rgba(255,226,52,.12),transparent 69%)!important;
+}
+.hero-copy{max-width:650px!important}
+.eyebrow{color:#b7f0d2!important;letter-spacing:.14em}
+.eyebrow::before{display:none!important}
+.hero h1{
+  font-family:var(--lemon-display)!important;
+  font-weight:700!important;
+  font-size:clamp(3.3rem,6.6vw,6.2rem)!important;
+  line-height:.94!important;
+  letter-spacing:-.02em!important;
+  display:inline-block;
+  background:linear-gradient(96deg,#fffef4 0%,#fff7a8 25%,#ffe63d 52%,#ffd200 76%,#d2ea28 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  filter:drop-shadow(0 8px 26px rgba(255,226,52,.22));
+}
+.hero h1 span{
+  font-family:var(--lemon-display)!important;
+  color:inherit!important;
+  background:none!important;
+}
+.brand-mark{
+  position:relative;
+  background:linear-gradient(140deg,#fff6a8,#ffe234)!important;
+  box-shadow:0 10px 30px rgba(255,226,52,.22)!important;
+}
+.brand-mark::after{
+  content:"🎅";
+  position:absolute;
+  top:-10px;
+  right:-7px;
+  font-size:15px;
+  transform:rotate(14deg);
+  pointer-events:none;
+}
+.xmas-garland{
+  position:absolute;
+  left:0;right:0;top:0;
+  height:34px;
+  pointer-events:none;
+  z-index:3;
+  overflow:hidden;
+}
+.xmas-garland svg{display:block;width:100%;height:34px}
+.xmas-bulb{animation:xmasTwinkle 2.8s ease-in-out infinite alternate}
+.xmas-bulb:nth-child(even){animation-delay:1.2s}
+@keyframes xmasTwinkle{0%{opacity:.62;filter:brightness(.9)}100%{opacity:1;filter:brightness(1.25)}}
+@media(prefers-reduced-motion:reduce){.xmas-bulb{animation:none}}
+
+.holiday-spot{
+  position:relative;
+  z-index:2;
+  justify-self:end;
+  width:min(100%,310px);
+  border:1px solid rgba(255,226,52,.34);
+  border-radius:22px;
+  padding:10px;
+  background:linear-gradient(155deg,rgba(24,58,45,.72),rgba(15,18,22,.92));
+  box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  color:var(--text);
+  text-align:left;
+  cursor:pointer;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.holiday-spot:hover{
+  transform:translateY(-3px);
+  border-color:var(--lemon);
+  box-shadow:0 24px 52px rgba(0,0,0,.55),0 0 24px rgba(255,226,52,.18);
+}
+.holiday-spot-tag{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:2px 4px 8px;
+  font-size:10px;
+  font-weight:850;
+  color:#d9f5e6;
+  letter-spacing:.03em;
+}
+.holiday-spot-tag span:last-child{color:var(--lemon)}
+.holiday-spot-media{
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  aspect-ratio:16/10;
+  background:#111;
+}
+.holiday-spot-media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .28s ease;
+}
+.holiday-spot:hover .holiday-spot-media img{transform:scale(1.04)}
+.holiday-spot-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 4px 2px;
+}
+.holiday-spot-foot strong{font-size:14px;font-weight:850}
+.holiday-spot-foot small{display:block;color:#a4b5ad;font-size:10px;margin-top:1px}
+.holiday-play{
+  flex:none;
+  padding:7px 12px;
+  border-radius:999px;
+  background:var(--lemon);
+  color:#141306;
+  font-size:10px;
+  font-weight:900;
+}
+
+#snowCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:12;
+}
+main{position:relative;z-index:15}
+
+.btn-primary,.play-btn,.filter.active,.filter:hover{
+  background:var(--lemon)!important;
+  color:#141306!important;
+}
 .hero,.game-card,.quick-cat,.category-card,.more-card,.info-panel,.recent-item,.welcome-card,.blosl-app-tile,.blosl-demo-card,.player-panel{border-radius:24px!important}
-.hero{border-radius:30px!important}
 .quick-cat,.category-card,.more-card,.info-panel,.recent-item{border-radius:20px!important}
 .cover{border-radius:20px 20px 0 0}
 .btn-primary,.btn-secondary,.play-btn,.filter,.player-action,.nav-tab,.nav-icon,.searchbox,.sort-label select,.blosl-demo-form{border-radius:999px!important}
@@ -286,11 +445,16 @@ h1,h2,h3,h4,.brand,.game-card h3,.hero-game-tag strong,.section-head h2{font-fam
 .game-card p{line-height:1.7}
 .player-panel{overflow:hidden}
 :focus-visible{outline:2px solid var(--lemon);outline-offset:3px}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr!important}
+  .holiday-spot{justify-self:start;width:min(100%,340px)}
+}
 @media(max-width:800px){.nav-tab{width:42px;height:44px}}
 @media(max-width:480px){.nav-tab{width:38px;height:42px}}
 </style>
 </head>
 <body>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 <header class="topbar">
   <nav class="nav" aria-label="Main navigation">
     <a class="brand" href="#home" data-page="home"><span class="brand-mark">🍋</span><span>Lemon <em>Games</em></span></a>
@@ -311,27 +475,54 @@ h1,h2,h3,h4,.brand,.game-card h3,.hero-game-tag strong,.section-head h2{font-fam
 <main>
   <section class="page active" id="page-home">
     <div class="hero">
+      <div class="xmas-garland" aria-hidden="true">
+        <svg viewBox="0 0 1200 34" preserveAspectRatio="none">
+          <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="#2f5e48" stroke-width="2.5"/>
+          <circle class="xmas-bulb" cx="75" cy="14" r="5" fill="#e63946"/>
+          <circle class="xmas-bulb" cx="155" cy="16" r="5" fill="#ffe234"/>
+          <circle class="xmas-bulb" cx="235" cy="12" r="5" fill="#52b788"/>
+          <circle class="xmas-bulb" cx="315" cy="8" r="5" fill="#fff3b0"/>
+          <circle class="xmas-bulb" cx="395" cy="13" r="5" fill="#e63946"/>
+          <circle class="xmas-bulb" cx="475" cy="14" r="5" fill="#ffe234"/>
+          <circle class="xmas-bulb" cx="555" cy="10" r="5" fill="#52b788"/>
+          <circle class="xmas-bulb" cx="645" cy="10" r="5" fill="#fff3b0"/>
+          <circle class="xmas-bulb" cx="725" cy="14" r="5" fill="#e63946"/>
+          <circle class="xmas-bulb" cx="805" cy="13" r="5" fill="#ffe234"/>
+          <circle class="xmas-bulb" cx="885" cy="8" r="5" fill="#52b788"/>
+          <circle class="xmas-bulb" cx="965" cy="12" r="5" fill="#fff3b0"/>
+          <circle class="xmas-bulb" cx="1045" cy="16" r="5" fill="#e63946"/>
+          <circle class="xmas-bulb" cx="1125" cy="14" r="5" fill="#ffe234"/>
+        </svg>
+      </div>
       <div class="hero-copy">
-        <span class="eyebrow">A better place to play</span>
+        <span class="eyebrow">❄️ Holiday Winter Arcade</span>
         <h1>Lemon <span>Games</span></h1>
-        <p>Play a growing collection of free browser games, all in one place. Pick a game, jump in, and keep your progress saved on this device.</p>
+        <p>Play a huge collection of free browser games, all in one cozy winter place. Pick a game, jump right in, and save your progress on this device.</p>
         <div class="hero-actions">
           <button class="btn-primary" data-page="games">Browse all games <span>→</span></button>
         </div>
       </div>
-      </div>
+      <button class="holiday-spot" type="button" data-play="snow-rider-3d" aria-label="Play Holiday Spotlight: Snow Rider 3D">
+        <div class="holiday-spot-tag"><span>🎄 Winter Pick</span><span>❄ Featured</span></div>
+        <div class="holiday-spot-media"><img src="./games/assets/covers/snow-rider.svg" alt="Snow Rider 3D winter sledding scene"></div>
+        <div class="holiday-spot-foot">
+          <div><strong>Snow Rider 3D</strong><small>Sled slopes &amp; holiday gifts</small></div>
+          <span class="holiday-play">PLAY ▶</span>
+        </div>
+      </button>
+    </div>
 
     <div class="section-head app-section-head"><div><h2>Apps &amp; tools</h2><p>Useful tools alongside your games.</p></div></div>
     <a class="blosl-app-tile" href="https://www.google.com/ai" aria-label="Open Google AI Mode"><span class="blosl-app-icon" aria-hidden="true">✦</span><span class="blosl-app-copy"><strong>Google AI Mode</strong><small>Ask questions, explore topics, upload images and files, and continue conversations.</small></span><span class="blosl-app-action">Open AI Mode ↗</span></a>
 
-    <div class="section-head"><div><h2>Game library</h2><p>New games are being added.</p></div><button class="text-link" data-page="games">See all games →</button></div>
+    <div class="section-head"><div><h2>Top Holiday Picks</h2><p>Over 100 playable browser games — top favorites up front.</p></div><button class="text-link" data-page="games">See all games →</button></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
 
   </section>
 
   <section class="page" id="page-games">
-    <div class="section-head"><div><h2>All games</h2><p>Your selected browser games, all in one collection.</p></div><span class="result-count" id="gameCount">0 games</span></div>
-    <div class="toolbar"><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="random">Random order</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
+    <div class="section-head"><div><h2>All games</h2><p>Your complete browser games collection, curated with favorites up top.</p></div><span class="result-count" id="gameCount">0 games</span></div>
+    <div class="toolbar"><div class="filters" id="categoryFilters"></div><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="random">Featured order</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
     <div class="grid" id="gameGrid"></div>
     <div class="empty" id="gameEmpty">No games match that search. Try another title or category.</div>
   </section>
@@ -374,11 +565,110 @@ let games = [
   {"id":"temple-run-2","name":"Temple Run 2","category":"Runner","emoji":"🏃","description":"Run through ancient paths, leap over obstacles, and collect treasure.","image":"./games/assets/covers/temple-run.svg","url":"./games/temple-run-2/","embedded":true,"hosted":false},
   {"id":"snow-rider-3d","name":"Snow Rider 3D","category":"Runner","emoji":"❄️","description":"Ride down snowy slopes, dodge obstacles, and collect gifts.","image":"./games/assets/covers/snow-rider.svg","url":"./games/snow-rider-3d/","embedded":true,"hosted":false},
   {"id":"retro-bowl","name":"Retro Bowl","category":"Sports","emoji":"🏈","description":"Build a football team, manage the roster, and lead your team to wins.","image":"./games/assets/covers/retro-bowl.svg","url":"./games/retro-bowl/","embedded":true,"hosted":false},
-  {"id":"crazy-cattle","name":"Crazy Cattle 3D","category":"Arcade","emoji":"🐑","description":"Play a chaotic sheep battle game inside the Lemon Games player.","image":"./games/assets/covers/crazy-cattle.svg","url":"https://html-classic.itch.zone/html/13500947/index.html","embedded":true,"hosted":false}
+  {"id":"crazy-cattle","name":"Crazy Cattle 3D","category":"Arcade","emoji":"🐑","description":"Play a chaotic sheep battle game inside the Lemon Games player.","image":"./games/assets/covers/crazy-cattle.svg","url":"https://html-classic.itch.zone/html/13500947/index.html","embedded":true,"hosted":false},
+  {"id":"drive-mad","name":"Drive Mad","category":"Racing","emoji":"🚙","description":"Balance wild trucks over ramps, bridges, and tricky obstacles.","image":"./games/assets/covers/drive-mad.svg","url":"./games/nexus/drive-mad.html","embedded":true,"hosted":true},
+  {"id":"subway-surfers","name":"Subway Surfers: Barcelona","category":"Runner","emoji":"🚇","description":"Dash along subway tracks, dodge trains, and surf through Barcelona.","image":"./games/assets/covers/subway-surfers.svg","url":"./games/nexus/subway-surfers.html","embedded":true,"hosted":true},
+  {"id":"geometry-dash","name":"Geometry Dash","category":"Action","emoji":"🔷","description":"Jump and fly through rhythm-based obstacle courses.","image":"https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/2a/6f/ea/2a6feaae-3202-5356-eb1b-409208bcb0af/AppIcon-0-0-1x_U007emarketing-0-0-0-10-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/1200x630wa.png","url":"./games/nexus/geometry-dash.html","embedded":true,"hosted":true},
+  {"id":"geometry-dash-world","name":"Geometry Dash World","category":"Action","emoji":"⚡","description":"Sprint and leap through vibrant rhythm-timed spike worlds.","image":"./games/assets/covers/geometry-dash-world.svg","url":"./games/geometry-dash-world/","embedded":true,"hosted":true},
+  {"id":"geometry-dash-spam","name":"Geometry Dash Spam","category":"Action","emoji":"🌊","description":"Test your wave timing in rapid-fire tight spike corridors.","image":"./games/assets/covers/geometry-dash-spam.svg","url":"./games/geometry-dash-spam/","embedded":true,"hosted":true},
+  {"id":"level-devil","name":"Level Devil","category":"Arcade","emoji":"😈","description":"Beat devious troll levels where the floor and spikes surprise you.","image":"./games/assets/covers/level-devil.svg","url":"./games/level-devil/","embedded":true,"hosted":true},
+  {"id":"monkey-mart","name":"Monkey Mart","category":"Arcade","emoji":"🐒","description":"Stock shelves, ring up customers, and grow your busy supermarket.","image":"./games/assets/covers/monkey-mart.svg","url":"./games/monkey-mart/","embedded":true,"hosted":true},
+  {"id":"basketball-stars","name":"Basketball Stars","category":"Sports","emoji":"🏀","description":"Hit big dunks and three-pointers in fast-paced arcade basketball.","image":"./games/assets/covers/basketball-stars.svg","url":"./games/nexus/basketball-stars.html","embedded":true,"hosted":true},
+  {"id":"8ball","name":"8 Ball Pool","category":"Sports","emoji":"🎱","description":"Line up bank shots and sink every ball on the pool table.","image":"./games/assets/covers/8ball.svg","url":"./games/nexus/8ball.html","embedded":true,"hosted":true},
+  {"id":"ragdoll-hit","name":"Ragdoll Hit","category":"Action","emoji":"🥊","description":"Battle physics-driven stickman fighters across chaotic arenas.","image":"https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/thumbnail.png","url":"./games/nexus/ragdoll-hit.html","embedded":true,"hosted":true},
+  {"id":"moto-x3m-winter","name":"Moto X3M Winter","category":"Racing","emoji":"🏍️","description":"Pull off flips and speed through icy winter stunt tracks.","image":"https://img1.ugamezone.com/201901/2019/0505/94/c/553161/original.jpg","url":"./games/nexus/moto-x3m-winter.html","embedded":true,"hosted":true},
+  {"id":"eaglecraft","name":"EaglercraftX","category":"Sandbox","emoji":"🧱","description":"Play classic blocky sandbox crafting and survival right in your browser.","image":"./games/assets/covers/eaglecraft.svg","url":"./games/nexus/eaglecraft.html","embedded":true,"hosted":true},
+  {"id":"minecraft","name":"Minecraft","category":"Sandbox","emoji":"⛏️","description":"Explore, mine blocks, and build in a browser sandbox world.","image":"https://logos-world.net/wp-content/uploads/2020/04/Minecraft-Emblem.jpg","url":"./games/nexus/minecraft.html","embedded":true,"hosted":true},
+  {"id":"infinite-craft","name":"Infinite Craft","category":"Puzzle","emoji":"🧪","description":"Combine elements endlessly to discover brand new creations.","image":"./games/assets/covers/infinite-craft.svg","url":"./games/nexus/infinite-craft.html","embedded":true,"hosted":true},
+  {"id":"bloons-td","name":"Bloons TD","category":"Strategy","emoji":"🎈","description":"Place towers and pop incoming waves of colorful balloons.","image":"https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/b/bloons-td-5-switch/hero","url":"./games/nexus/bloons-td.html","embedded":true,"hosted":true},
+  {"id":"ultrakill","name":"ULTRAKILL","category":"Action","emoji":"🔥","description":"Fast-paced retro arena shooter action in your browser.","image":"https://wallpapers.com/images/hd/ultrakill-game-artwork-xgsd9l8nrbkuldvg.jpg","url":"./games/nexus/ultrakill.html","embedded":true,"hosted":true},
+  {"id":"melon-playground","name":"Melon Playground","category":"Sandbox","emoji":"🍉","description":"Experiment with physics, tools, and ragdoll contraptions.","image":"https://i.pinimg.com/736x/bd/e7/f5/bde7f58165f0359b49ba628f16727db5.jpg","url":"./games/nexus/melon-playground.html","embedded":true,"hosted":true},
+  {"id":"granny","name":"Granny","category":"Horror","emoji":"👵","description":"Search the house for keys and escape quietly before Granny hears you.","image":"https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/granny.png?raw=true","url":"./games/nexus/granny.html","embedded":true,"hosted":true},
+  {"id":"baldis-basics","name":"Baldi's Basics Plus","category":"Horror","emoji":"🍎","description":"Explore randomized school floors, dodge Baldi, and gather notebooks.","image":"https://i.ytimg.com/vi/7SKjBg1eslk/maxresdefault.jpg","url":"./games/nexus/baldis-basics.html","embedded":true,"hosted":true},
+  {"id":"baldis-basics-classic","name":"Baldi's Basics Classic","category":"Horror","emoji":"📏","description":"Collect seven notebooks and escape the schoolhouse without getting caught.","image":"https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/baldi'sbasicsplus.webp?raw=true","url":"./games/nexus/baldis-basics.html","embedded":true,"hosted":true},
+  {"id":"spacebar-clicker","name":"Spacebar Clicker","category":"Action","emoji":"⌨️","description":"Mash the spacebar, buy upgrades, and rack up massive scores.","image":"https://tse2.mm.bing.net/th/id/OIP.BaaQE0h22Ri8w4h2MAOZwgHaHa?pid=Api&h=220&P=0","url":"./games/nexus/spacebar-clicker.html","embedded":true,"hosted":true},
+  {"id":"2048","name":"2048","category":"Puzzle","emoji":"🧮","description":"Slide and merge matching number tiles to reach 2048 and beyond.","artId":9,"url":"./games/2048/","embedded":true,"hosted":true},
+  {"id":"snake","name":"Snake","category":"Arcade","emoji":"🐍","description":"Steer the growing snake to eat apples without hitting the walls.","artId":2,"url":"./games/snake/","embedded":true,"hosted":true},
+  {"id":"flappy-bird","name":"Flappy Bird","category":"Arcade","emoji":"🐦","description":"Tap to flap cleanly between endless green pipes.","artId":1,"url":"./games/flappy-bird/","embedded":true,"hosted":true},
+  {"id":"block-drop","name":"Block Drop","category":"Puzzle","emoji":"🧱","description":"Rotate and stack falling blocks to clear full horizontal lines.","artId":5,"url":"./games/block-drop/","embedded":true,"hosted":true},
+  {"id":"helix-drop","name":"Helix Drop","category":"Arcade","emoji":"🌀","description":"Spin the helix tower and smash the ball cleanly down through gaps.","image":"./games/assets/covers/helix-drop.svg","url":"./games/helix-drop/","embedded":true,"hosted":true},
+  {"id":"merge-drop","name":"Merge Drop","category":"Puzzle","emoji":"🍉","description":"Drop and combine matching fruits into giant watermelons.","image":"./games/assets/covers/merge-drop.svg","url":"./games/merge-drop/","embedded":true,"hosted":true},
+  {"id":"chess","name":"Chess","category":"Board","emoji":"♟️","description":"Outsmart your opponent on the 8x8 checkered board.","image":"./games/assets/covers/chess.svg","url":"./games/chess/","embedded":true,"hosted":true},
+  {"id":"cookie-clicker","name":"Cookie Clicker","category":"Clicker","emoji":"🍪","description":"Bake billions of cookies with grandmas, factories, and upgrades.","artId":56,"url":"./games/cookie-clicker/","embedded":true,"hosted":true},
+  {"id":"doge-miner","name":"Doge Miner","category":"Clicker","emoji":"🐕","description":"Mine Dogecoin to the moon with pickaxes and quirky helpers.","image":"./games/assets/covers/doge-miner.svg","url":"./games/doge-miner/","embedded":true,"hosted":true},
+  {"id":"breakout","name":"Breakout","category":"Arcade","emoji":"🧱","description":"Bounce the ball off your paddle to shatter every brick.","artId":3,"url":"./games/breakout/","embedded":true,"hosted":true},
+  {"id":"bubble-shooter","name":"Bubble Shooter","category":"Arcade","emoji":"🫧","description":"Aim and match three or more colored bubbles to clear the board.","artId":38,"url":"./games/bubble-shooter/","embedded":true,"hosted":true},
+  {"id":"air-hockey","name":"Air Hockey","category":"Sports","emoji":"🏒","description":"Defend your goal and fire high-speed shots across the rink.","artId":39,"url":"./games/air-hockey/","embedded":true,"hosted":true},
+  {"id":"mini-golf","name":"Mini Golf","category":"Sports","emoji":"⛳","description":"Line up bank shots across 9 tricky mini-golf holes.","artId":49,"url":"./games/mini-golf/","embedded":true,"hosted":true},
+  {"id":"bowling","name":"Bowling","category":"Sports","emoji":"🎳","description":"Roll strikes and spares down a classic ten-pin lane.","artId":50,"url":"./games/bowling/","embedded":true,"hosted":true},
+  {"id":"hoop-shot","name":"Hoop Shot","category":"Sports","emoji":"🏀","description":"Swipe to sink streaks of swishes before the shot clock runs out.","artId":47,"url":"./games/hoop-shot/","embedded":true,"hosted":true},
+  {"id":"penalty-kick","name":"Penalty Kick","category":"Sports","emoji":"⚽","description":"Curve penalty kicks past the diving goalkeeper.","artId":48,"url":"./games/penalty-kick/","embedded":true,"hosted":true},
+  {"id":"neon-pinball","name":"Neon Pinball","category":"Arcade","emoji":"🪩","description":"Flip the steel ball through glowing bumpers and high-score ramps.","artId":72,"url":"./games/neon-pinball/","embedded":true,"hosted":true},
+  {"id":"fruit-slice","name":"Fruit Slice","category":"Arcade","emoji":"🔪","description":"Slash flying fruit combos while dodging sneaky bombs.","image":"./games/assets/covers/fruit-slice.svg","url":"./games/fruit-slice/","embedded":true,"hosted":true},
+  {"id":"cross-road","name":"Cross Road","category":"Runner","emoji":"🐔","description":"Hop across busy highways, train tracks, and rushing rivers.","artId":53,"url":"./games/cross-road/","embedded":true,"hosted":true},
+  {"id":"dino-run","name":"Dino Run","category":"Runner","emoji":"🦖","description":"Leap over cacti and duck under birds in an endless desert sprint.","artId":42,"url":"./games/dino-run/","embedded":true,"hosted":true},
+  {"id":"box-runner","name":"Box Runner","category":"Runner","emoji":"📦","description":"Dash and jump across fast-paced geometric obstacles.","image":"./games/assets/covers/box-runner.svg","url":"./games/box-runner/","embedded":true,"hosted":true},
+  {"id":"rabbit-run","name":"Rabbit Run","category":"Runner","emoji":"🐇","description":"Sprint through moonlit trails collecting carrots and dodging hazards.","image":"./games/assets/covers/rabbit-run.svg","url":"./games/rabbit-run/","embedded":true,"hosted":true},
+  {"id":"helicopter","name":"Helicopter Tunnel","category":"Arcade","emoji":"🚁","description":"Thread your chopper through a narrowing underground cave.","artId":18,"url":"./games/helicopter/","embedded":true,"hosted":true},
+  {"id":"lunar-lander","name":"Lunar Lander","category":"Arcade","emoji":"🚀","description":"Control your thrusters to touch down gently on the moon pad.","artId":17,"url":"./games/lunar-lander/","embedded":true,"hosted":true},
+  {"id":"maze-muncher","name":"Maze Muncher","category":"Arcade","emoji":"🟡","description":"Gobble pellets through neon mazes while outrunning ghosts.","artId":26,"url":"./games/maze-muncher/","embedded":true,"hosted":true},
+  {"id":"paddle-duel","name":"Paddle Duel","category":"Arcade","emoji":"🏓","description":"Classic two-paddle rally action against a smart opponent.","artId":4,"url":"./games/paddle-duel/","embedded":true,"hosted":true},
+  {"id":"stack-tower","name":"Stack Tower","category":"Arcade","emoji":"🏗️","description":"Time your taps to stack moving blocks as high as possible.","artId":19,"url":"./games/stack-tower/","embedded":true,"hosted":true},
+  {"id":"whack-a-mole","name":"Whack-a-Mole","category":"Arcade","emoji":"🔨","description":"Bonk popping moles fast before the round timer expires.","artId":7,"url":"./games/whack-a-mole/","embedded":true,"hosted":true},
+  {"id":"balloon-pop","name":"Balloon Pop","category":"Arcade","emoji":"🎈","description":"Pop rising balloons quickly to rack up combo streaks.","artId":55,"url":"./games/balloon-pop/","embedded":true,"hosted":true},
+  {"id":"ice-breaker","name":"Ice Breaker","category":"Arcade","emoji":"🧊","description":"Smash frozen winter ice blocks in a crisp arcade challenge.","artId":90,"url":"./games/ice-breaker/","embedded":true,"hosted":true},
+  {"id":"fishing-frenzy","name":"Fishing Frenzy","category":"Arcade","emoji":"🎣","description":"Cast your line deep and reel in big catches before time runs out.","artId":44,"url":"./games/fishing-frenzy/","embedded":true,"hosted":true},
+  {"id":"ant-flap","name":"Ant Flap","category":"Arcade","emoji":"🐜","description":"Flap a tiny ant safely past tall garden obstacles.","image":"./games/assets/covers/ant-flap.svg","url":"./games/ant-flap/","embedded":true,"hosted":true},
+  {"id":"ant-jump","name":"Ant Jump","category":"Arcade","emoji":"🌿","description":"Bounce from leaf to leaf climbing higher into the treetops.","image":"./games/assets/covers/ant-jump.svg","url":"./games/ant-jump/","embedded":true,"hosted":true},
+  {"id":"minesweeper","name":"Minesweeper","category":"Puzzle","emoji":"💣","description":"Use number clues to flag every hidden mine safely.","artId":8,"url":"./games/minesweeper/","embedded":true,"hosted":true},
+  {"id":"sudoku","name":"Sudoku","category":"Puzzle","emoji":"🔢","description":"Fill the 9x9 grid with digits across three difficulty modes.","artId":33,"url":"./games/sudoku/","embedded":true,"hosted":true},
+  {"id":"nonogram","name":"Nonogram","category":"Puzzle","emoji":"🖼️","description":"Follow numeric row and column hints to uncover pixel art.","image":"./games/assets/covers/nonogram.svg","url":"./games/nonogram/","embedded":true,"hosted":true},
+  {"id":"water-sort","name":"Water Sort","category":"Puzzle","emoji":"🧪","description":"Pour and sort colored liquids until every tube holds one hue.","image":"./games/assets/covers/water-sort.svg","url":"./games/water-sort/","embedded":true,"hosted":true},
+  {"id":"rush-hour","name":"Rush Hour","category":"Puzzle","emoji":"🚗","description":"Slide blocked cars out of the way to clear an exit path.","image":"./games/assets/covers/rush-hour.svg","url":"./games/rush-hour/","embedded":true,"hosted":true},
+  {"id":"sokoban","name":"Sokoban","category":"Puzzle","emoji":"📦","description":"Push warehouse crates onto marked targets without getting stuck.","image":"./games/assets/covers/sokoban.svg","url":"./games/sokoban/","embedded":true,"hosted":true},
+  {"id":"mahjong-link","name":"Mahjong Link","category":"Puzzle","emoji":"🀄","description":"Match identical mahjong tiles with clear connecting paths.","image":"./games/assets/covers/mahjong-link.svg","url":"./games/mahjong-link/","embedded":true,"hosted":true},
+  {"id":"gem-match","name":"Gem Match","category":"Puzzle","emoji":"💎","description":"Swap sparkling gems to trigger chain-reaction match-3 combos.","image":"./games/assets/covers/gem-match.svg","url":"./games/gem-match/","embedded":true,"hosted":true},
+  {"id":"pipe-connect","name":"Pipe Connect","category":"Puzzle","emoji":"🔧","description":"Rotate pipes into place to route water smoothly from start to finish.","artId":64,"url":"./games/pipe-connect/","embedded":true,"hosted":true},
+  {"id":"color-flood","name":"Color Flood","category":"Puzzle","emoji":"🎨","description":"Flood the entire board with a single color in as few moves as possible.","artId":65,"url":"./games/color-flood/","embedded":true,"hosted":true},
+  {"id":"lights-out","name":"Lights Out","category":"Puzzle","emoji":"💡","description":"Toggle grid tiles until every single light on the board goes dark.","artId":32,"url":"./games/lights-out/","embedded":true,"hosted":true},
+  {"id":"slide-puzzle","name":"Slide Puzzle","category":"Puzzle","emoji":"🧩","description":"Slide numbered tiles back into order in the classic 15-puzzle.","artId":31,"url":"./games/slide-puzzle/","embedded":true,"hosted":true},
+  {"id":"hanoi","name":"Tower of Hanoi","category":"Puzzle","emoji":"🗼","description":"Move stacked rings between pegs without placing a larger ring on top.","image":"./games/assets/covers/hanoi.svg","url":"./games/hanoi/","embedded":true,"hosted":true},
+  {"id":"jigsaw-lite","name":"Jigsaw Lite","category":"Puzzle","emoji":"🧩","description":"Snap interlocking jigsaw pieces together to complete the picture.","artId":80,"url":"./games/jigsaw-lite/","embedded":true,"hosted":true},
+  {"id":"tangram-puzzle","name":"Tangram Puzzle","category":"Puzzle","emoji":"🔺","description":"Arrange seven geometric shapes to match target silhouettes.","artId":79,"url":"./games/tangram-puzzle/","embedded":true,"hosted":true},
+  {"id":"train-switcher","name":"Train Switcher","category":"Puzzle","emoji":"🚂","description":"Flip track junctions in time to guide trains safely to their stations.","artId":75,"url":"./games/train-switcher/","embedded":true,"hosted":true},
+  {"id":"connect-four","name":"Connect Four","category":"Board","emoji":"🔴","description":"Drop discs into columns to connect four in a row before the CPU.","artId":21,"url":"./games/connect-four/","embedded":true,"hosted":true},
+  {"id":"checkers","name":"Checkers","category":"Board","emoji":"⚫","description":"Jump opponent pieces and crown kings on the classic draughts board.","artId":37,"url":"./games/checkers/","embedded":true,"hosted":true},
+  {"id":"reversi","name":"Reversi","category":"Board","emoji":"⚪","description":"Trap and flip rows of discs to dominate the Othello board.","artId":35,"url":"./games/reversi/","embedded":true,"hosted":true},
+  {"id":"gomoku","name":"Gomoku","category":"Board","emoji":"⭕","description":"Place stones strategically to connect five in a row first.","artId":36,"url":"./games/gomoku/","embedded":true,"hosted":true},
+  {"id":"mancala","name":"Mancala","category":"Board","emoji":"🪨","description":"Sow seeds across wooden pits to capture the biggest stash.","image":"./games/assets/covers/mancala.svg","url":"./games/mancala/","embedded":true,"hosted":true},
+  {"id":"snakes-ladders","name":"Snakes and Ladders","category":"Board","emoji":"🎲","description":"Roll the dice, climb lucky ladders, and avoid sliding snakes.","image":"./games/assets/covers/snakes-ladders.svg","url":"./games/snakes-ladders/","embedded":true,"hosted":true},
+  {"id":"tic-tac-toe","name":"Tic Tac Toe","category":"Board","emoji":"❌","description":"Quick classic X-and-O matches against the computer.","artId":10,"url":"./games/tic-tac-toe/","embedded":true,"hosted":true},
+  {"id":"memory-match","name":"Memory Match","category":"Memory","emoji":"🃏","description":"Flip cards and pair up matching symbols with sharp memory.","artId":6,"url":"./games/memory-match/","embedded":true,"hosted":true},
+  {"id":"symbol-match","name":"Symbol Match","category":"Memory","emoji":"✨","description":"Spot and clear matching rune pairs before the timer ends.","image":"./games/assets/covers/symbol-match.svg","url":"./games/symbol-match/","embedded":true,"hosted":true},
+  {"id":"simon-says","name":"Simon Says","category":"Memory","emoji":"🎛️","description":"Repeat increasingly long light-and-tone color sequences.","artId":11,"url":"./games/simon-says/","embedded":true,"hosted":true},
+  {"id":"piano-tap","name":"Piano Tap","category":"Music","emoji":"🎹","description":"Tap falling black piano keys cleanly in time with the melody.","artId":20,"url":"./games/piano-tap/","embedded":true,"hosted":true},
+  {"id":"dance-arrows","name":"Dance Arrows","category":"Music","emoji":"💃","description":"Hit directional arrow beats on rhythm for high combo streaks.","artId":59,"url":"./games/dance-arrows/","embedded":true,"hosted":true},
+  {"id":"typing-racer","name":"Typing Racer","category":"Arcade","emoji":"⌨️","description":"Type words at lightning speed to boost your WPM score.","artId":27,"url":"./games/typing-racer/","embedded":true,"hosted":true},
+  {"id":"flags-quiz","name":"Flags Quiz","category":"Puzzle","emoji":"🏁","description":"Identify world country flags in a fast-paced trivia sprint.","artId":62,"url":"./games/flags-quiz/","embedded":true,"hosted":true},
+  {"id":"shadow-guess","name":"Shadow Guess","category":"Puzzle","emoji":"🕵️","description":"Guess objects from their silhouette shadows before time is up.","artId":83,"url":"./games/shadow-guess/","embedded":true,"hosted":true},
+  {"id":"pixel-painter","name":"Pixel Painter","category":"Sandbox","emoji":"🖌️","description":"Paint colorful retro pixel art sprites right on a grid canvas.","artId":68,"url":"./games/pixel-painter/","embedded":true,"hosted":true},
+  {"id":"etch-a-sketch","name":"Etch A Sketch","category":"Sandbox","emoji":"✏️","description":"Turn the knobs to sketch crisp continuous line drawings.","artId":69,"url":"./games/etch-a-sketch/","embedded":true,"hosted":true},
+  {"id":"sonic-but-better","name":"Sonic but Better..?","category":"Action","emoji":"💨","description":"Play a wild, high-speed browser remix of classic Sonic.","image":"https://ichef.bbci.co.uk/news/976/cpsprodpb/FB73/production/_119017346_sonicoldemblem1.jpg","url":"./games/nexus/sonic-but-better.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"blackjack","name":"BlackJack","category":"Casino","emoji":"🃏","description":"Hit, stand, and try to reach 21 against the dealer.","image":"./games/assets/covers/blackjack.svg","url":"./games/nexus/blackjack-game.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"pvz","name":"Plants Vs Zombies","category":"Strategy","emoji":"🌻","description":"Plant defenders across your lawn to stop waves of quirky zombies.","image":"https://vignette.wikia.nocookie.net/logopedia/images/0/01/Pvz_logo_stacked_rgb.png/revision/latest?cb=20120408101754","url":"./games/nexus/pvz.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"hotline-miami","name":"Hotline Miami","category":"Action","emoji":"🌴","description":"Fast-paced top-down neon action with instant restarts.","image":"./games/assets/covers/hotline-miami.svg","url":"./games/nexus/hotline-miami.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"fnaf1","name":"Five Nights at Freddy's 1","category":"FNAF","emoji":"🐻","description":"Watch the security cameras and survive the night shift at Freddy's.","image":"https://image.api.playstation.com/vulcan/img/cfn/11307DoSLwchucsk9cIFbYAUkuJPuQv-VO-yZnBwENvMx2LIl8KhWu89t3V7zhDTFfE55wbSW5908XNkd_RJeNid8t4tbScw.png","url":"./games/nexus/fnaf1.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"fnaf2","name":"Five Nights at Freddy's 2","category":"FNAF","emoji":"🦊","description":"Check the vents, wind the music box, and survive Freddy Fazbear's Pizza.","image":"https://tse1.mm.bing.net/th/id/OIP.WbMxAHSM184KwBFjFxyg8wHaEK?pid=Api&h=220&P=0","url":"./games/nexus/fnaf2.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"fnaf3","name":"Five Nights at Freddy's 3","category":"FNAF","emoji":"🐰","description":"Manage failing systems and stay ahead of Springtrap at Fazbear's Fright.","image":"https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000024638/08708de0a6534fc7ace6a3a76fa4a0a2294c27484a20d93146f66d392699ee5f","url":"./games/nexus/fnaf3.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"fnaf4","name":"Five Nights at Freddy's 4","category":"FNAF","emoji":"😈","description":"Listen closely in the dark and guard the doors until 6 AM.","image":"https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/f/five-nights-at-freddys-4-switch/hero","url":"./games/nexus/fnaf4.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"fnaf-ps","name":"Five Nights at Freddy's Pizzeria Simulator","category":"FNAF","emoji":"🍕","description":"Build your own pizzeria by day and survive salvage shifts by night.","image":"https://nintendoeverything.com/wp-content/uploads/freddy-fazbears-pizza-simulator-1.jpg","url":"./games/nexus/fnaf-ps.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"fnaf-ucn","name":"FNAF UCN","category":"FNAF","emoji":"🎭","description":"Face dozens of animatronics in Ultimate Custom Night.","image":"https://play-lh.googleusercontent.com/pB7dsLLcRgADtFpEPeKc5mSyAn1E1JzrdQ1V7-Y5hizgub3G8e9UJIc5opC9mYXKSBw","url":"./games/nexus/fnaf-ucn.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"fnaf-world","name":"Fnaf World","category":"FNAF","emoji":"🌍","description":"Assemble a party of animatronics in a colorful RPG adventure.","image":"https://imag.malavida.com/mvimgbig/download-fs/fnaf-world-27444-3.jpg","url":"./games/nexus/fnaf-world.html","embedded":true,"hosted":true,"bottom":true},
+  {"id":"csgo-clicker","name":"CS:GO Clicker","category":"Action","emoji":"🎯","description":"Open cases, collect rare skins, and trade up your inventory.","image":"https://s.yimg.com/fz/api/res/1.2/xrJXp46VQQK.ekX3EV1uEg--~C/YXBwaWQ9c3JjaGRkO2ZpPWZpbGw7aD0yNDA7cT0xMDA7dz0yNDA-/https://s.yimg.com/cv/apiv2/default/20230504/cs-go.png","url":"./games/nexus/csgo-clicker.html","embedded":true,"hosted":true,"bottom":true}
 ];
 function makeGameCover(g){
  const safe=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
- const palette=["#f5d547","#f18c62","#75c9ca","#a58add","#8acb76","#e77b91"];
+ const palette=["#ffe234","#f18c62","#75c9ca","#a58add","#8acb76","#e77b91"];
  const seed=[...g.id].reduce((n,c)=>n+c.charCodeAt(0),0);
  const accent=palette[seed%palette.length],accent2=palette[(seed+2)%palette.length];
  let motif="";
@@ -397,12 +687,13 @@ games.forEach(g=>{
  if(!g.image && g.artId && typeof window.makeGameCover==="function"){
   g.image=window.makeGameCover({id:g.artId});
  }
- if(!g.image)g.image=makeGameCover(g);
+ g.fallbackImage=makeGameCover(g);
+ if(!g.image)g.image=g.fallbackImage;
 });
 
 const $=id=>document.getElementById(id);
 const API_BASE="https://lemon-games-api.danielbosek31.workers.dev";
-let activeGame=null,toastTimer=null,loadTimer=null;
+let activeGame=null,toastTimer=null,loadTimer=null,activeCat="All";
 let recent=[];
 
 try{const x=JSON.parse(localStorage.getItem("lemon-recent-v3")||"[]");recent=Array.isArray(x)?x:[]}catch(_){}
@@ -449,10 +740,10 @@ function setPageNoHash(name){
 
 function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function card(g){
- const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image),category=escapeHtml(g.category),description=escapeHtml(g.description);
+ const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image),fallback=escapeHtml(g.fallbackImage||""),category=escapeHtml(g.category),description=escapeHtml(g.description);
  const sourceLabel=g.custom?"HOSTED HERE":(g.hosted===false?"EMBEDDED IN PLAYER":"HOSTED HERE");
  return '<article class="game-card">'+
-  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
+  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"><img loading="lazy" decoding="async" src="'+image+'" data-fallback="'+fallback+'" alt="'+name+' thumbnail"></button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+name+'</h3><span class="pill">'+category+'</span></div>'+
   '<p>'+description+'</p><div class="card-bottom"><span class="provider-note">● '+sourceLabel+'</span><button class="play-btn" data-play="'+id+'" type="button">PLAY ▶</button></div></div></article>';
 }
@@ -462,24 +753,37 @@ function renderGrid(target,list,empty,countEl){
  if(empty)$(empty).style.display=list.length?"none":"block";
  if(countEl)$(countEl).textContent=list.length+" games";
 }
+function renderCategoryFilters(){
+ const el=$("categoryFilters");if(!el)return;
+ const cats=["All",...new Set(games.map(g=>g.category))];
+ el.innerHTML=cats.map(c=>'<button class="filter'+(c===activeCat?" active":"")+'" type="button" data-cat="'+escapeHtml(c)+'">'+escapeHtml(c)+'</button>').join("");
+}
 function renderHome(){
- const visibleGames=games.slice(0,12);
+ const visibleGames=games.filter(g=>!g.bottom).slice(0,12);
  renderGrid("homeFeatured",visibleGames,"homeEmpty");
 }
 function renderGames(){
  const q=$("globalSearch").value.trim().toLowerCase();
- let list=games.filter(g=>!q||(g.name+" "+g.category+" "+g.description).toLowerCase().includes(q));
+ let list=games.filter(g=>(activeCat==="All"||g.category===activeCat)&&(!q||(g.name+" "+g.category+" "+g.description).toLowerCase().includes(q)));
  const sort=$("sortGames")?.value||"random";
  if(sort==="az")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
- if(sort==="za")list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
- if(sort==="recent")list=[...list].sort((a,b)=>{const ai=recent.indexOf(a.id),bi=recent.indexOf(b.id);return (ai<0?999:ai)-(bi<0?999:bi)});
+ else if(sort==="za")list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
+ else if(sort==="recent")list=[...list].sort((a,b)=>{const ai=recent.indexOf(a.id),bi=recent.indexOf(b.id);return (ai<0?999:ai)-(bi<0?999:bi)});
+ else list=[...list.filter(g=>!g.bottom),...list.filter(g=>g.bottom)];
  renderGrid("gameGrid",list,"gameEmpty","gameCount");
 }
 function renderRecent(){
  const list=recent.map(id=>games.find(g=>g.id===id)).filter(Boolean);
- $("recentList").innerHTML=list.map(g=>'<button class="recent-item" data-play="'+g.id+'"><span class="recent-thumb"><img src="'+g.image+'" alt=""></span><strong>'+g.name+'</strong></button>').join("");
+ $("recentList").innerHTML=list.map(g=>'<button class="recent-item" data-play="'+escapeHtml(g.id)+'"><span class="recent-thumb"><img src="'+escapeHtml(g.image)+'" data-fallback="'+escapeHtml(g.fallbackImage||"")+'" alt=""></span><strong>'+escapeHtml(g.name)+'</strong></button>').join("");
  $("recentEmpty").style.display=list.length?"none":"block";
 }
+document.addEventListener("error",e=>{
+ const img=e.target;
+ if(!img||img.tagName!=="IMG"||!img.dataset.fallback)return;
+ const fb=img.dataset.fallback;
+ img.removeAttribute("data-fallback");
+ if(fb)img.src=fb;
+},true);
 
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
@@ -520,15 +824,19 @@ function reloadGame(){
 }
 document.addEventListener("click",e=>{
  const play=e.target.closest("[data-play]");
- if(play){e.preventDefault();openGame(play.dataset.play);}
+ if(play){e.preventDefault();openGame(play.dataset.play);return;}
+ const catBtn=e.target.closest("[data-cat]");
+ if(catBtn){activeCat=catBtn.dataset.cat;renderCategoryFilters();renderGames();}
 });
 $("globalSearch").addEventListener("input",()=>{
  if(location.hash!=="#games")setPage("games");
  renderGames();
 });
 $("randomGame").addEventListener("click",()=>{
- if(!games.length){toast("Add your first game in GitHub to use Random Game.");return;}
- const g=games[Math.floor(Math.random()*games.length)];openGame(g.id);
+ const pool=games.filter(g=>!g.bottom);
+ const source=pool.length?pool:games;
+ if(!source.length){toast("Add your first game in GitHub to use Random Game.");return;}
+ const g=source[Math.floor(Math.random()*source.length)];openGame(g.id);
 });
 $("close").addEventListener("click",closeGame);
 $("restart").addEventListener("click",reloadGame);
@@ -553,6 +861,14 @@ function shuffleGames(items){
  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
  return shuffled;
 }
+function orderGamesTiered(items){
+ const top=items.filter(g=>!g.bottom);
+ const bottom=items.filter(g=>g.bottom);
+ const priorityIds=["temple-run-2","snow-rider-3d","retro-bowl","crazy-cattle","drive-mad","subway-surfers","geometry-dash","level-devil","monkey-mart","basketball-stars","8ball","ragdoll-hit"];
+ const featuredTop=priorityIds.map(id=>top.find(g=>g.id===id)).filter(Boolean);
+ const restTop=shuffleGames(top.filter(g=>!priorityIds.includes(g.id)));
+ return [...featuredTop,...restTop,...bottom];
+}
 async function loadPublishedGames(){
  try{
   const response=await fetch(API_BASE+"/api/games",{cache:"no-store"});
@@ -568,12 +884,43 @@ async function loadPublishedGames(){
    games.push(game);
   });
  }catch(error){console.warn("Lemon Games shared catalog:",error);}
- games=shuffleGames(games);
- renderHome();renderGames();renderRecent();
+ games=orderGamesTiered(games);
+ renderCategoryFilters();renderHome();renderGames();renderRecent();
 }
+games=orderGamesTiered(games);
 loadPublishedGames();
-renderHome();renderGames();renderRecent();
+renderCategoryFilters();renderHome();renderGames();renderRecent();
 $("sortGames").addEventListener("change",renderGames);
+
+(function initSnow(){
+ const canvas=$("snowCanvas");
+ if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const ctx=canvas.getContext("2d");if(!ctx)return;
+ let w=0,h=0;
+ function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
+ resize();
+ window.addEventListener("resize",resize);
+ const flakes=Array.from({length:34},()=>({
+  x:Math.random()*w,y:Math.random()*h,
+  r:Math.random()*1.8+0.8,
+  vy:Math.random()*0.45+0.25,
+  vx:(Math.random()-0.5)*0.3,
+  a:Math.random()*0.32+0.15
+ }));
+ function step(){
+  ctx.clearRect(0,0,w,h);
+  for(const f of flakes){
+   f.y+=f.vy;f.x+=f.vx;
+   if(f.y>h){f.y=-4;f.x=Math.random()*w;}
+   if(f.x>w)f.x=0;if(f.x<0)f.x=w;
+   ctx.fillStyle="rgba(255,255,255,"+f.a+")";
+   ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+  }
+  requestAnimationFrame(step);
+ }
+ requestAnimationFrame(step);
+})();
+
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 const first=location.hash.slice(1);if(first&&$("page-"+first))setPageNoHash(first);
 })();
