@@ -37,16 +37,14 @@ footer{padding:18px 0;color:var(--muted);font-size:11px}
 </div>
 <div id="dashboard">
 <h1>Admin dashboard</h1><p class="sub">Manage the public Lemon Games website.</p>
-<section class="panel">
-<h2>Online visitors and chat</h2>
-<p class="note">Global online status and chat will use the shared Lemon Games backend. No device-only visitor names or fake online counts are shown here.</p>
-</section>
-<section class="panel">
-<h2>Publish a game to the website</h2>
-<p class="note">Global publishing is not connected yet. Once the shared backend is connected, games added here will be stored online and appear for every visitor, not just this browser.</p>
-<p class="note warn">The admin page password is only a page gate until server-side authentication is connected. Do not treat it as secure protection yet.</p>
-</section>
+<div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+<div><strong>Settings</strong><p class="note">Admin account settings.</p></div>
+<button id="openSettings" class="secondary" type="button">Open settings</button>
+</div>
+<section class="panel" id="settingsPanel" hidden>
+<h2>Settings</h2>
 <button id="logout" class="secondary" type="button">Log out</button>
+</section>
 </div>
 <footer>🍋 Lemon Games · GitHub Pages</footer>
 </main>
@@ -63,6 +61,7 @@ $("loginForm").addEventListener("submit",e=>{
  if($("password").value==="12345"){showDashboard();$("loginMessage").textContent="";}
  else{$("loginMessage").textContent="Incorrect password.";$("loginMessage").className="note error";$("password").value="";}
 });
+$("openSettings").addEventListener("click",()=>{$("settingsPanel").hidden=!$("settingsPanel").hidden;$("openSettings").textContent=$("settingsPanel").hidden?"Open settings":"Close settings";});
 $("logout").addEventListener("click",()=>{sessionStorage.removeItem("lemon-admin-session");location.reload();});
 if(sessionStorage.getItem("lemon-admin-session")==="open")showDashboard();
 })();
