@@ -1,7 +1,17 @@
-# Game hosting and notices
+# Third-party game notices
 
-Lemon Games stores each local game wrapper at `games/<game-id>/index.html` and opens it inside the built-in player.
+The games below are locally hosted inside Lemon Games. Each imported project is distributed under the MIT License, and the original license text is retained alongside its source.
 
-The original game-page HTML files supplied for this project use embedded game frames. The local wrappers preserve those in-page embeds and do not add external links, new tabs, or top-level navigation. Game content is supplied by the providers inside sandboxed frames; the game engines are not all copied into this GitHub repository as standalone assets.
+## SkiFree '91
+- Source: https://github.com/warboy176/skifree-warboy
+- License: MIT
+- Local files: `games/skifree/index.html`, `games/skifree/cover.svg`, `games/skifree/LICENSE`
+- The game is a self-contained HTML canvas page.
 
-Game names, trademarks, graphics, audio, and content remain the property of their respective rights holders. No claim of ownership or official affiliation is made.
+## Cyber Runner, Mining Farm, Strategy 4X, and Neon Snake
+- Source: https://github.com/valentinpo/browser-games
+- License: MIT
+- Local files: `games/cyber-runner/`, `games/mining-farm/`, `games/strategy-4x/`, `games/neon-snake/`
+- Each is a single HTML page with inline CSS and JavaScript.
+
+The game cover SVGs were created for Lemon Games. They are not official game artwork. Game names and trademarks belong to their respective rights holders.

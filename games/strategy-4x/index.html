@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стратегия 4X</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --border:#2d3545;
+    --text:#e6edf3; --dim:#8b949e; --accent:#58a6ff;
+    --gold:#f0c674; --green:#4caf50; --red:#f85149; --food:#7ec850;
+    --prod:#e0a44a; --goldc:#ffd75f; --sci:#79b8ff;
+  }
+  html,body { height:100%; overflow:hidden; }
+  body {
+    background:var(--bg); color:var(--text);
+    font-family:"Segoe UI", system-ui, -apple-system, sans-serif;
+    display:flex; flex-direction:column;
+  }
+  #topbar {
+    display:flex; align-items:center; gap:14px; padding:8px 14px;
+    background:linear-gradient(180deg,#1a2230,#12151c); border-bottom:1px solid var(--border);
+    flex-wrap:wrap; z-index:10;
+  }
+  #topbar .title { font-weight:700; font-size:16px; color:var(--accent); letter-spacing:.5px; }
+  .res { display:flex; align-items:center; gap:6px; font-size:13px; padding:3px 8px; background:var(--panel2); border:1px solid var(--border); border-radius:6px; min-width:86px; }
+  .res .ico { font-size:14px; }
+  .res .val { font-weight:600; color:#fff; }
+  #turnInfo { font-size:13px; color:var(--dim); margin-left:auto; display:flex; align-items:center; gap:8px; }
+  #turnOwner { color:#fff; font-weight:700; }
+  .btn {
+    background:var(--accent); border:none; color:#0b1220; font-weight:700;
+    padding:6px 14px; border-radius:6px; cursor:pointer; font-size:13px;
+    transition:filter .15s;
+  }
+  .btn:hover { filter:brightness(1.15); }
+  .btn.gray { background:#30363d; color:#e6edf3; }
+  .btn.gray:hover { background:#3a434d; }
+  .btn.small { padding:3px 10px; font-size:12px; }
+  #main { flex:1; display:flex; min-height:0; }
+  #panelLeft, #panelRight {
+    width:250px; min-width:200px; background:var(--panel); overflow-y:auto;
+    border-right:1px solid var(--border); padding:10px; font-size:13px;
+  }
+  #panelRight { border-right:none; border-left:1px solid var(--border); }
+  .phead { font-weight:700; text-transform:uppercase; font-size:11px; color:var(--dim); letter-spacing:1px; margin:4px 0 8px; }
+  .kv { display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px dotted var(--border); }
+  .kv b { color:#fff; font-weight:600; text-align:right; }
+  .kvline { display:flex; justify-content:space-between; padding:2px 0; }
+  .card { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px; margin-bottom:8px; }
+  .card h4 { font-size:13px; margin-bottom:4px; }
+  .card .sub { color:var(--dim); font-size:11px; }
+  .statRow { display:flex; justify-content:space-between; font-size:12px; padding:1px 0; color:var(--dim); }
+  .statRow b { color:#fff; }
+  .listitem { display:flex; justify-content:space-between; align-items:center; padding:5px 6px; background:var(--panel2); border:1px solid var(--border); border-radius:6px; margin-bottom:4px; cursor:pointer; }
+  .listitem:hover { border-color:var(--accent); }
+  .listitem.built { border-color:#2f6f44; background:#15241b; }
+  .listitem b { font-size:12px; }
+  .mini > * { color:var(--dim); font-size:11px; }
+  #canvasWrap { flex:1; position:relative; overflow:hidden; background:#10151c; }
+  canvas { display:block; cursor:crosshair; }
+  #minimap { position:absolute; right:10px; bottom:10px; border:1px solid var(--border); background:#0a0e14; z-index:5; box-shadow:0 2px 10px rgba(0,0,0,.5); }
+  #help { position:absolute; left:10px; bottom:10px; color:var(--dim); font-size:11px; background:rgba(13,17,23,.8); padding:4px 8px; border-radius:5px; border:1px solid var(--border); z-index:5; }
+  #winScreen, #ndScreen {
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    background:rgba(0,0,0,.75); z-index:100; text-align:center;
+  }
+  .winbox { background:var(--panel); border:2px solid var(--accent); border-radius:14px; padding:38px 54px; max-width:520px; }
+  .winbox h2 { font-size:30px; margin-bottom:6px; color:var(--gold); }
+  .winbox p { color:var(--dim); margin-bottom:16px; font-size:14px; }
+  #overlay { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.6); z-index:90; }
+  .obox { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:22px; min-width:340px; max-width:520px; max-height:82vh; overflow:auto; }
+  .obox h3 { margin-bottom:10px; }
+  .closer { float:right; cursor:pointer; color:var(--dim); font-size:18px; }
+  .closer:hover{color:#fff;}
+  .btn-block { width:100%; margin-top:6px; background:var(--panel2); border:1px solid var(--border); color:var(--text); padding:5px; border-radius:6px; cursor:pointer; font-size:12px; text-align:left; }
+  .btn-block:hover{ border-color:var(--accent); }
+  .btn-block.buyable{ background:#17324f; border-color:#2d5a85; }
+  .disabled { opacity:.45; cursor:not-allowed; }
+  .mini { font-size:11px; color:var(--dim); }
+  .mini b { color:#fff; }
+  .toast-wrap { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:200; display:flex; flex-direction:column; gap:6px; align-items:center; pointer-events:none; }
+  .toast { background:rgba(22,27,34,.95); border:1px solid var(--border); border-left:4px solid var(--accent); color:var(--text); padding:8px 16px; border-radius:6px; font-size:13px; box-shadow:0 4px 16px rgba(0,0,0,.4); animation:tin .2s ease, tout .3s ease 2.6s forwards; max-width:420px; }
+  @keyframes tin { from{opacity:0;transform:translateY(10px);} to{opacity:1;} }
+  @keyframes tout { to{opacity:0;transform:translateY(6px);} }
+  .grid-btn { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .tech { display:flex; justify-content:space-between; align-items:center; padding:7px 9px; background:var(--panel2); border:1px solid var(--border); border-radius:7px; margin-bottom:5px; }
+  .tech.done { border-color:#2f6f44; background:#15241b; }
+  .tech.researching { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .tech .tn { font-weight:600; font-size:12px; }
+  .tech .td { color:var(--dim); font-size:11px; }
+  .prio { color:var(--gold); font-weight:700; }
+  .selHighlight { outline:2px solid #ffd75f; }
+  ::-webkit-scrollbar{width:9px;} ::-webkit-scrollbar-thumb{background:#2d3545;border-radius:5px;}
+  .tag { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; margin-left:6px; }
+  .tag.enemy { background:#5a1f20; color:#ff8a85; }
+  .hpbar { height:6px; background:#333; border-radius:3px; margin-top:3px; overflow:hidden; }
+  .hpbar > div { height:100%; background:var(--red); }
+  .unitrow { display:flex; justify-content:space-between; align-items:center; padding:4px 6px; background:var(--panel2); border:1px solid var(--border); border-radius:5px; margin-bottom:4px; cursor:pointer; font-size:12px; }
+  .unitrow:hover{border-color:var(--accent);}
+  .unitrow .atk { color:var(--red); } .unitrow .def { color:var(--accent); }
+  #statusLine { position:absolute; top:8px; left:50%; transform:translateX(-50%); background:rgba(13,17,23,.9); border:1px solid var(--border); border-radius:6px; padding:6px 16px; font-size:13px; z-index:6; color:var(--gold); }
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="title">⚔️ Стратегия 4X</span>
+  <div class="res" title="Еда — рост населения"><span class="ico">🌾</span><span class="val" id="rFood">0</span></div>
+  <div class="res" title="Производство — стройка"><span class="ico">🏭</span><span class="val" id="rProd">0</span></div>
+  <div class="res" title="Золото — содержание, покупка"><span class="ico">🪙</span><span class="val" id="rGold">0</span></div>
+  <div class="res" title="Наука — технологии"><span class="ico">🔬</span><span class="val" id="rSci">0</span></div>
+  <div id="turnInfo">
+    <span>Ход <b id="turnCount">1</b></span>
+    <span>·</span>
+    <span>Ходит: <span id="turnOwner">—</span></span>
+    <button class="btn" id="btnEndTurn">Завершить ход (E)</button>
+  </div>
+  <button class="btn gray small" id="btnTech">🔬 Наука</button>
+  <button class="btn gray small" id="btnCity">🏙️ Города</button>
+  <button class="btn gray small" id="btnSave">💾 Сохранить</button>
+  <button class="btn gray small" id="btnNew">Новая игра</button>
+</div>
+<div id="main">
+  <div id="panelLeft"></div>
+  <div id="canvasWrap">
+    <div id="statusLine"></div>
+    <canvas id="map"></canvas>
+    <canvas id="mini" width="120" height="80"></canvas>
+    <div id="help">ЛКМ — выбор/ход · ПКМ — отмена · 1–5 — юниты · E — ход · Пробел — пропуск</div>
+  </div>
+  <div id="panelRight"></div>
+</div>
+
+<div id="overlay"><div class="obox"><span class="closer" data-close="overlay">✖</span><div id="ovContent"></div></div></div>
+<div id="ndScreen"><div class="winbox"></div></div>
+<div id="winScreen"><div class="winbox"></div></div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+"use strict";
+// ======================= КОНСТАНТЫ =======================
+const W=24, H=16;
+const COLORS = {
+  plain:{fill:'#7cb45a', stroke:'#a8d684'},
+  forest:{fill:'#3e7d3a', stroke:'#5ba04f'},
+  mountain:{fill:'#6f7680', stroke:'#8f97a1'},
+  water:{fill:'#3b6fa8', stroke:'#5a90c4'},
+  desert:{fill:'#d8c07a', stroke:'#e6d294'},
+  hills:{fill:'#9a9a6a', stroke:'#b7b783'},
+};
+// сколько каждого тайла производит город, собирающий радиус 1
+const TILE_YIELD={
+  plain:{food:2,prod:1,gold:0,sci:0},
+  forest:{food:1,prod:2,gold:0,sci:0},
+  mountain:{food:0,prod:2,gold:1,sci:0},
+  water:{food:2,prod:0,gold:1,sci:1},
+  desert:{food:0,prod:0,gold:2,sci:0},
+  hills:{food:1,prod:1,gold:1,sci:1},
+};
+// базовый вклад самого города
+const CITY_BASE={food:1,prod:1,gold:1,sci:1};
+
+const BUILDS={ // здания
+  granary:{name:'Гранулятор',cost:40,effect:{food:2},req:null,desc:'+2 еды/ход'},
+  workshop:{name:'Мастерская',cost:50,effect:{prod:2},req:null,desc:'+2 производства/ход'},
+  market:{name:'Рынок',cost:55,effect:{gold:3},req:'zero',desc:'+3 золота/ход'},
+  library:{name:'Библиотека',cost:60,effect:{sci:3},req:'writing',desc:'+3 науки/ход'},
+  barracks:{name:'Казармы',cost:70,effect:{military:20},req:'bronze',desc:'+20% сила юнитов'},
+  walls:{name:'Стены',cost:45,effect:{hits:+50},req:null,desc:'+50 крепости города'},
+  temple:{name:'Храм',cost:65,effect:{gold:2,hitsCap:50},req:'philosophy',desc:'+2 золота, +50 как ур.р.зд.'},
+  bank:{name:'Банк',cost:90,effect:{goldPct:50},req:'trade',desc:'+50% золота'},
+  port:{name:'Верфь',cost:70,effect:{prodPct:25},req:null,desc:'+25% производства'},
+  wonder:{name:'Чудо Света',cost:280,effect:{wonder:true},req:'astronomy',desc:'💠 Культурная победа',wonder:true},
+};
+// Юниты
+const UNIT_TYPES={
+  settler:{name:'Поселенец',cost:70,atk:1,def:1,hp:10,mp:2,kind:'settler',desc:'Основывает города'},
+  warrior:{name:'Воин',cost:35,atk:5,def:3,hp:12,mp:2,kind:'military',desc:'Базовый боец'},
+  archer:{name:'Лучник',cost:50,atk:6,def:2,hp:10,mp:2,kind:'military',range:2,desc:'Дальний бой (радиус 2)'},
+  knight:{name:'Рыцарь',cost:90,atk:10,def:6,hp:16,mp:3,kind:'military',req:'bronze',desc:'Сильный воин'},
+  catapult:{name:'Катапульта',cost:110,atk:15,def:1,hp:12,mp:1,kind:'military',req:'siege',desc:'Осадная, медленная'},
+  scout:{name:'Исследователь',cost:45,atk:3,def:1,hp:8,mp:4,kind:'scout',desc:'Быстрый разведчик'},
+};
+const TECHES={
+  // военная ветка
+  bronze:{name:'Бронзовое оружие',branch:'war',cost:60,req:null,effect:{unlock:['knight'],military:15},desc:'Рыцари, +15% сила'},
+  siege:{name:'Осадное дело',branch:'war',cost:80,req:'bronze',effect:{unlock:['catapult']},desc:'Катапульты'},
+  steel:{name:'Сталь',branch:'war',cost:130,req:'siege',effect:{military:50},desc:'+50% атака'},
+  militia:{name:'Ополчение',branch:'war',cost:35,req:null,effect:{unitscheap:15},desc:'Юниты на 15% дешевле'},
+  // экономическая ветка
+  trade:{name:'Торговые пути',branch:'eco',cost:60,req:null,effect:{goldPct:50},desc:'+50% золото городов'},
+  bank:{name:'Банковское дело',branch:'eco',cost:90,req:'trade',effect:{goldPct:100},desc:'ещё +100% золота'},
+  infra:{name:'Инфраструктура',branch:'eco',cost:80,req:null,effect:{prodPct:50},desc:'+50% производства'},
+  urban:{name:'Градостроение',branch:'eco',cost:55,req:null,effect:{cityGrowth:true},desc:'+1 еда базово'},
+  // научная ветка
+  writing:{name:'Письменность',branch:'sci',cost:45,req:null,effect:{sciPct:25},desc:'Библиотека, +25% науки'},
+  philosophy:{name:'Философия',branch:'sci',cost:80,req:'writing',effect:{sciPct:50},desc:'+50% науки'},
+  astronomy:{name:'Астрономия',branch:'sci',cost:150,req:'philosophy',effect:{sciPct:100},desc:'+100% науки, Чудо Света'},
+};
+const CERTAIN_TILES={plain:0.4,forest:0.25,hills:0.12,mountain:0.1,desert:0.08,water:0.05};
+const AI_NAMES=['Волков','Драко','Крыса','Хмур','Железное Племя','Ахлес','Варра'];
+const CIV_COLORS=['#4CAF50','#E53935','#3F51B5','#FF9800','#9C27B0','#00BCD4'];
+
+// ======================= СОСТОЯНИЕ =======================
+let game=null;
+let selected=null; // {type:'unit'|'city'|'tile', ref}
+let selectedPlayerUnit=null; // uid движется/атакует
+let aiMode='auto';
+let cam={x:0,y:0,zoom:34};
+let dragging=false, dragStart={x:0,y:0};
+let view={w:0,h:0};
+
+let saveKey='strategy4x_save_v1';
+
+function T(x,y){ return game.cells[y][x]; }
+function own(cell){ return cell.owner!==null; }
+
+function makeGame(){
+  return {
+    turn:0, phase:'player', owner:0, winner:null, over:false,
+    cells:null, players:[], units:[], nextUid:1,
+    techs:[], nextTechSlot:null,
+  };
+}
+
+// ======================= ГЕНЕРАЦИЯ КАРТЫ =======================
+function genMap(){
+  const cells=[];
+  // шум через несколько случайных "ядер"
+  const px=[]; for(let i=0;i<60;i++) px.push({x:Math.random()*W,y:Math.random()*H,r:0.6+Math.random()*2, t:pickWeighted(CERTAIN_TILES)});
+  for(let y=0;y<H;y++){
+    const row=[];
+    for(let x=0;x<W;x++){
+      let best=null,bestD=1e9;
+      for(const c of px){ const d=Math.hypot(x-c.x,y-c.y)/c.r; if(d<bestD){bestD=d;best=c;} }
+      let tile=best.t;
+      // кластеризация: влияние соседей
+      if(Math.random()<0.35){ tile=CERTAIN_TILES_NEIGHBOR(x,y,px); }
+      row.push({x,y,tile,owner:null,unit:null,city:null,explored:false,visible:false,coast:false});
+    }
+    cells.push(row);
+  }
+  // вода по краям для обособленности? нет, оставим естественную.
+  return cells;
+}
+let CERTAIN_TILES_NEIGHBOR=(x,y,px)=>{
+  const list=[];
+  for(const dx of [-1,0,1])for(const dy of [-1,0,1]){
+    const nx=x+dx,ny=y+dy;
+    if(game&&game.cells&&game.cells[ny]&&game.cells[ny][nx]) list.push(game.cells[ny][nx].tile);
+  }
+  if(!list.length) return pickWeighted(CERTAIN_TILES);
+  return list[Math.floor(Math.random()*list.length)];
+};
+function pickWeighted(map){
+  const total=Object.values(map).reduce((a,b)=>a+b,0);
+  let r=Math.random()*total;
+  for(const k in map){ r-=map[k]; if(r<=0) return k; }
+  return 'plain';
+}
+
+function isPassable(tile){
+  return tile!=='water';
+}
+function findStartSpots(cells, n){
+  // ищем равноудалённые стартовые точки на суше
+  const land=[]; 
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++) if(isPassable(cells[y][x].tile)) land.push([x,y]);
+  const spots=[];
+  // центр карты — стараемся разнести
+  const cx=W/2, cy=H/2;
+  const angles=land.map(p=>Math.atan2(p[1]-cy,p[0]-cx));
+  land.sort((a,b)=>0); // оставим порядок
+  // простой жадный: равномерно по углу вокруг центра
+  // выберем по одному споту на каждый угол
+  const buckets=Array.from({length:n},()=>{return {list:[]}});
+  const angRange=2*Math.PI;
+  for(const p of land){
+    let a=Math.atan2(p[1]-cy,p[0]-cx);
+    if(a<0)a+=2*Math.PI;
+    const idx=Math.min(n-1,Math.floor(a/angRange*n));
+    const d=Math.hypot(p[0]-cx,p[1]-cy);
+    buckets[idx].list.push({p,d});
+  }
+  for(const b of buckets){ if(b.list.length){ b.list.sort((a,b)=>a.d-b.d); spots.push(b.list[Math.floor(Math.random()*Math.min(3,b.list.length))].p); } }
+  // если не хватило
+  while(spots.length<n){ const p=land[Math.floor(Math.random()*land.length)]; if(!spots.includes(p)) spots.push(p); }
+  return spots;
+}
+
+// ======================= ИГРОКИ =======================
+function makePlayer(name,color,isHuman,start){
+  return {name,color,isHuman,gold:80,science:0,
+    techsOwned:[],researchTarget:null,techProgress:0,
+    cities:[],units:[],aggressive:Math.random()>0.3,
+    techIter:0};
+}
+function reachable(p){ // compute per turn later
+}
+
+function startNewGame(){
+  game=makeGame();
+  game.cells=genMap();
+  const nPlayers=4; // игрок + 3 ИИ
+  const spots=findStartSpots(game.cells,nPlayers);
+  // shuffle spots for variety but keep player near bottom-left-ish
+  for(let i=0;i<game.players.length;i++){}
+
+  const names=['Ты',...AI_NAMES.slice(0,3)];
+  const colors=['#3366ff',CIV_COLORS[1],CIV_COLORS[2],CIV_COLORS[3]];
+  game.players=[];
+  for(let i=0;i<nPlayers;i++){
+    // чередуем места: игрок первый
+    const sp=spots[i];
+    const p=makePlayer(names[i],colors[i],i===0,sp);
+    game.players.push(p);
+    // поселенец + воин
+    spawnUnit(sp[0],sp[1],'settler',i);
+    spawnUnit(sp[0]+1,sp[1],'warrior',i);
+    // исследовать стартовые тайлы
+    for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){
+      const x=sp[0]+dx,y=sp[1]+dy;
+      if(inB(x,y)){ T(x,y).explored=true; T(x,y).visible=true; }
+    }
+    // стартовая наука чуть свежее у ИИ
+    if(!p.isHuman) p.science=Math.floor(10+Math.random()*10);
+  }
+  game.turn=1;
+  game.owner=0;
+  game.phase='player';
+  game.winner=null;game.over=false;
+  playerColor=game.players[0].color;
+  recomputeVisibility();
+  cam={x:0,y:0,zoom:32};
+  cam.x=-(W*32)/2+view.w/2;
+  cam.y=-(H*32)/2+view.h/2;
+  selected=null;
+  refreshAll();
+  logToasts(['Добро пожаловать в Стратегию 4X!','Основай город поселенцем и построй Чудо Света или захвати все земли.']);
+}
+
+function inB(x,y){ return x>=0&&x<W&&y>=0&&y<H; }
+
+function spawnUnit(x,y,type,playerIdx,hpMul=1){
+  if(!inB(x,y)||T(x,y).unit) return null;
+  const def=UNIT_TYPES[type];
+  const u={uid:game.nextUid++,type,player:playerIdx,x,y,hp:def.hp,
+    mp:def.mp,exp:0,level:1,moved:false,attacked:false};
+  game.units.push(u);
+  T(x,y).unit=u;
+  game.players[playerIdx].units.push(u);
+  return u;
+}
+
+// ======================= ВИДИМОСТЬ =======================
+function recomputeVisibility(){
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++) T(x,y).visible=false;
+  const sightR=2;
+  for(const p of game.players){
+    for(const u of p.units){
+      if(!u) continue;
+      for(let dy=-sightR;dy<=sightR;dy++)for(let dx=-sightR;dx<=sightR;dx++){
+        if(dx*dx+dy*dy>sightR*sightR+1) continue;
+        const x=u.x+dx,y=u.y+dy;
+        if(inB(x,y)){ T(x,y).visible=true; T(x,y).explored=true; }
+      }
+    }
+    for(const c of p.cities){
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+        const x=c.x+dx,y=c.y+dy;
+        if(inB(x,y)){ T(x,y).visible=true; T(x,y).explored=true; }
+      }
+    }
+  }
+}
+
+// ======================= ГОРОДА =======================
+function foundCity(u){
+  const cell=T(u.x,u.y);
+  const c={id:u.uid,owner:u.player,x:u.x,y:u.y,level:1,pop:1,food:0,foodNeeded:20,
+    prod:0,prodQueue:null,prodQueueName:null,buildings:[],hits:100,hitsCap:100,garrison:null,guardian:null};
+  cell.city=c; cell.owner=u.player;
+  c.owner=u.player;
+  game.players[u.player].cities.push(c);
+  // снять юнита (поселенец потрачен)
+  removeUnit(u);
+  recomputeCities();
+  return c;
+}
+function removeUnit(u){
+  const p=game.players[u.player];
+  p.units=p.units.filter(x=>x!==u);
+  game.units=game.units.filter(x=>x!==u);
+  if(T(u.x,u.y).unit===u) T(u.x,u.y).unit=null;
+}
+function cityBaseYield(c){
+  const r={food:0,prod:0,gold:0,sci:0};
+  // базовый вклад города
+  let cityYield={...CITY_BASE};
+  const baseExtraTiles=Math.min(3, Math.floor(c.pop/2)+1);
+  // у города есть уровень населённости pop — выбираем pop лучших клеток в радиусе 1
+  const cell=T(c.x,c.y);
+  cityYield.food += TILE_YIELD[cell.tile].food;
+  cityYield.prod += TILE_YIELD[cell.tile].prod;
+  cityYield.gold += TILE_YIELD[cell.tile].gold;
+  cityYield.sci += TILE_YIELD[cell.tile].sci;
+
+  const opts=[];
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    if(dx===0&&dy===0)continue;
+    const x=c.x+dx,y=c.y+dy;
+    if(inB(x,y)) opts.push([x,y,sumYield(XY(x,y))]);
+  }
+  opts.sort((a,b)=>sumYieldScalar(b)-sumYieldScalar(a));
+  const taken=opts.slice(0,c.pop);
+  for(const [x,y] of taken){ const t=T(x,y).tile; cityYield.food+=TILE_YIELD[t].food; cityYield.prod+=TILE_YIELD[t].prod; cityYield.gold+=TILE_YIELD[t].gold; cityYield.sci+=TILE_YIELD[t].sci; }
+  // buildings
+  const bp=buildEffects(c.buildings||[]);
+  r.food=cityYield.food+bp.food;
+  r.prod=Math.floor((cityYield.prod+bp.prod)*(1+bp.prodPct/100));
+  r.gold=Math.floor((cityYield.gold+bp.gold)*(1+bp.goldPct/100));
+  r.sci=Math.floor((cityYield.sci+bp.sci)*(1+bp.sciPct/100));
+  return r;
+}
+function XY(x,y){return T(x,y);}
+function sumYield(cell){const t=cell.tile;const y=TILE_YIELD[t];return y.food+y.prod+y.gold+y.sci;}
+function sumYieldScalar(o){return o[2];}
+function buildEffects(list){
+  const b={food:0,prod:0,gold:0,sci:0,goldPct:0,prodPct:0,sciPct:0,military:0,hits:0};
+  for(const name of list){ const bb=BUILDS[name]; if(bb.effect.food)b.food+=bb.effect.food; if(bb.effect.prod)b.prod+=bb.effect.prod; if(bb.effect.gold)b.gold+=bb.effect.gold; if(bb.effect.sci)b.sci+=bb.effect.sci; if(bb.effect.hits)b.hits+=bb.effect.hits; if(bb.effect.goldPct)b.goldPct+=bb.effect.goldPct; if(bb.effect.prodPct)b.prodPct+=bb.effect.prodPct; if(bb.effect.sciPct)b.sciPct+=bb.effect.sciPct; if(bb.effect.military)b.military+=bb.effect.military; if(bb.effect.goldPct)b.goldPct+=bb.effect.goldPct; }
+  return b;
+}
+
+function recomputeCities(){
+  for(const p of game.players){
+    // сбор ресурсов для игрока на этот ход отображается через yield городов (показываем суммарно)
+  }
+}
+function playerTotalYield(p){
+  const r={food:0,prod:0,gold:0,sci:0};
+  for(const c of p.cities){ const y=cityBaseYield(c); r.food+=y.food; r.prod+=y.prod; r.gold+=y.gold; r.sci+=y.sci; }
+  return r;
+}
+function playerTechMods(p){
+  // собрать все эффекты технологий
+  const m={military:0,goldPct:0,prodPct:0,sciPct:0,unitscheap:0,cityGrowth:false};
+  let effects=[];
+  // + здания с эффектами по городам
+  for(const t of p.techsOwned){ const te=TECHES[t]; if(!te)continue; if(te.effect.military)m.military+=te.effect.military; if(te.effect.goldPct)m.goldPct+=te.effect.goldPct; if(te.effect.prodPct)m.prodPct+=te.effect.prodPct; if(te.effect.sciPct)m.sciPct+=te.effect.sciPct; if(te.effect.unitscheap)m.unitscheap+=te.effect.unitscheap; if(te.effect.cityGrowth)m.cityGrowth=true; if(te.effect.unlock)m.unlock=[...(m.unlock||[]),...te.effect.unlock]; }
+  return m;
+}
+
+// ======================= ХОД ИГРОКА =======================
+function beginPlayerTurn(){
+  game.phase='player';
+  game.owner=0;
+  const p=game.players[0];
+  // reset
+  for(const u of p.units){ u.moved=false; u.attacked=false; u.mp=unitMaxMp(u); }
+  selected=null; selectedPlayerUnit=null;
+  recomputeVisibility();
+  processCityEconomy(p);
+  refreshAll();
+}
+function unitMaxMp(u){ return UNIT_TYPES[u.type].mp; }
+function processCityEconomy(p){
+  // применить ресурсы городов: рост населения, производство
+  for(const c of p.cities){
+    const y=cityBaseYield(c);
+    // еда: рост населения
+    c.food+=y.food;
+    c.foodNeeded = Math.floor(20+ (c.pop*c.pop)*8);
+    while(c.food>=c.foodNeeded && c.pop<15){
+      c.food-=c.foodNeeded;
+      c.pop++;
+      c.foodNeeded=Math.floor(20+(c.pop*c.pop)*8);
+      logToasts([`💚 ${p.name}: г. «${cityName(c)}» вырос до населения ${c.pop}`]);
+    }
+    // производство => очередь
+    if(c.prodQueue){
+      c.prod+=Math.floor(y.prod);
+      const item=c.prodQueue;
+      if(c.prod>=BUILDS[item].cost){ c.prod-=BUILDS[item].cost; c.buildings.push(item); c.prodQueue=null; if(item==='wonder'){ winnerBy(p,'culture','Чудо Света построено!'); } logToasts([`🏗️ ${p.name}: построено «${BUILDS[item].name}» в ${cityName(c)}`]); }
+    }
+    else if(c.prodQueueUnit){
+      const ut=UNIT_TYPES[c.prodQueueUnit];
+      c.prod+=Math.floor(y.prod);
+      if(c.prod>=ut.cost){ c.prod-=ut.cost; downloadUnit(c); c.prodQueueUnit=null; logToasts([`⚔️ ${p.name}: юнит «${ut.name}» подготовлен в ${cityName(c)}`]); }
+    }
+  }
+}
+
+function cityName(c){ const p=game.players[c.owner]; return (p.isHuman?'Город ':'')+(p.isHuman? (c.id) : p.name); }
+
+function downloadUnit(c){
+  // ищем свободную клетку вокруг города
+  const order=[[0,0],[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]];
+  for(const o of order){
+    const x=c.x+o[0],y=c.y+o[1];
+    if(inB(x,y)&&!T(x,y).unit&&isPassable(T(x,y).tile)&&!T(x,y).city){
+      const u=spawnUnit(x,y,c.prodQueueUnit,c.owner);
+      if(u) return;
+    }
+  }
+  // вернуть производство обратно частично? — оставим у города
+  c.prod-=Math.floor(UNIT_TYPES[c.prodQueueUnit].cost*0.5); if(c.prod<0)c.prod=0;
+  c.prodQueueUnit=null;
+}
+
+// ======================= ДВИЖЕНИЕ =======================
+function tryMove(u,tx,ty){
+  const cell=T(tx,ty);
+  if(u.moved||u.attacked) return [false,'Юнит уже действовал'];
+  if(cell.unit&&cell.unit.player!==u.player){ return [false,'Клетка занята врагом']; }
+  if(cell.unit) return [false,'Клетка занята'];  
+  if(cell.city&&cell.city.owner!==u.player){ return attackCity(u,cell.city); }
+  if(cell.city) return [false,'Клетка занята своим городом'];
+  if(!isPassable(cell.tile)) return [false,'Вода!'];
+  // движение
+  u.moved=true; u.mp--;
+  T(u.x,u.y).unit=null;
+  u.x=tx;u.y=ty;cell.unit=u;
+  if(u.type==='settler'&&cell.tile!=='water'){ /* не автоматически */ }
+  recomputeVisibility();
+  finishPlayerAction();
+  return [true];
+}
+function attackCity(u,c){
+  if(u.attacked) return [false,'Уже атаковал'];
+  const cell=T(c.x,c.y);
+  const defP=game.players[c.owner];
+  const atkPower=unitPower(u);
+  c.hits-=atkPower;
+  u.attacked=true; u.moved=true;
+  logToasts([`💥 ${unitName(u)} наносит ${atkPower} урона городу ${cityName(c)}`]);
+  if(c.hits<=0){ captureCity(u,c); }
+  finishPlayerAction();
+  return [true];
+}
+function unitPower(u){
+  const base=UNIT_TYPES[u.type].atk;
+  const p=game.players[u.player];
+  const m=playerTechMods(p);
+  const barr=barracksBonus(u);
+  const mult=1+(u.level-1)*0.10+(m.military||0)/100+barr;
+  return Math.round(base*mult);
+}
+function barracksBonus(u){
+  // найти город игрока с казармами поблизости
+  const p=game.players[u.player];
+  let bonus=0;
+  for(const c of p.cities){
+    if(c.buildings && c.buildings.includes('barracks')){
+      // соседняя с юнитом
+      if(Math.abs(c.x-u.x)<=2&&Math.abs(c.y-u.y)<=2) bonus+=0.10;
+    }
+  }
+  return bonus;
+}
+function unitName(u){ return UNIT_TYPES[u.type].name; }
+
+function finishPlayerAction(){
+  refreshAll();
+}
+
+// ======================= БОЙ ЮНИТ-ЮНИТ =======================
+function startAttack(u){
+  if(u.attacked||u.moved){ toast('Юнит уже действовал'); return; }
+  selectedPlayerUnit=u;
+  status('Выберите цель атаки в радиусе '+ (UNIT_TYPES[u.type].range||1));
+}
+function attackTarget(u,t){
+  const range=UNIT_TYPES[u.type].range||1;
+  if(Math.abs(u.x-t.x)+Math.abs(u.y-t.y)>range && Math.hypot(u.x-t.x,u.y-t.y)>range+0.5){ status('Цель вне радиуса'); return; }
+  const def=game.players[t.player];
+  let atkPower=unitPower(u);
+  let defPower=unitDefPower(t);
+  const atkArmy=atkPower; // атака урона
+  // формула урона: chance = atk/(atk+def)
+  const attack=atkPower, defense=defPower;
+  const chance=attack/(attack+defense+0.01);
+  // наносим урон: урон = atk * (0.6..1.1) если попали
+  let dealt=0;
+  if(Math.random()<chance){ dealt=Math.max(1,Math.round(attack*(0.6+Math.random()*0.5))); }
+  else dealt=Math.max(0,Math.round(attack*0.2));
+  t.hp-=dealt;
+  u.attacked=true; u.moved=true;
+  const results=[`⚔️ ${unitName(u)} (владелец ${pname(u.player)}) атакует ${unitName(t)} из ${pname(t.player)}`];
+  results.push(`Шанс попадания ${(chance*100).toFixed(0)}%, нанесено ${dealt} урона`);
+  logToasts(results);
+  if(t.hp<=0){
+    removeUnit(t);
+    results.push(`☠️ ${unitName(u)} уничтожил врага!`);
+    gainExp(u,2);
+    logToasts([`☠️ ${unitName(u)} уничтожил врага и получил опыт!`]);
+  } else {
+    // контратака
+    const retChance=defPower/(attack+defPower+0.01);
+    if(Math.random()<retChance){
+      const r=Math.max(1,Math.round(defPower*(0.4+Math.random()*0.5)));
+      u.hp-=r;
+      if(u.hp<=0){ removeUnit(u); logToasts([`☠️ ${unitName(t)} контратаковал и уничтожил ${unitName(u)}!`]); }
+    }
+  }
+  recomputeVisibility();
+  checkDefeat();
+  finishPlayerAction();
+}
+function pname(i){ return game.players[i].name; }
+function gainExp(u,n){ u.exp+=n; if(u.exp>=u.level*3){ u.level++; u.exp=0; logToasts([`⭐ ${unitName(u)} ${pname(u.player)} достиг уровня ${u.level}!`]); } }
+function unitDefPower(t){
+  let def=UNIT_TYPES[t.type].def;
+  const p=game.players[t.player];
+  const m=playerTechMods(p);
+  def=Math.round(def*(1+(t.level-1)*0.10+(m.military||0)/100));
+  return def;
+}
+
+// ======================= ЗАХВАТ ГОРОДА =======================
+function captureCity(attacker,c){
+  const oldOwner=game.players[c.owner];
+  oldOwner.cities=oldOwner.cities.filter(x=>x!==c);
+  const ownerIdx=attacker.player!==undefined?attacker.player:attacker;
+  const newOwner=game.players[ownerIdx];
+  const cell=T(c.x,c.y);
+  c.owner=ownerIdx;
+  c.hits=Math.floor(c.hitsCap*0.4); c.hitsCap+=50;
+  newOwner.cities.push(c);
+  cell.owner=ownerIdx;
+  logToasts([`🏰 ${pname(ownerIdx)} захватил город ${cityName(c)}!`]);
+  checkDefeat();
+  recomputeVisibility();
+}
+
+// ======================= ПОБЕДА / ПОРАЖЕНИЕ =======================
+function winnerBy(p,type,why){
+  if(!game.over){
+    game.over=true; game.winner=p; game.winType=type; game.winWhy=why;
+    showWin(p, type);
+  }
+}
+function checkDefeat(){
+  for(const p of game.players){
+    if(!p.isHuman && p.cities.length===0 && p.units.length===0 && !game.over){
+      logToasts([`📜 ${p.name} уничтожен!`]);
+      if(p.cities.length===0&&p.units.length===0){
+        // полностью выбыл
+      }
+    }
+    if(p.isHuman&&p.cities.length===0&&p.units.length===0&&!game.over){
+      game.over=true; game.winner=null;
+      showLose();
+    }
+  }
+  // военная победа: все ИИ без городов
+  if(!game.over){
+    const hum=game.players.filter(p=>p.isHuman&&p.cities.length>0).length;
+    if(hum>0){
+      const aiAlive=game.players.filter(p=>!p.isHuman&&(p.cities.length>0||p.units.length>0)).length;
+      if(aiAlive===0){ winnerBy(game.players[0],'military','Все соперники уничтожены!'); }
+    }
+  }
+  // научная победа: изучены все технологии
+  if(!game.over){
+    const p=game.players[0];
+    const all=Object.keys(TECHES);
+    if(all.every(t=>p.techsOwned.includes(t))) winnerBy(p,'science','Изучены все технологии!');
+  }
+}
+function showWin(p,type){
+  const s=document.getElementById('winScreen');
+  const b=s.querySelector('.winbox');
+  let title, why=game.winWhy||'';
+  if(p.isHuman){
+    title=type==='military'?'⚔️ ВОЕННАЯ ПОБЕДА!':type==='culture'?'🏛️ КУЛЬТУРНАЯ ПОБЕДА!':'🔬 НАУЧНАЯ ПОБЕДА!';
+  } else { title='❌ ПОРАЖЕНИЕ'; why=`${p.name} одержал победу (${type})`; }
+  b.innerHTML=`<h2>${title}</h2><p>${why}</p>
+  <div><button class="btn" onclick="startNewGame();document.getElementById('winScreen').style.display='none';">Новая игра</button></div>`;
+  s.style.display='flex';
+}
+function showLose(){
+  const s=document.getElementById('winScreen');
+  const b=s.querySelector('.winbox');
+  b.innerHTML=`<h2 style="color:var(--red)">💀 ПОРАЖЕНИЕ</h2><p>Вы потеряли все свои города.</p>
+  <div><button class="btn" onclick="startNewGame();document.getElementById('winScreen').style.display='none';">Новая игра</button></div>`;
+  s.style.display='flex';
+}
+
+// ======================= ИИ =======================
+function aiTurn(p){
+  const me=p;
+  // сброс
+  for(const u of me.units){ u.moved=false; u.attacked=false; u.mp=unitMaxMp(u); }
+  recomputeVisibility();
+  // экономика перед ходом
+  processCityEconomy(me);
+  // 1. производство юнитов
+  for(const c of [...me.cities]){
+    if(!c.prodQueue&&!c.prodQueueUnit){
+      // строим воина, если мало военных; иногда поселенца
+      const militaryCount=me.units.filter(u=>u.type!=='settler'&&u.type!=='scout').length;
+      let build=null;
+      if(militaryCount< me.cities.length*2+1) build='warrior';
+      else if(militaryCount> me.cities.length*2+4 && me.cities.length<4) build='settler';
+      else build='warrior';
+      c.prodQueueUnit=build;
+    }
+  }
+  // 2. движение юнитов
+  for(const u of [...me.units]){
+    if(u.type==='settler'){
+      // ищем свободную клетку не рядом с другими городами
+      const options=[];
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+        if(inB(x,y)&&!T(x,y).city&&isPassable(T(x,y).tile)&&!T(x,y).unit){
+          const d=Math.hypot(x-u.x,y-u.y);
+          let nearAlly=false;
+          for(const cc of me.cities){ if(Math.hypot(x-cc.x,y-cc.y)<5)nearAlly=true; }
+          if(!nearAlly) options.push({x,y,d});
+        }
+      }
+      options.sort((a,b)=>a.d-b.d);
+      if(options.length){
+        const o=options[0];
+        // move step toward
+        if(Math.hypot(o.x-u.x,o.y-u.y)<=1 || (o.x===u.x&&o.y===u.y)){
+          foundCity(u); 
+        } else {
+          stepToward(u,o);
+        }
+      }
+    } else if(u.type==='scout'){
+      // разведка: к невидимым/неисследованным
+      tryExplore(u);
+    } else {
+      // военный: к ближайшему врагу
+      const enemy=nearestEnemy(u);
+      if(enemy){
+        const enemyDist=Math.hypot(enemy.x-u.x,enemy.y-u.y);
+        const range=UNIT_TYPES[u.type].range||1;
+        if(enemyDist<=range){
+          if(enemy.unit){ attackTarget(u,enemy.unit); }
+          else if(enemy.city){ attackCity(u,enemy.city); }
+          continue;
+        } else if(!u.attacked&&!u.moved){
+          stepToward(u,enemy);
+        }
+      }
+    }
+  }
+  // 3. исследование: накапливаем науку и изучаем
+  me.science += aiScienceYield(me);
+  aiResearch(me);
+}
+function aiScienceYield(p){
+  let s=0;
+  for(const c of p.cities) s+=cityBaseYield(c).sci;
+  return Math.floor(s);
+}
+
+function stepToward(u,target){
+  if(u.moved) return;
+  const dx=Math.sign(target.x-u.x), dy=Math.sign(target.y-u.y);
+  // опция: двигаться по-диагонали нет, квадраты — 4-направления
+  const moves=[];
+  if(dx!==0)moves.push([u.x+dx,u.y]);
+  if(dy!==0)moves.push([u.x,u.y+dy]);
+  // иногда чистая диагональ
+  for(const [nx,ny] of moves){
+    if(inB(nx,ny)&&isPassable(T(nx,ny).tile)&&!T(nx,ny).unit&&!T(nx,ny).city){
+      T(u.x,u.y).unit=null; u.x=nx;u.y=ny;T(nx,ny).unit=u; u.moved=true;
+      return;
+    }
+  }
+}
+function nearestEnemy(u){
+  let best=null,bestD=1e9;
+  // только видимые враги (не читаем мысли)
+  for(const p of game.players){
+    if(p===u.player)continue;
+    for(const en of p.units){
+      if(!en)continue;
+      if(!T(en.x,en.y)||!T(en.x,en.y).visible)continue;
+      const d=Math.hypot(en.x-u.x,en.y-u.y);
+      if(d<bestD){bestD=d;best={unit:en,type:'unit',x:en.x,y:en.y};}
+    }
+    for(const c of p.cities){
+      if(!T(c.x,c.y).visible)continue;
+      const d=Math.hypot(c.x-u.x,c.y-u.y);
+      if(d<bestD){bestD=d;best={city:c,type:'city',x:c.x,y:c.y};}
+    }
+  }
+  return best;
+}
+function tryExplore(u){
+  // идти к ближайшей неисследованной клетке (разведка)
+  let best=null,bestD=1e9;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(T(x,y).explored)continue;
+    if(!inB(x,y)||!isPassable(T(x,y).tile))continue;
+    const d=(x-u.x)*(x-u.x)+(y-u.y)*(y-u.y);
+    if(d<bestD){bestD=d;best={x,y};}
+  }
+  if(!best)return;
+  const dx=Math.sign(best.x-u.x), dy=Math.sign(best.y-u.y);
+  const steps=[[u.x+dx,u.y],[u.x,u.y+dy]];
+  // приоритет диагональному приближению
+  for(const [nx,ny] of steps){
+    if(inB(nx,ny)&&isPassable(T(nx,ny).tile)&&!T(nx,ny).unit&&!T(nx,ny).city){
+      T(u.x,u.y).unit=null; u.x=nx;u.y=ny;T(nx,ny).unit=u; u.moved=true; recomputeVisibility(); return;
+    }
+  }
+}
+function aiResearch(p){
+  let all=Object.keys(TECHES);
+  for(const t of all){
+    if(p.techsOwned.includes(t))continue;
+    const te=TECHES[t];
+    if(te.req&&!p.techsOwned.includes(te.req))continue;
+    if(p.science>=te.cost){ p.science-=te.cost; p.techsOwned.push(t); logToasts([`🔬 ${p.name} изучил технологию «${te.name}»`]); p.techIter++; }
+  }
+}
+
+// ======================= ЭНД ТЁРН =======================
+function endPlayerTurn(){
+  if(game.owner!==0||game.phase!=='player'||game.over) return;
+  const p=game.players[0];
+  // применить науку игрока
+  applyHumanScience(p);
+  // проверить победу
+  checkDefeat();
+  if(game.over){return;}
+  // ход ИИ по очереди
+  for(let i=1;i<game.players.length;i++){
+    aiTurn(game.players[i]);
+    checkDefeat();
+    if(game.over)return;
+  }
+  if(game.over) return;
+  game.turn++;
+  game.owner=0;
+  beginPlayerTurn();
+}
+
+function applyHumanScience(p){
+  const m=playerTechMods(p);
+  let sciYield=0;
+  for(const c of p.cities){ sciYield+=cityBaseYield(c).sci; }
+  p.techProgress += sciYield;
+  // исследование цели
+  if(p.researchTarget){
+    const te=TECHES[p.researchTarget];
+    if(p.techProgress>=te.cost){
+      p.techProgress-=te.cost;
+      p.techsOwned.push(p.researchTarget);
+      logToasts([`🔬 Изучена технология «${te.name}»!`]);
+      if(p.researchTarget==='astronomy'){ p.nextTechSlot=null; }
+      p.researchTarget=pickNextResearch(p);
+      refreshTechPanel();
+      checkDefeat();
+    }
+  }
+}
+function pickNextResearch(p){
+  // выбрать следующую доступную не изученную
+  const all=Object.keys(TECHES);
+  for(const t of all){
+    if(!p.techsOwned.includes(t)){
+      const te=TECHES[t];
+      if(!te.req||p.techsOwned.includes(te.req)) return t;
+    }
+  }
+  return null;
+}
+
+// ======================= ОТРИСОВКА =======================
+function refreshAll(){
+  draw(); drawMini();
+  updateTopbar();
+  drawSidePanel();
+  refreshRightPanel();
+}
+let playerColor=null;
+let setupDone=false;
+function draw(){
+  if(!game) return;
+  const c=document.getElementById('map'); const ctx=c.getContext('2d');
+  view.w=c.width; view.h=c.height; 
+  const z=cam.zoom;
+  cam.minZoom=16; cam.maxZoom=60;
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle='#0b0f14'; ctx.fillRect(0,0,c.width,c.height);
+  // рисуем тайлы
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const cell=T(x,y);
+    const sx=Math.floor(x*z+cam.x), sy=Math.floor(y*z+cam.y);
+    if(sx+32<0||sy+32<0||sx>c.width||sy>c.height)continue;
+    const t=TILE_YIELD[cell.tile]; // utils
+    ctx.fillStyle=COLORS[cell.tile].fill;
+    ctx.fillRect(sx,sy,z,z);
+    ctx.strokeStyle=COLORS[cell.tile].stroke; ctx.lineWidth=1; ctx.globalAlpha=0.35;
+    ctx.strokeRect(sx+.5,sy+.5,z-1,z-1);
+    ctx.globalAlpha=1;
+    // туман войны
+    if(!cell.explored){ ctx.fillStyle='rgba(8,10,14,0.96)'; ctx.fillRect(sx,sy,z,z); }
+    else if(!cell.visible){ ctx.fillStyle='rgba(20,14,30,0.55)'; ctx.fillRect(sx,sy,z,z); }
+    // декор
+    if(cell.tile==='forest'){ ctx.fillStyle='#285e26'; for(const[ox,oy]of[[.3,.3],[.7,.5],[.5,.75]])ctx.beginPath(),ctx.arc(sx+ox*z,sy+oy*z,z*0.14,0,7),ctx.fill(); ctx.fillStyle='#1c4219'; ctx.beginPath(),ctx.arc(sx+z*0.5,sy+z*0.4,z*0.22,0,7),ctx.fill(); }
+    if(cell.tile==='mountain'){ ctx.fillStyle='#5d6570'; ctx.beginPath(); ctx.moveTo(sx+z*.5,sy+z*.15); ctx.lineTo(sx+z*.85,sy+z*.85); ctx.lineTo(sx+z*.15,sy+z*.85); ctx.closePath(); ctx.fill(); ctx.fillStyle='#8f97a1'; ctx.fillRect(sx+z*.42,sy+z*.4,z*.16,z*.4); }
+    if(cell.tile==='hills'){ ctx.fillStyle='#8ba05a'; ctx.beginPath(); ctx.ellipse(sx+z*.5,sy+z*.7,z*.35,z*.18,0,0,7); ctx.fill(); }
+    if(cell.tile==='desert'){ ctx.fillStyle='#c2a85e'; ctx.font=z*0.5+'px sans-serif'; ctx.fillText('~',sx+z*.4,sy+z*.6); }
+    if(cell.tile==='water'){ ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.arc(sx+z*.5,sy+z*.5,z*0.15,0,7); ctx.fill(); }
+    // юнит
+    if(cell.unit&&cell.visible){ drawUnit(ctx,cell.unit,sx,sy,z); }
+    // город
+    if(cell.city&&(cell.visible||cell.city.owner===0)){ drawCity(ctx,cell.city,sx,sy,z); }
+  }
+  // выделение
+  if(selected&&selected.type==='unit'){
+    const u=selected.ref; const sx=u.x*z+cam.x,sy=u.y*z+cam.y;
+    ctx.strokeStyle='#ffd75f'; ctx.lineWidth=2; ctx.strokeRect(sx-1,sy-1,z+2,z+2);
+  } else if(selected&&selected.type==='city'){
+    const c=selected.ref; const sx=c.x*z+cam.x,sy=c.y*z+cam.y;
+    ctx.strokeStyle='#ffd75f'; ctx.lineWidth=2; ctx.strokeRect(sx-1,sy-1,z+2,z+2);
+  }
+  // возможные ходы выбранного юнита
+  if(selected&&selected.type==='unit'&&!selected.ref.moved){
+    const u=selected.ref; const r=colorRange(u);
+    for(const m of r){
+      const sx=m.x*z+cam.x,sy=m.y*z+cam.y;
+      ctx.fillStyle='rgba(88,166,255,0.25)'; ctx.fillRect(sx,sy,z,z);
+    }
+  }
+}
+function colorRange(u){
+  const mp=u.mp; const res=[];
+  const seen=new Set();
+  (function bfs(){
+    const q=[[u.x,u.y,0]];
+    while(q.length){ const [x,y,d]=q.shift(); const key=x+','+y; if(seen.has(key)||d>mp)continue; seen.add(key); if(!(x===u.x&&y===u.y))res.push({x,y}); for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inB(nx,ny)&&isPassable(T(nx,ny).tile)&&!T(nx,ny).unit&&!T(nx,ny).city)q.push([nx,ny,d+1]);} }
+  })();
+  return res;
+}
+function drawUnit(ctx,u,sx,sy,z){
+  const col=game.players[u.player].color;
+  const style=UNIT_TYPES[u.type];
+  ctx.save();
+  if(u.attacked||u.moved) ctx.globalAlpha=0.5;
+  // тело
+  if(style.kind==='military'||style.kind==='scout'){
+    ctx.fillStyle=col;
+    ctx.beginPath(); ctx.moveTo(sx+z*.5,sy+z*.12); ctx.lineTo(sx+z*.82,sy+z*.7); ctx.lineTo(sx+z*.5,sy+z*.55); ctx.lineTo(sx+z*.18,sy+z*.7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(sx+z*.5,sy+z*.22,z*0.1,0,7); ctx.fill();
+  } else {
+    // поселенец — домик/фургон
+    ctx.fillStyle=col; ctx.fillRect(sx+z*.22,sy+z*.3,z*.56,z*.4);
+    ctx.fillStyle='#fff'; ctx.fillRect(sx+z*.38,sy+z*.45,z*.24,z*.25);
+    ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(sx+z*.18,sy+z*.3);ctx.lineTo(sx+z*.5,sy+z*.12);ctx.lineTo(sx+z*.82,sy+z*.3);ctx.closePath();ctx.fill();
+  }
+  ctx.restore();
+}
+function drawCity(ctx,c,sx,sy,z){
+  const col=game.players[c.owner].color;
+  const owned=game.players[c.owner];
+  ctx.fillStyle=col; ctx.fillRect(sx+z*.12,sy+z*.12,z*.76,z*.76);
+  ctx.strokeStyle='#e8e8e8'; ctx.lineWidth=1+Math.min(2,Math.floor(c.level/2)); ctx.strokeRect(sx+z*.15,sy+z*.15,z*.7,z*.7);
+  ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(z*0.5)+'px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('★',sx+z*.5,sy+z*.5+z*.02);
+  // крыша по уровню
+  if(c.level>=2){ ctx.fillStyle='#ffd75f'; ctx.fillRect(sx+z*.06,sy+z*.06,z*.12,z*.12); }
+  if(c.level>=3){ ctx.fillStyle='#ffd75f'; ctx.fillRect(sx+z*.82,sy+z*.06,z*.12,z*.12); }
+}
+function drawMini(){
+  if(!game) return;
+  const c=document.getElementById('mini'); const ctx=c.getContext('2d');
+  const mw=c.width,mh=c.height;
+  ctx.fillStyle='#0d1217'; ctx.fillRect(0,0,mw,mh);
+  const s=Math.min(mw/W,mh/H);
+  const ox=(mw-W*s)/2, oy=(mh-H*s)/2;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const cell=T(x,y);
+    ctx.fillStyle=COLORS[cell.tile].fill; ctx.globalAlpha=0.9;
+    ctx.fillRect(ox+x*s,oy+y*s,s,s);
+    if(cell.city&&cell.city.owner!==undefined){
+      ctx.fillStyle=game.players[cell.city.owner].color; ctx.globalAlpha=1;
+      ctx.fillRect(ox+x*s,oy+y*s,s,s);
+    } else if(cell.unit&&cell.visible){
+      ctx.fillStyle=game.players[cell.unit.player].color; ctx.globalAlpha=1;
+      ctx.fillRect(ox+x*s,oy+y*s,s,s);
+    }
+  }
+  ctx.globalAlpha=1;
+}
+
+function updateTopbar(){
+  const p=game.players[0];
+  const y=playerTotalYield(p);
+  document.getElementById('rFood').textContent=sumCityVal(y,'food');
+  document.getElementById('rProd').textContent=sumCityVal(y,'prod');
+  document.getElementById('rGold').textContent=Math.floor(dynamicGold(p));
+  document.getElementById('rSci').textContent=Math.floor(p.techProgress);
+  document.getElementById('turnCount').textContent=game.turn;
+  document.getElementById('turnOwner').textContent=game.phase==='player'?'Ты':(game.players[game.owner]?game.players[game.owner].name:'—');
+}
+function sumCityVal(y,k){ return Math.floor(y[k]||0); }
+function dynamicGold(p){
+  let g=0;
+  for(const c of p.cities){ g+=cityBaseYield(c).gold; }
+  // содержание юнитов
+  g-= p.units.length*1;
+  return g;
+}
+
+// ======================= ПАНЕЛИ =======================
+function drawSidePanel(){
+  const el=document.getElementById('panelLeft');
+  let h='';
+  h+='<div class="phead">Информация</div>';
+  if(!selected){ h+='<div class="mini">Кликните по юниту или городу, чтобы увидеть детали.</div>';
+    // сводка ИИ
+    h+='<div class="card"><h4>Держава</h4>';
+    for(const p of game.players){
+      const dead=p.cities.length===0&&p.units.length===0;
+      h+=`<div class="statRow"><span><span style="display:inline-block;width:10px;height:10px;background:${p.color};border-radius:2px"></span> ${p.isHuman?'Ты':p.name}</span><b>${dead?'☠️':p.cities.length+' город'+(p.cities.length%10===1?'':'ов')+' · '+p.units.length+' юн.'}</b></div>`;
+    }
+    h+='</div>';
+  }
+  else if(selected.type==='unit'){
+    const u=selected.ref; const st=UNIT_TYPES[u.type];
+    const chkMoved = u.moved||u.attacked;
+    h+=`<div class="card"><h4>${st.name} <span style="color:${game.players[u.player].color};font-size:11px">(${pname(u.player)})</span></h4>
+      <div class="sub">${st.desc}</div>
+      <div class="statRow">Атака <b class="atk">${st.atk}</b></div>
+      <div class="statRow">Защита <b class="def">${st.def}</b></div>
+      <div class="statRow">Очки движения <b>${u.mp}/${unitMaxMp(u)}</b></div>
+      <div class="statRow">HP <b>${u.hp}/${st.hp}</b></div>
+      <div class="statRow">Уровень <b>${u.level} (${u.exp}/${u.level*3} оп.)</b></div>
+      ${chkMoved?'<div class="mini" style="color:#f85149;margin-top:4px">Уже действовал в этот ход</div>':''}
+      </div>`;
+    if(u.player===0&&!chkMoved){
+      h+='<div class="phead">Ходы</div>';
+      h+='<button class="btn-block" onclick="moveSelectedTo(\'target\')">➡️ Клик по клетке — ход</button>';
+      const rng=st.range||1;
+      h+='<button class="btn-block" onclick="beginSelectedAttack()">⚔️ Атаковать (радиус '+rng+')</button>';
+    }
+    if(u.player===0&&st.kind==='settler'){
+      h+='<button class="btn-block" onclick="foundHere(\'sel\')">🏙️ Основать город здесь</button>';
+    }
+    if(u.player===0) h+=`<button class="btn-block" onclick="focusUnit(${u.uid})">🎯 К юниту</button>`;
+  }
+  else if(selected.type==='city'){
+    const c=selected.ref; const p=game.players[c.owner];
+    const y=cityBaseYield(c);
+    h+=`<div class="card"><h4>🏙️ ${cityName(c)}</h4><div class="sub">владелец: ${p.isHuman?'Ты':p.name}</div>
+      <div class="statRow">Уровень <b>${c.level}</b></div>
+      <div class="statRow">Население <b>${c.pop}</b></div>
+      <div class="statRow">Крепость <b>${c.hits}/${c.hitsCap}</b></div>
+      <div class="hpbar"><div style="width:${Math.max(0,c.hits/c.hitsCap*100)}%"></div></div>
+      <div class="statRow">Еда <b>+${y.food}</b></div>
+      <div class="statRow">Производство <b>+${y.prod}</b></div>
+      <div class="statRow">Золото <b>+${y.gold}</b></div>
+      <div class="statRow">Наука <b>+${y.sci}</b></div>
+      ${c.prodQueue?`<div class="statRow" style="color:${c.prodBuildProgress? '':'var(--accent)'}">Строит: <b>${BUILDS[c.prodQueue].name} (${c.prod}/${BUILDS[c.prodQueue].cost})</b></div>`:''}
+      ${c.prodQueueUnit?`<div class="statRow">Производит: <b>${UNIT_TYPES[c.prodQueueUnit].name} (${c.prod}/${UNIT_TYPES[c.prodQueueUnit].cost})</b></div>`:''}
+      </div>`;
+    if(c.owner===0){
+      h+='<div class="phead">Здания</div>';
+      h+=`<div class="mini" style="margin-bottom:6px">Построено: ${c.buildings.map(b=>BUILDS[b]?BUILDS[b].name:b).join(', ')||'нет'}</div>`;
+      for(const b in BUILDS){
+        const bid=BUILDS[b];
+        if(c.buildings.includes(b)){ h+=`<div class="listitem built"><span>✔ ${bid.name}</span><span class="mini">${bid.desc}</span></div>`; continue; }
+        const reqMet=!bid.req||playerHasTech(0,bid.req);
+        const afford=c.prod>=bid.cost;
+        const locked=!reqMet;
+        h+=`<div class="listitem ${locked?'disabled':''}" onclick="${locked?'':'setBuild('+c.id+',\''+b+'\')'}">
+          <span>${bid.name}<span class="mini"> · ${bid.cost} 🏭</span></span>
+          <span class="mini">${bid.desc}</span></div>`;
+      }
+      h+='<div class="phead">Производство</div>';
+      h+='<div class="grid-btn">';
+      for(const t in UNIT_TYPES){
+        const ut=UNIT_TYPES[t];
+        const reqMet=!ut.req||playerHasTech(0,ut.req);
+        h+=`<button class="btn-block" ${reqMet?'':'disabled'} onclick="setProdUnit(${c.id},\'${t}\')">${ut.name} (${ut.cost})</button>`;
+      }
+      h+='</div>';
+    }
+  }
+  else if(selected.type==='tile'){
+    const cell=selected.ref;
+    const y=TILE_YIELD[cell.tile];
+    h+=`<div class="card"><h4>Тайл: ${tileName(cell.tile)}</h4>
+      <div class="sub">${cell.explored?(cell.visible?'видимый':'исследован'):'неизвестен'}</div>
+      <div class="statRow">Еда <b>${y.food}</b></div>
+      <div class="statRow">Производство <b>${y.prod}</b></div>
+      <div class="statRow">Золото <b>${y.gold}</b></div>
+      <div class="statRow">Наука <b>${y.sci}</b></div>
+      </div>`;
+  }
+  el.innerHTML=h;
+}
+function tileName(t){ return {plain:'Равнина',forest:'Лес',mountain:'Горы',water:'Вода',desert:'Пустыня',hills:'Холмы'}[t]; }
+function playerHasTech(pi,t){ return game.players[pi].techsOwned.includes(t); }
+function setBuild(cid,name){
+  const c=findCity(cid);
+  if(!c)return;
+  c.prodQueue=name; c.prodQueueUnit=null;
+  toast(`Производство «${BUILDS[name].name}» установлено`);
+  refreshAll();
+}
+function setProdUnit(cid,t){
+  const c=findCity(cid);
+  if(!c)return; const ut=UNIT_TYPES[t];
+  c.prodQueueUnit=t; c.prodQueue=null;
+  toast(`Город производит «${ut.name}»`);
+  refreshAll();
+}
+function findCity(id){ for(const p of game.players)for(const c of p.cities)if(c.id===id)return c; return null; }
+
+function foundHere(which){
+  if(!selected)return;
+  let u;
+  if(which==='sel'&&selected.type==='unit')u=selected.ref;
+  else if(which==='target')return;
+  if(!u)return;
+  if(u.player!==0){toast('Это не ваш юнит');return;}
+  if(T(u.x,u.y).city){toast('Здесь уже город');return;}
+  const c=foundCity(u);
+  toast('🏙️ Город основан!');
+  selected={type:'city',ref:c};
+  recomputeVisibility();
+  checkDefeat();
+  refreshAll();
+}
+function moveSelectedTo(){
+  // handled via canvas click
+}
+function beginSelectedAttack(){
+  if(!selected||selected.type!=='unit')return;
+  startAttack(selected.ref);
+}
+
+// ======================= ПРАВАЯ ПАНЕЛЬ =======================
+function refreshRightPanel(){
+  const el=document.getElementById('panelRight');
+  const p=game.players[0];
+  let h='<div class="phead">Мои города</div>';
+  if(p.cities.length===0)h+='<div class="mini">Городов пока нет.</div>';
+  for(const c of p.cities){
+    h+=`<div class="listitem" onclick="selectCity(${c.id})"><div><b>${cityName(c)}</b><span class="tag" style="background:none;color:${c.prodQueue?BUILDS[c.prodQueue]?'':'':''}"></span></div><span class="mini">насел. ${c.pop}</span></div>`;
+  }
+  h+='<div class="phead">Юниты</div>';
+  if(p.units.length===0)h+='<div class="mini">Юнитов нет.</div>';
+  for(const u of p.units){
+    h+=`<div class="unitrow" onclick="selectUnit(${u.uid})">
+      <span>${UNIT_TYPES[u.type].name}<span class="mini"> [${u.x},${u.y}]</span>${u.moved?'' : ' <span style="color:var(--green)">●</span>'}</span>
+      <span><span class="atk">${UNIT_TYPES[u.type].atk}</span>/<span class="def">${UNIT_TYPES[u.type].def}</span> LV${u.level}</span>
+    </div>`;
+  }
+  h+='<div class="phead">Технологии <span class="mini">(кнопка Наука)</span></div>';
+  h+='<div class="phead">Совет</div>';
+  h+='<div class="mini">Расти: поселенец → город → здания → юниты.<br>Захвати все города врагов, построй Чудо Света или изучи все технологии.</div>';
+  el.innerHTML=h;
+}
+function selectCity(id){ const c=findCity(id); if(c){selected={type:'city',ref:c}; refreshAll();} }
+function selectUnit(uid){
+  const u=findUnit(uid);
+  if(u&&game.players[u.player].isHuman){selected={type:'unit',ref:u};selectedPlayerUnit=null;refreshAll();}
+}
+function findUnit(uid){ return game.units.find(u=>u.uid===uid); }
+
+// ======================= ТЕХНОЛОГИИ =======================
+function openTech(){
+  const p=game.players[0];
+  const el=document.getElementById('ovContent');
+  let h='<h3>🔬 Наука <span class="mini">(накоплено науки: '+Math.floor(p.techProgress)+'/</span>'+ ')</h3>';
+  h+='<div class="mini" style="margin-bottom:8px">Выберите технологию для исследования. Наука копится с городов каждый ход.</div>';
+  if(p.researchTarget){ const te=TECHES[p.researchTarget]; h+=`<div class="mini" style="margin-bottom:8px;color:var(--accent)">Сейчас исследуется: <b>${te.name}</b> (${Math.floor(p.techProgress)}/${te.cost})</div>`; }
+  else { h+='<div class="mini" style="margin-bottom:8px;color:var(--gold)">Ничего не исследуется — выберите цель.</div>'; }
+  for(const branch of ['war','eco','sci']){
+    const bname=branch==='war'?'⚔️ Военная':branch==='eco'?'🪙 Экономическая':'🔭 Научная';
+    h+=`<div class="phead" style="margin-top:10px">${bname}</div>`;
+    for(const t in TECHES){
+      if(TECHES[t].branch!==branch)continue;
+      const te=TECHES[t];
+      const done=p.techsOwned.includes(t);
+      const researching=p.researchTarget===t;
+      const reqMet=!te.req||p.techsOwned.includes(te.req);
+      h+=`<div class="tech ${done?'done':''} ${researching?'researching':''}">
+        <div><span class="tn">${te.name}</span> <span class="mini">(${te.cost} 📚)</span>
+          <div class="td">${te.desc}</div>
+          ${te.req&&!reqMet?`<div class="td">🔒 Требует: ${TECHES[te.req].name}</div>`:''}
+        </div>
+        <button class="btn small" ${done||!reqMet||researching?'disabled':''} onclick="techTarget('${t}')">${done?'✔':researching?'…':'Изучать'}</button>
+      </div>`;
+    }
+  }
+  el.innerHTML=h;
+  document.getElementById('overlay').style.display='flex';
+}
+function techTarget(t){
+  const p=game.players[0];
+  const te=TECHES[t];
+  if(p.techsOwned.includes(t)) return;
+  p.researchTarget=t;
+  toast(`Исследование: «${te.name}»`);
+  openTech();
+}
+function refreshTechPanel(){ if(document.getElementById('overlay').style.display==='flex')openTech(); }
+
+// ======================= CANVAS ВВОД =======================
+function setupCanvas(){
+  const c=document.getElementById('map'); const ctx=c.getContext('2d');
+  function resize(){
+    const wrap=document.getElementById('canvasWrap');
+    view.w=c.width=wrap.clientWidth;
+    view.h=c.height=wrap.clientHeight;
+    draw();
+  }
+  window.addEventListener('resize',resize);
+  resize();
+
+  c.addEventListener('mousedown',e=>{
+    if(e.button===2){ cancelSel(); return; }
+    dragging=true; dragStart={x:e.clientX,y:e.clientY};
+  });
+  c.addEventListener('mousemove',e=>{
+    if(dragging){ 
+      cam.x+= e.clientX-dragStart.x; cam.y+=e.clientY-dragStart.y;
+      dragStart={x:e.clientX,y:e.clientY};
+      draw(); drawMini();
+    }
+  });
+  window.addEventListener('mouseup',()=>{dragging=false;});
+  c.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const nx=e.deltaY*0.3;
+    if(nx>0){ cam.zoom=Math.max(16,cam.zoom-4);} else { cam.zoom=Math.min(60,cam.zoom+4); }
+    draw();
+  },{passive:false});
+  c.addEventListener('click',e=>{
+    const rect=c.getBoundingClientRect();
+    const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+    const gx=Math.floor((mx-cam.x)/cam.zoom), gy=Math.floor((my-cam.y)/cam.zoom);
+    if(!inB(gx,gy))return;
+    handleCanvasClick(gx,gy);
+  });
+  // ПКМ отмена
+  c.addEventListener('contextmenu',e=>{e.preventDefault();cancelSel();});
+}
+function cancelSel(){
+  if(selectedPlayerUnit){ selectedPlayerUnit=null; status(''); refreshAll(); }
+  else selected=null;
+  refreshAll();
+}
+function handleCanvasClick(gx,gy){
+  if(game.over)return;
+  const cell=T(gx,gy);
+  if(!cell.explored&&game.phase==='player'){ selected={type:'tile',ref:cell}; refreshAll(); return; }
+  // режим атаки активен
+  if(selectedPlayerUnit){
+    const u=selectedPlayerUnit;
+    // проверяем врага
+    const range=UNIT_TYPES[u.type].range||1;
+    const d=Math.hypot(gx-u.x,gy-u.y);
+    if(d<=range+0.5){
+      if(cell.unit&&cell.unit.player!==u.player){ attackTarget(u,cell.unit); selectedPlayerUnit=null; status(''); return; }
+      if(cell.city&&cell.city.owner!==u.player){ attackCity(u,cell.city); selectedPlayerUnit=null; status(''); return; }
+    }
+    toast('Нет цели в радиусе'); selectedPlayerUnit=null; status(''); refreshAll(); return;
+  }
+  // выделение юнита
+  if(cell.unit){
+    selected={type:'unit',ref:cell.unit};
+    if(game.phase!=='player'||cell.unit.player!==0){ refreshAll(); return; }
+    refreshAll(); return;
+  }
+  if(cell.city){ selected={type:'city',ref:cell.city}; refreshAll(); return; }
+  // движение выбранного юнита
+  if(selected&&selected.type==='unit'&&game.phase==='player'){
+    const u=selected.ref;
+    if(u.player!==0){ return; }
+    if(u.moved||u.attacked){ toast('Юнит уже действовал'); return; }
+    // если на клетке враг — атака
+    if((cell.unit&&cell.unit.player!==0)||(cell.city&&cell.city.owner!==0)){
+      attackTargetOrCity(u,cell); refreshAll(); return;
+    }
+    const res=tryMove(u,gx,gy);
+    if(!res[0]) toast(res[1]);
+    refreshAll();
+    return;
+  }
+  // пустой тайл
+  if(!cell.unit&&!cell.city){ selected={type:'tile',ref:cell}; }
+  refreshAll();
+}
+function attackTargetOrCity(u,cell){
+  if(cell.unit&&cell.unit.player!==u.player){ attackTarget(u,cell.unit); }
+  else if(cell.city&&cell.city.owner!==u.player){ attackCity(u,cell.city); }
+}
+function focusUnit(uid){ const u=findUnit(uid); if(u){ cam.x=-(u.x*cam.zoom)+view.w/2; cam.y=-(u.y*cam.zoom)+view.h/2; draw(); } }
+
+// ======================= СОХРАНЕНИЕ =======================
+function saveGame(){
+  try{ localStorage.setItem(saveKey,JSON.stringify(game)); toast('💾 Игра сохранена'); }
+  catch(e){ toast('Не удалось сохранить'); }
+}
+function loadGame(){
+  try{
+    const raw=localStorage.getItem(saveKey);
+    if(!raw) return false;
+    game=JSON.parse(raw);
+    return true;
+  }catch(e){ return false; }
+}
+
+// ======================= ДВИЖЕНИЕ ОБРАБОТЧИКИ =======================
+function bindUI(){
+  document.getElementById('btnEndTurn').onclick=endPlayerTurn;
+  document.getElementById('btnTech').onclick=openTech;
+  document.getElementById('btnCity').onclick=openCities;
+  document.getElementById('btnSave').onclick=saveGame;
+  document.getElementById('btnNew').onclick=()=>{ if(confirm('Начать новую игру? Текущий прогресс будет потерян.')){ startNewGame(); } };
+  document.querySelectorAll('[data-close="overlay"]').forEach(e=>e.onclick=()=>document.getElementById('overlay').style.display='none');
+  document.addEventListener('keydown',e=>{
+    if(document.getElementById('overlay').style.display==='flex'){ if(e.key==='Escape')document.getElementById('overlay').style.display='none'; return; }
+    if(game.over)return;
+    if(e.key==='e'||e.key==='E'||e.key==='е'||e.key==='Е'){ if(game.phase==='player')endPlayerTurn(); }
+    else if(e.key===' '){ e.preventDefault(); /* пропуск */ }
+    else if(e.key>='1'&&e.key<='9'){
+      const idx=parseInt(e.key)-1;
+      const myUnits=game.players[0].units;
+      if(myUnits[idx]){ selected={type:'unit',ref:myUnits[idx]}; refreshAll(); }
+    }
+    else if(e.key==='Escape'){ cancelSel(); }
+  });
+}
+function openCities(){
+  const p=game.players[0];
+  const el=document.getElementById('ovContent');
+  let h='<h3>🏙️ Мои города ('+p.cities.length+')</h3>';
+  if(!p.cities.length){h+='<div class="mini">Городов нет. Поселенцем кликни по карте и нажми «Основать город».</div>';}
+  for(const c of p.cities){
+    const y=cityBaseYield(c);
+    h+=`<div class="card" onclick="selectCity(${c.id});document.getElementById('overlay').style.display='none';">
+      <h4>${cityName(c)} <span class="mini" style="color:${game.players[c.owner].color}">LV${c.level}</span></h4>
+      <div class="statRow">Население <b>${c.pop}</b></div>
+      <div class="statRow">Выход <b>🌾${y.food} 🏭${y.prod} 🪙${y.gold} 🔬${y.sci}</b></div>
+      <div class="statRow">Здания <b>${c.buildings.length}</b></div>
+    </div>`;
+  }
+  el.innerHTML=h;
+  document.getElementById('overlay').style.display='flex';
+}
+
+// ======================= ТОСТЫ =======================
+function logToasts(arr){
+  const wrap=document.getElementById('toastWrap');
+  for(const msg of arr){ showToast(msg); }
+  // расшара — держим так просто
+}
+function toast(msg){ showToast(msg); }
+function showToast(msg){
+  const wrap=document.getElementById('toastWrap');
+  const d=document.createElement('div'); d.className='toast'; d.textContent=msg;
+  wrap.appendChild(d);
+  setTimeout(()=>d.remove(),3000);
+}
+function status(msg){ document.getElementById('statusLine').textContent=msg; }
+
+// ======================= ИНИЦИАЛИЗАЦИЯ =======================
+function init(){
+  setupCanvas();
+  bindUI();
+  if(!loadGame()){
+    startNewGame();
+  } else {
+    // карта уже в save, отрисуем
+    recomputeVisibility();
+    cam={x:0,y:0,zoom:32};
+    cam.x=-(W*32)/2+view.w/2;
+    cam.y=-(H*32)/2+view.h/2;
+    refreshAll();
+    if(game.over){ if(game.winner)showWin(game.winner,game.winType||'military'); else showLose(); }
+  }
+}
+
+window.addEventListener('load',init);
+</script>
+</body>
+</html>

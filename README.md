@@ -1,34 +1,23 @@
 # Lemon Games 🍋
 
-Lemon Games is a GitHub Pages browser-game site.
+Lemon Games is a GitHub Pages browser-game collection.
 
 Live site: https://dbosek31-svg.github.io/LemonGames/
 
-## Games
+## Self-hosted games
 
-- Snow Rider 3D
-- Crazy Cattle 3D
-- Retro Bowl
-- Monkey Mart
-- Level Devil
-- Hills of Steel
-- Geometry Game
-- Geometry Dash World
-- Geometry Dash Lite
-- Geometry Dash Spam
-- Drive Mad
-- Disaster Arena
-- Subway Surfers
-- Temple Run 2
+- **SkiFree '91** — Runner
+- **Cyber Runner** — Platformer
+- **Mining Farm** — Simulation
+- **Strategy 4X** — Strategy
+- **Neon Snake** — Arcade
 
-Each game opens from a local page at `./games/<game-id>/` inside the built-in Lemon Games player. The player has no Open Game/new-tab control. Sandboxed frames prevent embedded games from navigating the Lemon Games page or opening popups.
+Every catalog entry opens from a local folder under `games/`. The five games are complete HTML pages hosted in this repository. No remote game portal iframes or external game-launch buttons are used.
 
-## Add a game
+## Admin page
 
-1. Add its page at `games/<game-id>/index.html`.
-2. Keep supporting files in that game folder.
-3. Add a matching item to the `games` array in the root `index.html`.
-4. Set its URL to `./games/<game-id>/`.
-5. Verify it runs in the built-in player without opening tabs or navigating away.
+Open `admin.html` and enter the requested password `12345`. The local admin screen can add a self-contained single-file HTML game and thumbnail to this browser's IndexedDB, and the homepage reads those additions on the same device.
 
-Names and trademarks belong to their respective owners. See `THIRD_PARTY_NOTICES.md`.
+GitHub Pages is static hosting. Admin uploads stored in this browser are not published to other visitors. A global online/offline visitor list needs a shared backend; this GitHub-only site does not claim to provide one. The welcome screen stores a nickname in this browser, not an address.
+
+See `THIRD_PARTY_NOTICES.md` for imported source and license information.
