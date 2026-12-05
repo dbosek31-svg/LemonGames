@@ -1,16 +1,28 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Drive Mad — Lemon Games</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#8fd6f2"><title>Drive Mad — Lemon Games</title>
 <style>
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050505}
-iframe{display:block;width:100%;height:100%;border:0;background:#050505}
-</style>
-</head>
-<body>
-<iframe src="https://drivemad.me/iframe/index.html" title="Drive Mad" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture; encrypted-media; clipboard-write; pointer-lock" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</body>
-</html>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8fd6f2;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}.hud{position:fixed;z-index:2;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;pointer-events:none}.chip{padding:9px 14px;background:#142a3acb;border:1px solid #ffffff3d;border-radius:13px;font-weight:900}.chip small{display:block;font-size:9px;letter-spacing:1px;opacity:.7}.overlay{position:fixed;z-index:3;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(#102d3c55,#102d3caa)}.panel{width:min(450px,100%);padding:30px 25px;text-align:center;background:#172e3de8;border:1px solid #ffffff40;border-radius:24px;box-shadow:0 25px 80px #17364d66}.tag{color:#ffe16a;font-size:11px;font-weight:950;letter-spacing:3px}.panel h1{font-size:clamp(42px,10vw,66px);font-weight:1000;letter-spacing:-3px;line-height:.95;margin:10px 0}.panel p{color:#d5e9f2;line-height:1.6;font-size:14px}.play{border:0;border-radius:13px;padding:15px 34px;background:#ffdc51;color:#23313e;font-size:17px;font-weight:1000;cursor:pointer;box-shadow:0 5px 0 #c49b2f;margin-top:7px}.keys{font-size:12px;line-height:1.8;color:#d5e9f2}.hidden{display:none!important}
+</style></head><body>
+<canvas id="game" aria-label="Drive Mad hill driving game"></canvas><div class="hud"><div class="chip"><small>LEVEL</small><span id="level">1</span></div><div class="chip"><small>DISTANCE</small><span id="distance">0%</span></div><div class="chip"><small>BEST</small><span id="best">0%</span></div></div>
+<div class="overlay" id="menu"><div class="panel"><div class="tag">LEMON GAMES ORIGINAL</div><h1>DRIVE<br>MAD</h1><p>Keep your little car balanced over steep hills and bumpy tracks. Reach the finish without flipping.</p><div class="keys">→ / D / ↑ to accelerate · ← / A to brake<br>W / S or ↑ / ↓ to tilt in the air</div><button class="play" id="start">START ENGINE</button></div></div>
+<div class="overlay hidden" id="over"><div class="panel"><div class="tag" id="finishTag">CRASH!</div><h1 id="finishTitle">OOPS!</h1><p id="finishText">Your car flipped.</p><button class="play" id="again">TRY AGAIN</button></div></div>
+<script>
+(function(){
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let W=0,H=0,D=1,last=0,state='menu',cam=0,progress=0,best=0,level=1,keys={};
+let car={x:40,y:0,vy:0,angle:0,av:0,speed:0};const trackLength=4400;
+try{best=Number(localStorage.getItem('lemon-drive-best'))||0}catch(e){}$('best').textContent=best+'%';
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*D;canvas.height=H*D;ctx.setTransform(D,0,0,D,0,0)}window.addEventListener('resize',resize);resize();
+function ground(x){return H*.69+Math.sin(x*.004)*H*.105+Math.sin(x*.012+1.2)*H*.055+Math.sin(x*.027)*H*.012-Math.max(0,Math.sin(x*.0017-1))*H*.06}
+function slope(x){return Math.atan2(ground(x+20)-ground(x-20),40)}
+function reset(){cam=0;progress=0;car={x:40,y:ground(40)-36,vy:0,angle:slope(40),av:0,speed:0};keys={}}
+function start(){reset();state='playing';$('menu').classList.add('hidden');$('over').classList.add('hidden')}
+$('start').addEventListener('click',start);$('again').addEventListener('click',start);
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();keys[k]=true;if(state!=='playing'&&(k==='enter'||k===' '))start()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function end(win){state='over';let pct=Math.floor(progress/trackLength*100);if(pct>best){best=pct;try{localStorage.setItem('lemon-drive-best',String(best))}catch(e){}}$('best').textContent=best+'%';$('finishTag').textContent=win?'FINISH LINE':'CRASH';$('finishTitle').textContent=win?'LEVEL CLEAR!':'OOPS!';$('finishText').textContent=win?'You made it across the hills!':'Your car flipped. Try keeping the wheels on the ground.';$('over').classList.remove('hidden')}
+function update(dt){if(state!=='playing')return;let gas=keys.arrowright||keys.d||keys.arrowup||keys.w,brake=keys.arrowleft||keys.a;car.speed+=(gas?230:brake?-310:-45)*dt;car.speed=Math.max(0,Math.min(430,car.speed));car.x+=car.speed*dt;progress=car.x;let target=ground(car.x)-33,sl=slope(car.x),grounded=car.y>=target-3;if(grounded&&car.vy>=0){car.y=target;car.vy=0;car.angle+=(sl-car.angle)*Math.min(1,dt*10);car.av=0}else{car.vy+=850*dt;car.y+=car.vy*dt;car.av+=((keys.arrowup||keys.w)?-3.2:0)*dt;car.av+=((keys.arrowdown||keys.s)?3.2:0)*dt;car.angle+=car.av*dt;car.av*=.992}cam=Math.max(0,car.x-W*.28);let pct=Math.min(100,Math.floor(progress/trackLength*100));$('distance').textContent=pct+'%';$('level').textContent=level;if(Math.abs(car.angle)>1.75||car.y>H+120)end(false);else if(car.x>=trackLength)end(true)}
+function drawCar(x,y,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#1b2632';ctx.beginPath();ctx.ellipse(0,14,43,8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f2bf32';ctx.beginPath();ctx.moveTo(-39,-8);ctx.lineTo(-30,-29);ctx.lineTo(15,-31);ctx.lineTo(36,-11);ctx.lineTo(43,8);ctx.lineTo(-39,8);ctx.closePath();ctx.fill();ctx.fillStyle='#eaf4f6';ctx.beginPath();ctx.moveTo(-18,-28);ctx.lineTo(10,-28);ctx.lineTo(26,-12);ctx.lineTo(-25,-12);ctx.closePath();ctx.fill();ctx.fillStyle='#d94a43';ctx.fillRect(-37,-10,9,8);ctx.fillRect(29,-10,9,8);for(let wx of [-25,25]){ctx.fillStyle='#20262d';ctx.beginPath();ctx.arc(wx,12,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9caab2';ctx.beginPath();ctx.arc(wx,12,5,0,Math.PI*2);ctx.fill()}ctx.restore()}
+function draw(){ctx.clearRect(0,0,W,H);let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#78c7ea');sky.addColorStop(.72,'#eaf7ef');sky.addColorStop(1,'#9bd27b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff7dd';ctx.beginPath();ctx.arc(W*.79,H*.17,38,0,Math.PI*2);ctx.fill();for(let i=0;i<8;i++){let x=((i*230-cam*.22)%(W+260)+W+260)%(W+260)-100;ctx.fillStyle=i%2?'#8cc5b5':'#a4d5c1';ctx.beginPath();ctx.moveTo(x,H*.62);ctx.lineTo(x+115,H*.31+(i%3)*18);ctx.lineTo(x+230,H*.62);ctx.fill()}ctx.beginPath();ctx.moveTo(0,H);for(let sx=0;sx<=W+10;sx+=10){let wx=cam+sx;ctx.lineTo(sx,ground(wx))}ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle='#568d4b';ctx.fill();ctx.strokeStyle='#e6d38f';ctx.lineWidth=12;ctx.beginPath();for(let sx=0;sx<=W+10;sx+=10){let wx=cam+sx,y=ground(wx);if(sx===0)ctx.moveTo(sx,y);else ctx.lineTo(sx,y)}ctx.stroke();ctx.strokeStyle='#82b8d8';ctx.lineWidth=3;ctx.beginPath();for(let sx=0;sx<=W+10;sx+=10){let wx=cam+sx,y=ground(wx);if(sx===0)ctx.moveTo(sx,y+12);else ctx.lineTo(sx,y+12)}ctx.stroke();for(let wx=Math.floor(cam/160)*160;wx<cam+W+200;wx+=160){let sx=wx-cam,gy=ground(wx);ctx.fillStyle='#3b6e42';ctx.fillRect(sx,gy-39,9,39);ctx.fillStyle='#2d7a54';ctx.beginPath();ctx.arc(sx+5,gy-46,24,0,Math.PI*2);ctx.fill()}drawCar(car.x-cam,car.y,car.angle);let flagX=trackLength-cam;if(flagX>-20&&flagX<W+30){ctx.fillStyle='#f9f9f2';ctx.fillRect(flagX,ground(trackLength)-120,5,120);for(let i=0;i<5;i++)for(let j=0;j<3;j++){ctx.fillStyle=(i+j)%2?'#202020':'#fff';ctx.fillRect(flagX+5+j*12,ground(trackLength)-120+i*12,12,12)}}if(state==='playing'){ctx.fillStyle='#fff';ctx.font='800 12px system-ui';ctx.fillText('SPEED '+Math.round(car.speed*.45)+' km/h',18,H-22)}}
+function loop(now){let dt=last?Math.min((now-last)/1000,.04):0;last=now;update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+})();
+</script></body></html>
