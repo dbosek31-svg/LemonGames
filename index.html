@@ -239,7 +239,7 @@ main{width:calc(100% - 88px);max-width:none;margin:0;padding:28px clamp(20px,3vw
 .hero-game-tag{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border-radius:0 0 24px 24px;background:#080808d9;backdrop-filter:blur(12px)}.hero-game-tag strong{font-size:17px}.hero-game-tag span{color:var(--lemon);font-weight:900;font-size:10px;letter-spacing:1px}
 .nav-tab[data-page="home"]::before{content:"⌂"}.nav-tab[data-page="games"]::before{content:"▦"}.nav-tab[data-page="recent"]::before{content:"◷"}
 .nav-tab.blosl-link::before{content:"✦";font-size:25px;color:#a9a4ff}.nav-tab.admin-link::before{content:"⚙";font-size:22px}
-.nav-tab.blosl-link:hover::after,.nav-tab.admin-link:hover::after{position:absolute;right:58px;top:50%;transform:translateY(-50%);padding:7px 10px;border:1px solid #303030;border-radius:8px;background:#121212;color:#fff;font-size:11px;white-space:nowrap;content:"Blosl AI"}
+.nav-tab.blosl-link:hover::after,.nav-tab.admin-link:hover::after{position:absolute;right:58px;top:50%;transform:translateY(-50%);padding:7px 10px;border:1px solid #303030;border-radius:8px;background:#121212;color:#fff;font-size:11px;white-space:nowrap;content:"Google AI Mode"}
 .nav-tab.admin-link:hover::after{content:"Admin"}
 .hello-name{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--lemon);font-size:10px;font-weight:850;text-align:center}
 .welcome-gate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px;background:#050505f5;backdrop-filter:blur(12px)}.welcome-gate[hidden]{display:none!important}
@@ -270,101 +270,7 @@ input,select,textarea{border-radius:15px}
 </style>
 <style>.hero{grid-template-columns:1fr!important}.hero-copy{max-width:760px!important}</style>
 
-<style id="blosl-mini-preview-styles">
-.blosl-app-tile{font:inherit;text-align:left;width:100%;cursor:pointer}
-.blosl-app-tile:focus-visible,.blosl-link:focus-visible{outline:2px solid var(--lemon);outline-offset:3px}
-.blosl-demo[hidden]{display:none!important}
-.blosl-demo{position:fixed;inset:0;z-index:240;display:grid;place-items:center;padding:12px;background:#020409eF;backdrop-filter:blur(14px)}
-.blosl-demo-workspace{position:relative;display:grid;grid-template-columns:270px minmax(0,1fr);width:min(1500px,98vw);height:min(960px,97vh);min-height:520px;overflow:hidden;border:1px solid #30343e;border-radius:24px;background:#090a0d;color:#f4f5f7;box-shadow:0 32px 110px #000d;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
-.blosl-demo-sidebar{min-width:0;display:flex;flex-direction:column;gap:17px;padding:19px 14px 14px;border-right:1px solid #282c34;background:#0d0f13}
-.blosl-demo-side-brand{display:flex;align-items:center;gap:10px;padding:0 6px 5px}
-.blosl-demo-orb{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px}
-.blosl-demo-orb svg{display:block;width:38px;height:38px;filter:drop-shadow(0 0 10px #dbe7ff27)}
-.blosl-demo-brand{min-width:0;flex:1}.blosl-demo-brand strong{display:block;font-size:17px;letter-spacing:-.6px}.blosl-demo-brand small{display:block;color:#89919e;font-size:10px}
-.blosl-demo-new{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:11px 12px;border:1px solid #353b46;border-radius:12px;background:#191d25;color:#f4f5f7;font-size:12px;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s}
-.blosl-demo-new:hover{background:#222833;border-color:#626b79}
-.blosl-demo-history-head{display:flex;align-items:center;justify-content:space-between;padding:0 5px;color:#9098a5;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-.blosl-demo-clear{padding:4px 5px;border:0;background:transparent;color:#747d8b;font-size:10px;cursor:pointer}
-.blosl-demo-clear:hover{color:#e4e8ef}
-.blosl-demo-history{display:flex;flex-direction:column;gap:4px;min-height:0;overflow:auto}
-.blosl-demo-history-empty{padding:14px 8px;color:#747d8b;font-size:11px;line-height:1.6}
-.blosl-demo-history-row{display:flex;align-items:center;gap:4px;min-width:0;padding:3px;border:1px solid transparent;border-radius:10px;background:transparent}
-.blosl-demo-history-row.active{border-color:#323844;background:#1a1e26}
-.blosl-demo-history-open{min-width:0;flex:1;padding:7px 6px;border:0;background:transparent;color:#b7bdc7;text-align:left;cursor:pointer}
-.blosl-demo-history-row.active .blosl-demo-history-open,.blosl-demo-history-open:hover{color:#fff}
-.blosl-demo-history-open strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:650}
-.blosl-demo-history-open small{display:block;margin-top:3px;color:#747d8b;font-size:9px}
-.blosl-demo-history-delete{width:27px;height:27px;flex:0 0 27px;border:0;border-radius:7px;background:transparent;color:#747d8b;font-size:14px;cursor:pointer;opacity:.7}
-.blosl-demo-history-delete:hover{background:#2a303b;color:#fff;opacity:1}
-.blosl-demo-side-note{margin-top:auto;padding:11px;border:1px solid #272c35;border-radius:11px;background:#11151b;color:#858e9c;font-size:10px;line-height:1.55}
-.blosl-demo-side-note strong{display:block;margin-bottom:4px;color:#d0d5de;font-size:10px}
-.blosl-demo-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(ellipse at 60% -25%,#39465d22,transparent 48%),#090a0d}
-.blosl-demo-topbar{height:65px;flex:0 0 65px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid #252a32;background:#0d0f13}
-.blosl-demo-top-title{min-width:0;flex:1}
-.blosl-demo-top-title strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:750}
-.blosl-demo-top-title small{display:block;margin-top:3px;color:#828b98;font-size:10px}
-.blosl-demo-badge{padding:5px 9px;border:1px solid #555d6b;border-radius:999px;color:#c3cad4;font-size:9px;font-weight:900;letter-spacing:.12em}
-.blosl-demo-iconbtn{width:36px;height:36px;flex:0 0 36px;border:1px solid #303641;border-radius:50%;background:#171b22;color:#e9edf4;font-size:17px;cursor:pointer}
-.blosl-demo-iconbtn:hover{background:#252b35}
-.blosl-demo-history-toggle{display:none}
-.blosl-demo-scroll{flex:1;min-height:0;overflow:auto;scroll-behavior:smooth}
-.blosl-demo-content{width:min(900px,calc(100% - 60px));min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:44px 0 24px}
-.blosl-demo-welcome{margin:auto auto 24px;width:100%;text-align:center}
-.blosl-demo-welcome-orb{display:grid;place-items:center;margin:0 auto 14px;width:58px;height:58px;border:1px solid #353b47;border-radius:19px;background:#141820}
-.blosl-demo-welcome-orb svg{width:52px;height:52px}
-.blosl-demo-welcome .eyebrow{color:#aab1bd;font-size:10px;letter-spacing:.16em}
-.blosl-demo-welcome h2{margin:11px 0 9px;font-size:clamp(30px,4vw,45px);font-weight:680;letter-spacing:-1.8px;line-height:1.08}
-.blosl-demo-welcome p{margin:0 auto;max-width:510px;color:#9da5b2;font-size:13px;line-height:1.75}
-.blosl-demo-sample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(600px,100%);margin:0 auto}
-.blosl-demo-sample button{min-height:68px;padding:14px;border:1px solid #303641;border-radius:14px;background:linear-gradient(140deg,#171c25,#11151c);color:#d7dce5;font-size:12px;text-align:left;cursor:pointer}
-.blosl-demo-sample button:hover{border-color:#626b79;background:#1a202a}
-.blosl-demo-messages{display:flex;flex-direction:column;gap:18px;width:100%;margin:0 0 20px}
-.blosl-demo-turn{display:flex;flex-direction:column;gap:7px;max-width:min(760px,88%);align-self:flex-start}
-.blosl-demo-turn.user{align-self:flex-end;align-items:flex-end}
-.blosl-demo-turn-label{color:#8992a0;font-size:10px;font-weight:750;letter-spacing:.04em}
-.blosl-demo-message{max-width:100%;padding:13px 16px;border:1px solid #303641;border-radius:17px 17px 17px 5px;background:#141820;color:#edf0f5;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
-.blosl-demo-turn.user .blosl-demo-message{border-color:#3a414e;border-radius:17px 17px 5px 17px;background:#202630}
-.blosl-demo-message-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.blosl-demo-file{display:flex;align-items:center;gap:8px;max-width:240px;padding:7px 9px;border:1px solid #3a414d;border-radius:10px;background:#11151c;color:#c9d0db;font-size:10px}
-.blosl-demo-file img{width:34px;height:34px;object-fit:cover;border-radius:7px}
-.blosl-demo-file-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;background:#242b36;font-size:14px}
-.blosl-demo-file span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.blosl-demo-note{margin:18px auto 0;padding:8px 12px;border:1px solid #2e343e;border-radius:999px;color:#929aa6;background:#10141a;font-size:10px;line-height:1.5;text-align:center}
-.blosl-demo-compose-wrap{width:min(900px,calc(100% - 60px));margin:0 auto;padding:0 0 13px}
-.blosl-demo-pending{display:flex;gap:8px;overflow:auto;padding:0 1px 9px}
-.blosl-demo-pending:empty{display:none}
-.blosl-demo-pending-item{position:relative;display:flex;align-items:center;gap:8px;min-width:0;max-width:220px;padding:7px 9px;border:1px solid #353c48;border-radius:11px;background:#171c24;color:#dce1e9;font-size:10px}
-.blosl-demo-pending-item img{width:34px;height:34px;object-fit:cover;border-radius:7px}
-.blosl-demo-pending-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.blosl-demo-pending-meta strong{display:block;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
-.blosl-demo-pending-meta small{display:block;margin-top:2px;color:#818a98;font-size:9px}
-.blosl-demo-remove{width:20px;height:20px;flex:0 0 20px;border:0;border-radius:50%;background:#2b323d;color:#e4e9f0;cursor:pointer}
-.blosl-demo-form{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid #3a414d;border-radius:20px;background:#141820;box-shadow:0 12px 35px #0005}
-.blosl-demo-form:focus-within{border-color:#727d8d}
-.blosl-demo-attach{width:38px;height:38px;flex:0 0 38px;border:1px solid #353d49;border-radius:50%;background:#1d232d;color:#dbe0e8;font-size:20px;cursor:pointer}
-.blosl-demo-attach:hover{background:#2a323e}
-.blosl-demo-form input[type="text"]{flex:1;min-width:0;padding:10px 3px;border:0;outline:0;background:transparent;color:#f4f5f7;font:14px/1.5 inherit}
-.blosl-demo-form input::placeholder{color:#777f8b}
-.blosl-demo-send{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:#f0f1f3;color:#101216;font-size:19px;font-weight:900;cursor:pointer}
-.blosl-demo-send:hover{filter:brightness(.9)}
-.blosl-demo-compose-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 0;color:#737d8a;font-size:9px}
-.blosl-demo-hidden-file{display:none}
-@media(max-width:760px){
- .blosl-demo{padding:0}
- .blosl-demo-workspace{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;grid-template-columns:minmax(0,1fr)}
- .blosl-demo-sidebar{display:none;position:absolute;inset:0 auto 0 0;z-index:8;width:min(300px,85%);box-shadow:24px 0 60px #000b}
- .blosl-demo-workspace.mobile-history-open .blosl-demo-sidebar{display:flex}
- .blosl-demo-history-toggle{display:block}
- .blosl-demo-topbar{height:58px;flex-basis:58px;padding:0 12px}
- .blosl-demo-content,.blosl-demo-compose-wrap{width:calc(100% - 28px)}
- .blosl-demo-content{padding:30px 0 18px}
- .blosl-demo-welcome h2{font-size:30px}
- .blosl-demo-sample{grid-template-columns:1fr}
- .blosl-demo-turn{max-width:96%}
- .blosl-demo-compose-wrap{padding-bottom:10px}
- .blosl-demo-compose-foot{font-size:8px}
-}
-</style>
+
 <style id="lemon-rounded-refresh">
 :root{--display:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;--font-rounded:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
 html,body,button,input,select,textarea{font-family:var(--font-rounded)!important}
@@ -392,7 +298,7 @@ h1,h2,h3,h4,.brand,.game-card h3,.hero-game-tag strong,.section-head h2{font-fam
       <button class="nav-tab active" data-page="home" type="button" title="Home" aria-label="Home">Home</button>
       <button class="nav-tab" data-page="games" type="button" title="Games" aria-label="Games">Games</button>
       <button class="nav-tab" data-page="recent" type="button" title="Recent" aria-label="Recent">Recent</button>
-      <button class="nav-tab blosl-link" type="button" data-blosl-open title="Open Blosl AI preview" aria-label="Blosl AI">Blosl AI</button>
+      <a class="nav-tab blosl-link" href="https://www.google.com/ai" title="Open Google AI Mode" aria-label="Google AI Mode">Google AI Mode</a>
       <a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin">Admin</a>
     </div>
     <div class="nav-right">
@@ -416,7 +322,7 @@ h1,h2,h3,h4,.brand,.game-card h3,.hero-game-tag strong,.section-head h2{font-fam
       </div>
 
     <div class="section-head app-section-head"><div><h2>Apps &amp; tools</h2><p>Useful tools alongside your games.</p></div></div>
-    <button class="blosl-app-tile" type="button" data-blosl-open aria-label="Open Blosl AI preview"><span class="blosl-app-icon"><svg viewBox="0 0 48 48" role="img" aria-label="Blosl AI particle sphere" xmlns="http://www.w3.org/2000/svg"><circle cx="24.00" cy="12.93" r="0.85" fill="#f8faff" opacity="0.58"/><circle cx="21.84" cy="13.21" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="25.46" cy="13.16" r="0.77" fill="#f8faff" opacity="0.51"/><circle cx="24.96" cy="13.96" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="20.51" cy="13.61" r="0.77" fill="#f8faff" opacity="0.51"/><circle cx="28.79" cy="13.98" r="0.82" fill="#f8faff" opacity="0.55"/><circle cx="20.36" cy="14.72" r="0.96" fill="#f8faff" opacity="0.67"/><circle cx="23.69" cy="13.96" r="0.67" fill="#f8faff" opacity="0.44"/><circle cx="28.73" cy="15.21" r="0.96" fill="#f8faff" opacity="0.67"/><circle cx="17.61" cy="14.92" r="0.83" fill="#f8faff" opacity="0.56"/><circle cx="28.70" cy="14.69" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="23.07" cy="16.33" r="1.03" fill="#f8faff" opacity="0.74"/><circle cx="20.16" cy="14.94" r="0.66" fill="#f8faff" opacity="0.43"/><circle cx="31.56" cy="16.02" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="16.84" cy="16.60" r="0.94" fill="#f8faff" opacity="0.66"/><circle cx="26.01" cy="15.35" r="0.60" fill="#f8faff" opacity="0.39"/><circle cx="28.10" cy="17.66" r="1.03" fill="#f8faff" opacity="0.75"/><circle cx="16.65" cy="16.27" r="0.73" fill="#f8faff" opacity="0.48"/><circle cx="31.56" cy="16.49" r="0.73" fill="#f8faff" opacity="0.48"/><circle cx="19.44" cy="18.50" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="21.91" cy="16.19" r="0.57" fill="#f8faff" opacity="0.37"/><circle cx="32.40" cy="18.38" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="14.70" cy="18.06" r="0.86" fill="#f8faff" opacity="0.59"/><circle cx="28.91" cy="16.89" r="0.59" fill="#f8faff" opacity="0.38"/><circle cx="25.14" cy="20.14" r="1.08" fill="#f8faff" opacity="0.79"/><circle cx="17.60" cy="17.42" r="0.62" fill="#f8faff" opacity="0.40"/><circle cx="33.66" cy="18.60" r="0.80" fill="#f8faff" opacity="0.53"/><circle cx="15.87" cy="20.23" r="1.00" fill="#f8faff" opacity="0.71"/><circle cx="24.63" cy="17.49" r="0.51" fill="#f8faff" opacity="0.34"/><circle cx="31.21" cy="21.01" r="1.03" fill="#f8faff" opacity="0.74"/><circle cx="14.33" cy="19.17" r="0.75" fill="#f8faff" opacity="0.49"/><circle cx="31.73" cy="18.68" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="20.91" cy="22.34" r="1.08" fill="#f8faff" opacity="0.80"/><circle cx="19.82" cy="18.50" r="0.52" fill="#f8faff" opacity="0.35"/><circle cx="34.47" cy="21.08" r="0.89" fill="#f8faff" opacity="0.61"/><circle cx="13.60" cy="21.47" r="0.91" fill="#f8faff" opacity="0.63"/><circle cx="27.69" cy="18.96" r="0.50" fill="#f8faff" opacity="0.34"/><circle cx="28.03" cy="23.65" r="1.08" fill="#f8faff" opacity="0.79"/><circle cx="15.54" cy="20.08" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="33.95" cy="20.82" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="16.79" cy="24.00" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="22.73" cy="19.66" r="0.46" fill="#f8faff" opacity="0.32"/><circle cx="33.51" cy="23.84" r="0.98" fill="#f8faff" opacity="0.69"/><circle cx="13.09" cy="22.32" r="0.79" fill="#f8faff" opacity="0.53"/><circle cx="30.64" cy="20.70" r="0.54" fill="#f8faff" opacity="0.36"/><circle cx="23.55" cy="25.97" r="1.09" fill="#f8faff" opacity="0.81"/><circle cx="17.85" cy="20.96" r="0.52" fill="#f8faff" opacity="0.35"/><circle cx="35.06" cy="23.34" r="0.80" fill="#f8faff" opacity="0.54"/><circle cx="14.00" cy="25.06" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="25.89" cy="21.03" r="0.44" fill="#f8faff" opacity="0.32"/><circle cx="30.66" cy="26.64" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="14.17" cy="22.98" r="0.66" fill="#f8faff" opacity="0.43"/><circle cx="33.04" cy="22.81" r="0.62" fill="#f8faff" opacity="0.40"/><circle cx="19.03" cy="27.65" r="1.06" fill="#f8faff" opacity="0.77"/><circle cx="20.79" cy="21.97" r="0.45" fill="#f8faff" opacity="0.32"/><circle cx="34.58" cy="26.15" r="0.90" fill="#f8faff" opacity="0.62"/><circle cx="13.03" cy="25.68" r="0.84" fill="#f8faff" opacity="0.56"/><circle cx="28.89" cy="22.69" r="0.47" fill="#f8faff" opacity="0.32"/><circle cx="26.41" cy="29.08" r="1.06" fill="#f8faff" opacity="0.78"/><circle cx="16.36" cy="23.66" r="0.55" fill="#f8faff" opacity="0.36"/><circle cx="34.40" cy="25.29" r="0.71" fill="#f8faff" opacity="0.47"/><circle cx="15.72" cy="28.63" r="0.98" fill="#f8faff" opacity="0.69"/><circle cx="23.93" cy="23.22" r="0.42" fill="#f8faff" opacity="0.31"/><circle cx="32.31" cy="29.00" r="0.97" fill="#f8faff" opacity="0.69"/><circle cx="13.75" cy="26.12" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="31.33" cy="24.73" r="0.54" fill="#f8faff" opacity="0.36"/><circle cx="21.90" cy="30.84" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="19.19" cy="24.51" r="0.47" fill="#f8faff" opacity="0.32"/><circle cx="34.31" cy="28.05" r="0.81" fill="#f8faff" opacity="0.54"/><circle cx="14.26" cy="29.09" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="26.86" cy="24.80" r="0.44" fill="#f8faff" opacity="0.31"/><circle cx="28.62" cy="31.51" r="1.00" fill="#f8faff" opacity="0.72"/><circle cx="15.69" cy="26.61" r="0.59" fill="#f8faff" opacity="0.39"/><circle cx="32.77" cy="27.13" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="18.39" cy="31.81" r="0.97" fill="#f8faff" opacity="0.69"/><circle cx="22.19" cy="25.66" r="0.43" fill="#f8faff" opacity="0.31"/><circle cx="32.56" cy="30.84" r="0.88" fill="#f8faff" opacity="0.60"/><circle cx="14.60" cy="29.36" r="0.75" fill="#f8faff" opacity="0.49"/><circle cx="29.18" cy="26.78" r="0.49" fill="#f8faff" opacity="0.33"/><circle cx="24.53" cy="33.27" r="0.99" fill="#f8faff" opacity="0.70"/><circle cx="18.33" cy="27.35" r="0.51" fill="#f8faff" opacity="0.34"/><circle cx="32.79" cy="29.77" r="0.71" fill="#f8faff" opacity="0.47"/><circle cx="16.71" cy="32.20" r="0.87" fill="#f8faff" opacity="0.60"/><circle cx="24.92" cy="27.22" r="0.44" fill="#f8faff" opacity="0.31"/><circle cx="29.45" cy="33.21" r="0.91" fill="#f8faff" opacity="0.63"/><circle cx="16.32" cy="29.74" r="0.64" fill="#f8faff" opacity="0.42"/><circle cx="30.38" cy="29.11" r="0.57" fill="#f8faff" opacity="0.37"/><circle cx="21.35" cy="34.18" r="0.92" fill="#f8faff" opacity="0.64"/><circle cx="21.14" cy="28.51" r="0.48" fill="#f8faff" opacity="0.33"/><circle cx="31.15" cy="32.33" r="0.78" fill="#f8faff" opacity="0.52"/><circle cx="17.01" cy="32.38" r="0.76" fill="#f8faff" opacity="0.51"/><circle cx="26.84" cy="29.24" r="0.49" fill="#f8faff" opacity="0.33"/><circle cx="25.98" cy="34.72" r="0.88" fill="#f8faff" opacity="0.61"/><circle cx="18.91" cy="30.53" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="29.91" cy="31.61" r="0.65" fill="#f8faff" opacity="0.42"/><circle cx="20.14" cy="34.41" r="0.82" fill="#f8faff" opacity="0.55"/><circle cx="23.55" cy="30.28" r="0.50" fill="#f8faff" opacity="0.34"/><circle cx="28.10" cy="34.23" r="0.78" fill="#f8faff" opacity="0.52"/><circle cx="19.17" cy="32.80" r="0.67" fill="#f8faff" opacity="0.44"/><circle cx="27.08" cy="31.73" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="23.64" cy="35.05" r="0.79" fill="#f8faff" opacity="0.53"/><circle cx="21.99" cy="32.18" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="26.81" cy="33.74" r="0.68" fill="#f8faff" opacity="0.44"/><circle cx="22.27" cy="34.20" r="0.70" fill="#f8faff" opacity="0.46"/><circle cx="24.00" cy="33.88" r="0.66" fill="#f8faff" opacity="0.43"/></svg></span><span class="blosl-app-copy"><strong>Blosl AI</strong><small>Preview the Blosl-style chat interface.</small></span><span class="blosl-app-action">View preview</span></button>
+    <a class="blosl-app-tile" href="https://www.google.com/ai" aria-label="Open Google AI Mode"><span class="blosl-app-icon" aria-hidden="true">✦</span><span class="blosl-app-copy"><strong>Google AI Mode</strong><small>Ask questions, explore topics, upload images and files, and continue conversations.</small></span><span class="blosl-app-action">Open AI Mode ↗</span></a>
 
     <div class="section-head"><div><h2>Game library</h2><p>New games are being added.</p></div><button class="text-link" data-page="games">See all games →</button></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
@@ -436,7 +342,7 @@ h1,h2,h3,h4,.brand,.game-card h3,.hero-game-tag strong,.section-head h2{font-fam
     <div class="empty" id="recentEmpty">You haven't opened a game yet.</div>
   </section>
 
-  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>🍋 Lemon Games · <a class="text-link" href="./admin.html">Admin</a> · <button class="text-link" type="button" data-blosl-open>Blosl AI</button></span></footer>
+  <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>🍋 Lemon Games · <a class="text-link" href="./admin.html">Admin</a> · <a class="text-link" href="https://www.google.com/ai">Google AI Mode</a></span></footer>
 </main>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -458,51 +364,6 @@ h1,h2,h3,h4,.brand,.game-card h3,.hero-game-tag strong,.section-head h2{font-fam
   </div>
 </div>
 
-<div class="blosl-demo" id="bloslDemo" hidden role="dialog" aria-modal="true" aria-labelledby="bloslDemoTitle">
- <section class="blosl-demo-workspace" id="bloslDemoWorkspace">
-  <aside class="blosl-demo-sidebar">
-   <div class="blosl-demo-side-brand"><span class="blosl-demo-orb" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="Blosl AI particle sphere" xmlns="http://www.w3.org/2000/svg"><circle cx="24.00" cy="12.93" r="0.85" fill="#f8faff" opacity="0.58"/><circle cx="21.84" cy="13.21" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="25.46" cy="13.16" r="0.77" fill="#f8faff" opacity="0.51"/><circle cx="24.96" cy="13.96" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="20.51" cy="13.61" r="0.77" fill="#f8faff" opacity="0.51"/><circle cx="28.79" cy="13.98" r="0.82" fill="#f8faff" opacity="0.55"/><circle cx="20.36" cy="14.72" r="0.96" fill="#f8faff" opacity="0.67"/><circle cx="23.69" cy="13.96" r="0.67" fill="#f8faff" opacity="0.44"/><circle cx="28.73" cy="15.21" r="0.96" fill="#f8faff" opacity="0.67"/><circle cx="17.61" cy="14.92" r="0.83" fill="#f8faff" opacity="0.56"/><circle cx="28.70" cy="14.69" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="23.07" cy="16.33" r="1.03" fill="#f8faff" opacity="0.74"/><circle cx="20.16" cy="14.94" r="0.66" fill="#f8faff" opacity="0.43"/><circle cx="31.56" cy="16.02" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="16.84" cy="16.60" r="0.94" fill="#f8faff" opacity="0.66"/><circle cx="26.01" cy="15.35" r="0.60" fill="#f8faff" opacity="0.39"/><circle cx="28.10" cy="17.66" r="1.03" fill="#f8faff" opacity="0.75"/><circle cx="16.65" cy="16.27" r="0.73" fill="#f8faff" opacity="0.48"/><circle cx="31.56" cy="16.49" r="0.73" fill="#f8faff" opacity="0.48"/><circle cx="19.44" cy="18.50" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="21.91" cy="16.19" r="0.57" fill="#f8faff" opacity="0.37"/><circle cx="32.40" cy="18.38" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="14.70" cy="18.06" r="0.86" fill="#f8faff" opacity="0.59"/><circle cx="28.91" cy="16.89" r="0.59" fill="#f8faff" opacity="0.38"/><circle cx="25.14" cy="20.14" r="1.08" fill="#f8faff" opacity="0.79"/><circle cx="17.60" cy="17.42" r="0.62" fill="#f8faff" opacity="0.40"/><circle cx="33.66" cy="18.60" r="0.80" fill="#f8faff" opacity="0.53"/><circle cx="15.87" cy="20.23" r="1.00" fill="#f8faff" opacity="0.71"/><circle cx="24.63" cy="17.49" r="0.51" fill="#f8faff" opacity="0.34"/><circle cx="31.21" cy="21.01" r="1.03" fill="#f8faff" opacity="0.74"/><circle cx="14.33" cy="19.17" r="0.75" fill="#f8faff" opacity="0.49"/><circle cx="31.73" cy="18.68" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="20.91" cy="22.34" r="1.08" fill="#f8faff" opacity="0.80"/><circle cx="19.82" cy="18.50" r="0.52" fill="#f8faff" opacity="0.35"/><circle cx="34.47" cy="21.08" r="0.89" fill="#f8faff" opacity="0.61"/><circle cx="13.60" cy="21.47" r="0.91" fill="#f8faff" opacity="0.63"/><circle cx="27.69" cy="18.96" r="0.50" fill="#f8faff" opacity="0.34"/><circle cx="28.03" cy="23.65" r="1.08" fill="#f8faff" opacity="0.79"/><circle cx="15.54" cy="20.08" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="33.95" cy="20.82" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="16.79" cy="24.00" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="22.73" cy="19.66" r="0.46" fill="#f8faff" opacity="0.32"/><circle cx="33.51" cy="23.84" r="0.98" fill="#f8faff" opacity="0.69"/><circle cx="13.09" cy="22.32" r="0.79" fill="#f8faff" opacity="0.53"/><circle cx="30.64" cy="20.70" r="0.54" fill="#f8faff" opacity="0.36"/><circle cx="23.55" cy="25.97" r="1.09" fill="#f8faff" opacity="0.81"/><circle cx="17.85" cy="20.96" r="0.52" fill="#f8faff" opacity="0.35"/><circle cx="35.06" cy="23.34" r="0.80" fill="#f8faff" opacity="0.54"/><circle cx="14.00" cy="25.06" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="25.89" cy="21.03" r="0.44" fill="#f8faff" opacity="0.32"/><circle cx="30.66" cy="26.64" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="14.17" cy="22.98" r="0.66" fill="#f8faff" opacity="0.43"/><circle cx="33.04" cy="22.81" r="0.62" fill="#f8faff" opacity="0.40"/><circle cx="19.03" cy="27.65" r="1.06" fill="#f8faff" opacity="0.77"/><circle cx="20.79" cy="21.97" r="0.45" fill="#f8faff" opacity="0.32"/><circle cx="34.58" cy="26.15" r="0.90" fill="#f8faff" opacity="0.62"/><circle cx="13.03" cy="25.68" r="0.84" fill="#f8faff" opacity="0.56"/><circle cx="28.89" cy="22.69" r="0.47" fill="#f8faff" opacity="0.32"/><circle cx="26.41" cy="29.08" r="1.06" fill="#f8faff" opacity="0.78"/><circle cx="16.36" cy="23.66" r="0.55" fill="#f8faff" opacity="0.36"/><circle cx="34.40" cy="25.29" r="0.71" fill="#f8faff" opacity="0.47"/><circle cx="15.72" cy="28.63" r="0.98" fill="#f8faff" opacity="0.69"/><circle cx="23.93" cy="23.22" r="0.42" fill="#f8faff" opacity="0.31"/><circle cx="32.31" cy="29.00" r="0.97" fill="#f8faff" opacity="0.69"/><circle cx="13.75" cy="26.12" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="31.33" cy="24.73" r="0.54" fill="#f8faff" opacity="0.36"/><circle cx="21.90" cy="30.84" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="19.19" cy="24.51" r="0.47" fill="#f8faff" opacity="0.32"/><circle cx="34.31" cy="28.05" r="0.81" fill="#f8faff" opacity="0.54"/><circle cx="14.26" cy="29.09" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="26.86" cy="24.80" r="0.44" fill="#f8faff" opacity="0.31"/><circle cx="28.62" cy="31.51" r="1.00" fill="#f8faff" opacity="0.72"/><circle cx="15.69" cy="26.61" r="0.59" fill="#f8faff" opacity="0.39"/><circle cx="32.77" cy="27.13" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="18.39" cy="31.81" r="0.97" fill="#f8faff" opacity="0.69"/><circle cx="22.19" cy="25.66" r="0.43" fill="#f8faff" opacity="0.31"/><circle cx="32.56" cy="30.84" r="0.88" fill="#f8faff" opacity="0.60"/><circle cx="14.60" cy="29.36" r="0.75" fill="#f8faff" opacity="0.49"/><circle cx="29.18" cy="26.78" r="0.49" fill="#f8faff" opacity="0.33"/><circle cx="24.53" cy="33.27" r="0.99" fill="#f8faff" opacity="0.70"/><circle cx="18.33" cy="27.35" r="0.51" fill="#f8faff" opacity="0.34"/><circle cx="32.79" cy="29.77" r="0.71" fill="#f8faff" opacity="0.47"/><circle cx="16.71" cy="32.20" r="0.87" fill="#f8faff" opacity="0.60"/><circle cx="24.92" cy="27.22" r="0.44" fill="#f8faff" opacity="0.31"/><circle cx="29.45" cy="33.21" r="0.91" fill="#f8faff" opacity="0.63"/><circle cx="16.32" cy="29.74" r="0.64" fill="#f8faff" opacity="0.42"/><circle cx="30.38" cy="29.11" r="0.57" fill="#f8faff" opacity="0.37"/><circle cx="21.35" cy="34.18" r="0.92" fill="#f8faff" opacity="0.64"/><circle cx="21.14" cy="28.51" r="0.48" fill="#f8faff" opacity="0.33"/><circle cx="31.15" cy="32.33" r="0.78" fill="#f8faff" opacity="0.52"/><circle cx="17.01" cy="32.38" r="0.76" fill="#f8faff" opacity="0.51"/><circle cx="26.84" cy="29.24" r="0.49" fill="#f8faff" opacity="0.33"/><circle cx="25.98" cy="34.72" r="0.88" fill="#f8faff" opacity="0.61"/><circle cx="18.91" cy="30.53" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="29.91" cy="31.61" r="0.65" fill="#f8faff" opacity="0.42"/><circle cx="20.14" cy="34.41" r="0.82" fill="#f8faff" opacity="0.55"/><circle cx="23.55" cy="30.28" r="0.50" fill="#f8faff" opacity="0.34"/><circle cx="28.10" cy="34.23" r="0.78" fill="#f8faff" opacity="0.52"/><circle cx="19.17" cy="32.80" r="0.67" fill="#f8faff" opacity="0.44"/><circle cx="27.08" cy="31.73" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="23.64" cy="35.05" r="0.79" fill="#f8faff" opacity="0.53"/><circle cx="21.99" cy="32.18" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="26.81" cy="33.74" r="0.68" fill="#f8faff" opacity="0.44"/><circle cx="22.27" cy="34.20" r="0.70" fill="#f8faff" opacity="0.46"/><circle cx="24.00" cy="33.88" r="0.66" fill="#f8faff" opacity="0.43"/></svg></span><span class="blosl-demo-brand"><strong>blosl ai</strong><small>Chat preview</small></span></div>
-   <button class="blosl-demo-new" id="bloslDemoNew" type="button">＋ New chat</button>
-   <div class="blosl-demo-history-head"><span>Recent chats</span><button class="blosl-demo-clear" id="bloslDemoClear" type="button">Clear</button></div>
-   <div class="blosl-demo-history" id="bloslDemoHistory"><div class="blosl-demo-history-empty">Your saved chats will appear here.</div></div>
-   <div class="blosl-demo-side-note"><strong>Local demo</strong>Conversations are saved in this browser. Files are only previewed locally and are not uploaded.</div>
-  </aside>
-  <div class="blosl-demo-main">
-   <header class="blosl-demo-topbar">
-    <button class="blosl-demo-iconbtn blosl-demo-history-toggle" id="bloslDemoHistoryToggle" type="button" aria-label="Show chat history">☰</button>
-    <div class="blosl-demo-top-title"><strong id="bloslDemoTitle">New chat</strong><small>Blosl interface preview · local only</small></div>
-    <span class="blosl-demo-badge">DEMO</span>
-    <button class="blosl-demo-iconbtn" id="bloslDemoClose" type="button" aria-label="Close Blosl preview">×</button>
-   </header>
-   <div class="blosl-demo-scroll" id="bloslDemoScroll">
-    <div class="blosl-demo-content">
-     <section class="blosl-demo-welcome" id="bloslDemoWelcome">
-      <div class="blosl-demo-welcome-orb" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="Blosl AI particle sphere" xmlns="http://www.w3.org/2000/svg"><circle cx="24.00" cy="12.93" r="0.85" fill="#f8faff" opacity="0.58"/><circle cx="21.84" cy="13.21" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="25.46" cy="13.16" r="0.77" fill="#f8faff" opacity="0.51"/><circle cx="24.96" cy="13.96" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="20.51" cy="13.61" r="0.77" fill="#f8faff" opacity="0.51"/><circle cx="28.79" cy="13.98" r="0.82" fill="#f8faff" opacity="0.55"/><circle cx="20.36" cy="14.72" r="0.96" fill="#f8faff" opacity="0.67"/><circle cx="23.69" cy="13.96" r="0.67" fill="#f8faff" opacity="0.44"/><circle cx="28.73" cy="15.21" r="0.96" fill="#f8faff" opacity="0.67"/><circle cx="17.61" cy="14.92" r="0.83" fill="#f8faff" opacity="0.56"/><circle cx="28.70" cy="14.69" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="23.07" cy="16.33" r="1.03" fill="#f8faff" opacity="0.74"/><circle cx="20.16" cy="14.94" r="0.66" fill="#f8faff" opacity="0.43"/><circle cx="31.56" cy="16.02" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="16.84" cy="16.60" r="0.94" fill="#f8faff" opacity="0.66"/><circle cx="26.01" cy="15.35" r="0.60" fill="#f8faff" opacity="0.39"/><circle cx="28.10" cy="17.66" r="1.03" fill="#f8faff" opacity="0.75"/><circle cx="16.65" cy="16.27" r="0.73" fill="#f8faff" opacity="0.48"/><circle cx="31.56" cy="16.49" r="0.73" fill="#f8faff" opacity="0.48"/><circle cx="19.44" cy="18.50" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="21.91" cy="16.19" r="0.57" fill="#f8faff" opacity="0.37"/><circle cx="32.40" cy="18.38" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="14.70" cy="18.06" r="0.86" fill="#f8faff" opacity="0.59"/><circle cx="28.91" cy="16.89" r="0.59" fill="#f8faff" opacity="0.38"/><circle cx="25.14" cy="20.14" r="1.08" fill="#f8faff" opacity="0.79"/><circle cx="17.60" cy="17.42" r="0.62" fill="#f8faff" opacity="0.40"/><circle cx="33.66" cy="18.60" r="0.80" fill="#f8faff" opacity="0.53"/><circle cx="15.87" cy="20.23" r="1.00" fill="#f8faff" opacity="0.71"/><circle cx="24.63" cy="17.49" r="0.51" fill="#f8faff" opacity="0.34"/><circle cx="31.21" cy="21.01" r="1.03" fill="#f8faff" opacity="0.74"/><circle cx="14.33" cy="19.17" r="0.75" fill="#f8faff" opacity="0.49"/><circle cx="31.73" cy="18.68" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="20.91" cy="22.34" r="1.08" fill="#f8faff" opacity="0.80"/><circle cx="19.82" cy="18.50" r="0.52" fill="#f8faff" opacity="0.35"/><circle cx="34.47" cy="21.08" r="0.89" fill="#f8faff" opacity="0.61"/><circle cx="13.60" cy="21.47" r="0.91" fill="#f8faff" opacity="0.63"/><circle cx="27.69" cy="18.96" r="0.50" fill="#f8faff" opacity="0.34"/><circle cx="28.03" cy="23.65" r="1.08" fill="#f8faff" opacity="0.79"/><circle cx="15.54" cy="20.08" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="33.95" cy="20.82" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="16.79" cy="24.00" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="22.73" cy="19.66" r="0.46" fill="#f8faff" opacity="0.32"/><circle cx="33.51" cy="23.84" r="0.98" fill="#f8faff" opacity="0.69"/><circle cx="13.09" cy="22.32" r="0.79" fill="#f8faff" opacity="0.53"/><circle cx="30.64" cy="20.70" r="0.54" fill="#f8faff" opacity="0.36"/><circle cx="23.55" cy="25.97" r="1.09" fill="#f8faff" opacity="0.81"/><circle cx="17.85" cy="20.96" r="0.52" fill="#f8faff" opacity="0.35"/><circle cx="35.06" cy="23.34" r="0.80" fill="#f8faff" opacity="0.54"/><circle cx="14.00" cy="25.06" r="0.95" fill="#f8faff" opacity="0.67"/><circle cx="25.89" cy="21.03" r="0.44" fill="#f8faff" opacity="0.32"/><circle cx="30.66" cy="26.64" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="14.17" cy="22.98" r="0.66" fill="#f8faff" opacity="0.43"/><circle cx="33.04" cy="22.81" r="0.62" fill="#f8faff" opacity="0.40"/><circle cx="19.03" cy="27.65" r="1.06" fill="#f8faff" opacity="0.77"/><circle cx="20.79" cy="21.97" r="0.45" fill="#f8faff" opacity="0.32"/><circle cx="34.58" cy="26.15" r="0.90" fill="#f8faff" opacity="0.62"/><circle cx="13.03" cy="25.68" r="0.84" fill="#f8faff" opacity="0.56"/><circle cx="28.89" cy="22.69" r="0.47" fill="#f8faff" opacity="0.32"/><circle cx="26.41" cy="29.08" r="1.06" fill="#f8faff" opacity="0.78"/><circle cx="16.36" cy="23.66" r="0.55" fill="#f8faff" opacity="0.36"/><circle cx="34.40" cy="25.29" r="0.71" fill="#f8faff" opacity="0.47"/><circle cx="15.72" cy="28.63" r="0.98" fill="#f8faff" opacity="0.69"/><circle cx="23.93" cy="23.22" r="0.42" fill="#f8faff" opacity="0.31"/><circle cx="32.31" cy="29.00" r="0.97" fill="#f8faff" opacity="0.69"/><circle cx="13.75" cy="26.12" r="0.71" fill="#f8faff" opacity="0.46"/><circle cx="31.33" cy="24.73" r="0.54" fill="#f8faff" opacity="0.36"/><circle cx="21.90" cy="30.84" r="1.04" fill="#f8faff" opacity="0.75"/><circle cx="19.19" cy="24.51" r="0.47" fill="#f8faff" opacity="0.32"/><circle cx="34.31" cy="28.05" r="0.81" fill="#f8faff" opacity="0.54"/><circle cx="14.26" cy="29.09" r="0.87" fill="#f8faff" opacity="0.59"/><circle cx="26.86" cy="24.80" r="0.44" fill="#f8faff" opacity="0.31"/><circle cx="28.62" cy="31.51" r="1.00" fill="#f8faff" opacity="0.72"/><circle cx="15.69" cy="26.61" r="0.59" fill="#f8faff" opacity="0.39"/><circle cx="32.77" cy="27.13" r="0.63" fill="#f8faff" opacity="0.41"/><circle cx="18.39" cy="31.81" r="0.97" fill="#f8faff" opacity="0.69"/><circle cx="22.19" cy="25.66" r="0.43" fill="#f8faff" opacity="0.31"/><circle cx="32.56" cy="30.84" r="0.88" fill="#f8faff" opacity="0.60"/><circle cx="14.60" cy="29.36" r="0.75" fill="#f8faff" opacity="0.49"/><circle cx="29.18" cy="26.78" r="0.49" fill="#f8faff" opacity="0.33"/><circle cx="24.53" cy="33.27" r="0.99" fill="#f8faff" opacity="0.70"/><circle cx="18.33" cy="27.35" r="0.51" fill="#f8faff" opacity="0.34"/><circle cx="32.79" cy="29.77" r="0.71" fill="#f8faff" opacity="0.47"/><circle cx="16.71" cy="32.20" r="0.87" fill="#f8faff" opacity="0.60"/><circle cx="24.92" cy="27.22" r="0.44" fill="#f8faff" opacity="0.31"/><circle cx="29.45" cy="33.21" r="0.91" fill="#f8faff" opacity="0.63"/><circle cx="16.32" cy="29.74" r="0.64" fill="#f8faff" opacity="0.42"/><circle cx="30.38" cy="29.11" r="0.57" fill="#f8faff" opacity="0.37"/><circle cx="21.35" cy="34.18" r="0.92" fill="#f8faff" opacity="0.64"/><circle cx="21.14" cy="28.51" r="0.48" fill="#f8faff" opacity="0.33"/><circle cx="31.15" cy="32.33" r="0.78" fill="#f8faff" opacity="0.52"/><circle cx="17.01" cy="32.38" r="0.76" fill="#f8faff" opacity="0.51"/><circle cx="26.84" cy="29.24" r="0.49" fill="#f8faff" opacity="0.33"/><circle cx="25.98" cy="34.72" r="0.88" fill="#f8faff" opacity="0.61"/><circle cx="18.91" cy="30.53" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="29.91" cy="31.61" r="0.65" fill="#f8faff" opacity="0.42"/><circle cx="20.14" cy="34.41" r="0.82" fill="#f8faff" opacity="0.55"/><circle cx="23.55" cy="30.28" r="0.50" fill="#f8faff" opacity="0.34"/><circle cx="28.10" cy="34.23" r="0.78" fill="#f8faff" opacity="0.52"/><circle cx="19.17" cy="32.80" r="0.67" fill="#f8faff" opacity="0.44"/><circle cx="27.08" cy="31.73" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="23.64" cy="35.05" r="0.79" fill="#f8faff" opacity="0.53"/><circle cx="21.99" cy="32.18" r="0.58" fill="#f8faff" opacity="0.38"/><circle cx="26.81" cy="33.74" r="0.68" fill="#f8faff" opacity="0.44"/><circle cx="22.27" cy="34.20" r="0.70" fill="#f8faff" opacity="0.46"/><circle cx="24.00" cy="33.88" r="0.66" fill="#f8faff" opacity="0.43"/></svg></div>
-      <div class="eyebrow">A SMALL PREVIEW</div>
-      <h2>What would you like to explore?</h2>
-      <p>A larger look at the Blosl chat experience, with saved conversations and local file previews. This is a visual demo, not the live AI service.</p>
-     </section>
-     <div class="blosl-demo-sample" id="bloslDemoSamples">
-      <button type="button" data-demo-prompt="Explain a science topic">✦ &nbsp; Explain a science topic</button>
-      <button type="button" data-demo-prompt="Help me brainstorm an idea">✧ &nbsp; Help me brainstorm an idea</button>
-     </div>
-     <div class="blosl-demo-messages" id="bloslDemoMessages" aria-live="polite"></div>
-     <div class="blosl-demo-note">Demo mode · No AI is connected · Nothing is sent to a server</div>
-    </div>
-   </div>
-   <div class="blosl-demo-compose-wrap">
-    <div class="blosl-demo-pending" id="bloslDemoPending"></div>
-    <form class="blosl-demo-form" id="bloslDemoForm">
-     <button class="blosl-demo-attach" id="bloslDemoAttach" type="button" aria-label="Attach picture or file" title="Attach picture or file">＋</button>
-     <input id="bloslDemoInput" type="text" maxlength="1000" autocomplete="off" placeholder="Message Blosl…" aria-label="Message Blosl">
-     <button class="blosl-demo-send" type="submit" aria-label="Send message">↑</button>
-     <input class="blosl-demo-hidden-file" id="bloslDemoFileInput" type="file" multiple accept="image/*,.pdf,.txt,.md,.csv,.json,.doc,.docx,.ppt,.pptx,.xls,.xlsx">
-    </form>
-    <div class="blosl-demo-compose-foot"><span>＋ Attach pictures and files</span><span>Saved in this browser only</span></div>
-   </div>
-  </div>
- </section>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./games/assets/game-art.js"></script>
@@ -718,144 +579,6 @@ const first=location.hash.slice(1);if(first&&$("page-"+first))setPageNoHash(firs
 })();
 </script>
 
-<script id="blosl-mini-preview-script">
-(()=>{
- const panel=document.getElementById("bloslDemo");
- if(!panel)return;
- const workspace=document.getElementById("bloslDemoWorkspace");
- const input=document.getElementById("bloslDemoInput");
- const messagesEl=document.getElementById("bloslDemoMessages");
- const samples=document.getElementById("bloslDemoSamples");
- const titleEl=document.getElementById("bloslDemoTitle");
- const historyEl=document.getElementById("bloslDemoHistory");
- const pendingEl=document.getElementById("bloslDemoPending");
- const fileInput=document.getElementById("bloslDemoFileInput");
- const scrollEl=document.getElementById("bloslDemoScroll");
- const STORAGE_KEY="lemon-blosl-demo-history-v1";
- const MAX_CHATS=30,MAX_FILES=4;
- let chats=[],activeId=null,pendingFiles=[],previousFocus=null;
- const objectUrls=new Set();
- const makeId=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(16).slice(2);
- const escapeHtml=value=>String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const formatSize=n=>n<1024?String(n)+" B":n<1024*1024?(n/1024).toFixed(1)+" KB":(n/1024/1024).toFixed(1)+" MB";
- const currentChat=()=>chats.find(c=>c.id===activeId)||null;
- function load(){
-  try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");chats=Array.isArray(saved)?saved.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.messages)).slice(0,MAX_CHATS):[];}
-  catch(_){chats=[];}
- }
- function save(){
-  try{
-   const serial=chats.slice(0,MAX_CHATS).map(c=>({...c,messages:(c.messages||[]).slice(-60).map(m=>({...m,attachments:(m.attachments||[]).map(a=>({name:a.name,size:a.size,type:a.type}))}))}));
-   localStorage.setItem(STORAGE_KEY,JSON.stringify(serial));
-  }catch(_){showNote("Browser storage is full. Older saved chats may need clearing.");}
- }
- function showNote(message){
-  const note=panel.querySelector(".blosl-demo-note");if(note)note.textContent=message;
- }
- function clearPending(){
-  pendingFiles.forEach(f=>{if(f.url){URL.revokeObjectURL(f.url);objectUrls.delete(f.url);}});
-  pendingFiles=[];renderPending();
- }
- function newChat(){
-  clearPending();
-  const chat={id:makeId(),title:"New chat",updatedAt:Date.now(),messages:[]};
-  chats.unshift(chat);chats=chats.slice(0,MAX_CHATS);activeId=chat.id;save();renderAll();workspace.classList.remove("mobile-history-open");input.focus();
- }
- function loadChat(id){
-  if(!chats.some(c=>c.id===id))return;
-  clearPending();activeId=id;renderAll();workspace.classList.remove("mobile-history-open");input.focus();
- }
- function deleteChat(id){
-  const chat=chats.find(c=>c.id===id);if(!chat)return;
-  chats=chats.filter(c=>c.id!==id);
-  if(activeId===id)activeId=chats[0]?.id||null;
-  if(!activeId){const c={id:makeId(),title:"New chat",updatedAt:Date.now(),messages:[]};chats.unshift(c);activeId=c.id;}
-  save();renderAll();
- }
- function renderHistory(){
-  historyEl.innerHTML="";
-  if(!chats.length){historyEl.innerHTML='<div class="blosl-demo-history-empty">Your saved chats will appear here.</div>';return;}
-  chats.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).forEach(chat=>{
-   const row=document.createElement("div");row.className="blosl-demo-history-row"+(chat.id===activeId?" active":"");
-   const open=document.createElement("button");open.type="button";open.className="blosl-demo-history-open";
-   const strong=document.createElement("strong");strong.textContent=chat.title||"New chat";
-   const small=document.createElement("small");small.textContent=new Date(chat.updatedAt||Date.now()).toLocaleString();
-   open.append(strong,small);open.addEventListener("click",()=>loadChat(chat.id));
-   const del=document.createElement("button");del.type="button";del.className="blosl-demo-history-delete";del.textContent="×";del.setAttribute("aria-label","Delete "+(chat.title||"chat"));del.addEventListener("click",()=>deleteChat(chat.id));
-   row.append(open,del);historyEl.append(row);
-  });
- }
- function fileMarkup(file){
-  const icon=file.type&&file.type.startsWith("image/")?"▧":(file.type==="application/pdf"?"PDF":"▤");
-  return '<div class="blosl-demo-file">'+(file.previewUrl?'<img src="'+escapeHtml(file.previewUrl)+'" alt="">':'<span class="blosl-demo-file-icon">'+icon+'</span>')+'<span title="'+escapeHtml(file.name)+'">'+escapeHtml(file.name)+' · '+formatSize(file.size)+'</span></div>';
- }
- function renderMessages(){
-  const chat=currentChat(),items=chat?.messages||[];
-  messagesEl.innerHTML="";
-  items.forEach(message=>{
-   const turn=document.createElement("div");turn.className="blosl-demo-turn "+(message.role==="user"?"user":"assistant");
-   const label=document.createElement("div");label.className="blosl-demo-turn-label";label.textContent=message.role==="user"?"You":"Blosl preview";
-   const bubble=document.createElement("div");bubble.className="blosl-demo-message";bubble.textContent=message.text||"";
-   turn.append(label,bubble);
-   if(message.attachments&&message.attachments.length){const wrap=document.createElement("div");wrap.className="blosl-demo-message-files";message.attachments.forEach(file=>{wrap.insertAdjacentHTML("beforeend",fileMarkup(file));});turn.append(wrap);}
-   messagesEl.append(turn);
-  });
-  const hasMessages=items.length>0;
-  document.getElementById("bloslDemoWelcome").hidden=hasMessages;
-  samples.hidden=hasMessages;
-  scrollEl.scrollTop=scrollEl.scrollHeight;
- }
- function renderPending(){
-  pendingEl.innerHTML="";
-  pendingFiles.forEach((file,index)=>{
-   const item=document.createElement("div");item.className="blosl-demo-pending-item";
-   if(file.url){const img=document.createElement("img");img.src=file.url;img.alt="";item.append(img);}
-   else{const icon=document.createElement("span");icon.className="blosl-demo-file-icon";icon.textContent=file.file.type==="application/pdf"?"PDF":"▤";item.append(icon);}
-   const meta=document.createElement("span");meta.className="blosl-demo-pending-meta";meta.innerHTML="<strong>"+escapeHtml(file.file.name)+"</strong><small>"+formatSize(file.file.size)+"</small>";item.append(meta);
-   const remove=document.createElement("button");remove.type="button";remove.className="blosl-demo-remove";remove.textContent="×";remove.setAttribute("aria-label","Remove "+file.file.name);remove.addEventListener("click",()=>{if(file.url){URL.revokeObjectURL(file.url);objectUrls.delete(file.url);}pendingFiles.splice(index,1);renderPending();});item.append(remove);pendingEl.append(item);
-  });
- }
- function renderAll(){
-  const chat=currentChat();
-  titleEl.textContent=chat?.title||"New chat";
-  renderHistory();renderMessages();renderPending();
- }
- function attachFiles(files){
-  const available=MAX_FILES-pendingFiles.length;
-  if(available<=0){showNote("You can attach up to "+MAX_FILES+" files at once.");return;}
-  Array.from(files).slice(0,available).forEach(file=>{
-   const item={file,url:file.type&&file.type.startsWith("image/")?URL.createObjectURL(file):null};
-   if(item.url)objectUrls.add(item.url);pendingFiles.push(item);
-  });
-  if(files.length>available)showNote("Only "+MAX_FILES+" attachments can be added at once.");
-  renderPending();fileInput.value="";
- }
- function send(){
-  const text=input.value.trim();
-  if(!text&&!pendingFiles.length)return;
-  let chat=currentChat();if(!chat){newChat();chat=currentChat();}
-  const attachments=pendingFiles.map(item=>({name:item.file.name,size:item.file.size,type:item.file.type,previewUrl:item.url||null}));
-  chat.messages.push({id:makeId(),role:"user",text,attachments,createdAt:Date.now()});
-  if(chat.title==="New chat"){const title=text||attachments[0]?.name||"File preview";chat.title=title.length>36?title.slice(0,33)+"…":title;}
-  chat.messages.push({id:makeId(),role:"assistant",text:"This is the Blosl interface demo. Your message and attachment names are shown here, but no AI is connected and nothing is uploaded or processed.",attachments:[],createdAt:Date.now()});
-  chat.updatedAt=Date.now();chats.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));save();
-  pendingFiles=[];input.value="";renderAll();showNote("Demo mode · No AI is connected · Files are not uploaded");scrollEl.scrollTop=scrollEl.scrollHeight;
- }
- function open(){previousFocus=document.activeElement;load();activeId=chats[0]?.id||null;if(!activeId){const chat={id:makeId(),title:"New chat",updatedAt:Date.now(),messages:[]};chats.unshift(chat);activeId=chat.id;save();}renderAll();panel.hidden=false;document.body.style.overflow="hidden";input.focus();}
- function close(){panel.hidden=true;workspace.classList.remove("mobile-history-open");document.body.style.overflow="";if(previousFocus&&previousFocus.focus)previousFocus.focus();}
- document.querySelectorAll("[data-blosl-open]").forEach(button=>button.addEventListener("click",open));
- document.getElementById("bloslDemoClose").addEventListener("click",close);
- panel.addEventListener("click",event=>{if(event.target===panel)close();});
- document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!panel.hidden){if(workspace.classList.contains("mobile-history-open"))workspace.classList.remove("mobile-history-open");else close();}});
- document.getElementById("bloslDemoNew").addEventListener("click",newChat);
- document.getElementById("bloslDemoClear").addEventListener("click",()=>{if(!chats.length)return;if(!window.confirm("Clear all saved Blosl demo chats from this browser?"))return;chats=[];activeId=null;save();newChat();});
- document.getElementById("bloslDemoHistoryToggle").addEventListener("click",()=>workspace.classList.toggle("mobile-history-open"));
- document.getElementById("bloslDemoAttach").addEventListener("click",()=>fileInput.click());
- fileInput.addEventListener("change",()=>attachFiles(fileInput.files||[]));
- document.getElementById("bloslDemoForm").addEventListener("submit",event=>{event.preventDefault();send();});
- samples.querySelectorAll("[data-demo-prompt]").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.demoPrompt;input.focus();}));
- window.addEventListener("beforeunload",()=>objectUrls.forEach(url=>URL.revokeObjectURL(url)));
-})();
-</script>
+
 </body>
 </html>
