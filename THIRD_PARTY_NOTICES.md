@@ -73,8 +73,6 @@ Third-party names, trademarks, and game concepts remain with their respective ow
 
 - **Chess** — adapted from [NullCipherr/Retro-Games-Hub](https://github.com/NullCipherr/Retro-Games-Hub), copyright (c) 2026 NullCipherr, under the MIT License. Google Fonts requests were removed and the game's styles/scripts are hosted locally. See `LICENSES/retro-games-hub-MIT.txt`.
 
-## Current locally hosted versions
+## Embedded gameplay sources
 
-The current 11-game catalogue launches game pages from this repository. Snow Rider 3D, Drive Mad, Subway Surfers, and Monkey Mart are original Lemon Games mini-game implementations with locally drawn artwork and gameplay code. They are fan-made local alternatives, not copies of the official commercial games or their assets. The original game names and trademarks belong to their respective owners.
-
-Legacy third-party iframe launcher pages were removed from the repository and are not part of the current catalogue.
+These catalog entries load gameplay from third-party hosts inside minimal Lemon Games launcher pages: Snow Rider 3D (GameDistribution), Crazy Cattle 3D (crazycattle3d.io), Retro Bowl (retrobowl.me), Ragdoll Hit (freetoplayz.github.io), Monkey Mart (ubggo.github.io), Level Devil (GameDistribution), Hills of Steel (kdata1.com), Geometry Dash Spam (geometrydashlitepc.io), Geometry Dash World (geometrydashworld.net), Drive Mad (drivemad.me), Subway Surfers (subwaysurf.io), and Temple Run 2 (archive777.com). The game content, trademarks, and any applicable terms remain with their respective providers. Lemon Games hosts only the minimal launcher pages for these entries.

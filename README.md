@@ -10,43 +10,50 @@ The `main` branch publishes through GitHub Pages.
 
 ## Current catalog
 
-The website currently features **11 games**, all launched from local files inside the Lemon Games site:
+The catalog now has 64 games: 52 locally hosted browser games and 12 embedded titles. The 12 embedded titles use minimal local launcher pages under `games/`; the gameplay itself is served by the provider inside the Lemon Games player, not by copying the provider's game-site page.
 
-- Snow Rider 3D
-- Drive Mad
-- Subway Surfers
-- Monkey Mart
-- Air Hockey
-- Bowling
-- Mini Golf
-- Chess
-- Rabbit Run
-- Box Runner
-- Penalty Kick
+The collection includes arcade, puzzle, sports, board, clicker, runner, and strategy games. The source and license credits are documented in `THIRD_PARTY_NOTICES.md`.
 
-The first four are self-contained local arcade games built for this collection. Their gameplay pages do not embed an outside game portal. The remaining games are self-hosted HTML/CSS/JavaScript projects with their supporting files stored in this repository.
+## Add a self-hosted game without downloading it
+
+1. Find a GitHub project whose license allows redistribution. Keep the required license and attribution.
+2. Open its `index.html` on GitHub and click **Raw**.
+3. Copy the source from the browser.
+4. In this repository, click **Add file → Create new file**.
+5. Enter `games/game-name/index.html`, paste the source, and commit.
+6. Repeat for every required CSS, JavaScript, image, audio, font, or other asset file, preserving each file's relative folder path.
+7. Open this repository's root `index.html`, find `const games = [`, and add the game to the array.
+8. Set the catalog `id` to `game-name` and `url` to `./games/game-name/`. Add a matching cover path under `./covers/`.
+9. Wait for the site to publish, then test the game.
+
+The `games/README.md` file is a quick reminder of these steps.
+
+## Catalog entry format
+
+```js
+{
+  id: "game-name",
+  name: "Game Name",
+  category: "Arcade",
+  emoji: "🎮",
+  description: "A short description of the game.",
+  image: "./covers/game-name.svg",
+  url: "./games/game-name/"
+}
+```
+
+Prefer self-hosted game files. Do not add external game-portal redirects to the catalog.
+
+The `id`, directory name, cover file, and local URL must match for self-hosted games. Separate each entry with a comma.
 
 ## Website features
 
 - Search and sorting
 - Favorites and recently played games saved on the device
 - Responsive desktop and mobile layout
-- A custom thumbnail for every game
-- Local game pages launched in the Lemon Games player
+- Local game files and cover art
 - Web app manifest and service-worker caching
-
-## Adding a game
-
-1. Check that the game project's license permits reuse and redistribution.
-2. Keep required source credits and license notices.
-3. Put the complete HTML game and every required asset in its own folder under `games/`.
-4. Add a catalogue entry to the `games` array in the root `index.html`.
-5. Use a local relative URL such as `./games/game-name/`.
-6. Add a matching cover illustration in `makeGameCover()`.
-7. Test the game page and all of its local dependencies before adding it to the catalogue.
-
-Do not add external game-portal redirects or third-party game iframes to the catalogue.
 
 ## Credits and licenses
 
-The site and original local game pages are maintained in this repository. Existing third-party game source, artwork, and bundled libraries retain their own notices in `THIRD_PARTY_NOTICES.md`. Names and trademarks remain with their respective owners.
+The site and its original cover art are maintained in this repository under the project license. New game source, artwork, and bundled libraries must retain their own licenses and attribution notices. Names and trademarks remain with their respective owners.
