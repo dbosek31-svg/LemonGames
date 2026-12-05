@@ -8,6 +8,9 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <meta name="description" content="Play free browser games hosted directly on Lemon Games. Discover arcade, puzzle, sports, and runner games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Lemon Games 🍋 — Play Free Browser Games</title>
 <style>
 
@@ -140,9 +143,9 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
   --bg:#070707;--panel:#0d0d0d;--panel2:#141414;--line:#242424;
   --text:#f5f5f2;--muted:#888985;--lemon:#f5d547;--lemon2:#ffea95;
   --mint:#f5d547;--blue:#f5d547;--shadow:0 28px 80px rgba(0,0,0,.34);
-  --display:"Space Grotesk","DM Sans",system-ui,sans-serif;
+  --display:"Space Grotesk","Manrope",system-ui,sans-serif;
 }
-body{background:#070707;color:var(--text);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,sans-serif}
+body{background:#070707;color:var(--text);font-family:"Manrope",Inter,ui-sans-serif,system-ui,sans-serif}
 .topbar{position:fixed;inset:0 0 0 auto;width:88px;z-index:80;background:rgba(7,7,9,.96);border-left:1px solid #242424;border-bottom:0;backdrop-filter:blur(14px)}
 .nav{width:88px;height:100%;max-width:none;min-height:0;margin:0;padding:20px 12px 24px;display:flex;flex-direction:column;align-items:center;gap:20px}
 .brand{width:48px;height:48px;display:grid;place-items:center;gap:0;font-size:0;letter-spacing:0}
@@ -280,7 +283,7 @@ main{width:calc(100% - 88px);max-width:none;margin:0;padding:28px clamp(20px,3vw
         </div>
       </div>
       <button class="hero-visual" data-play="snow-rider-3d" type="button" aria-label="Play Snow Rider 3D">
-        <div class="hero-image-shell"><img src="./games/snow-rider-3d/cover.svg" alt="Snow Rider 3D game artwork"></div>
+        <div class="hero-image-shell"><img src="./games/assets/covers/snow-rider.svg" alt="Snow Rider 3D game artwork"></div>
         <div class="hero-game-tag"><strong>Snow Rider 3D</strong><span>PLAY FEATURED →</span></div>
       </button>
     </div>
@@ -326,6 +329,7 @@ main{width:calc(100% - 88px);max-width:none;margin:0;padding:28px clamp(20px,3vw
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./games/assets/game-art.js"></script>
 <script>
 (()=>{
 "use strict";
@@ -336,7 +340,7 @@ const games = [
     "category": "Runner",
     "emoji": "🏃",
     "description": "Run through ancient paths, leap over obstacles, and collect treasure.",
-    "image": "",
+    "image": "./games/assets/covers/temple-run.svg",
     "url": "./games/temple-run-2/",
     "embedded": true,
     "hosted": false
@@ -347,7 +351,7 @@ const games = [
     "category": "Runner",
     "emoji": "❄️",
     "description": "Ride down snowy slopes, dodge obstacles, and collect gifts.",
-    "image": "",
+    "image": "./games/assets/covers/snow-rider.svg",
     "url": "./games/snow-rider-3d/",
     "embedded": true,
     "hosted": false
@@ -358,8 +362,19 @@ const games = [
     "category": "Sports",
     "emoji": "🏈",
     "description": "Build a football team, manage the roster, and lead your team to wins.",
-    "image": "",
+    "image": "./games/assets/covers/retro-bowl.svg",
     "url": "./games/retro-bowl/",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "crazy-cattle",
+    "name": "Crazy Cattle 3D",
+    "category": "Arcade",
+    "emoji": "🐑",
+    "description": "Play a chaotic sheep battle game inside the Lemon Games player.",
+    "image": "./games/assets/covers/crazy-cattle.svg",
+    "url": "https://html-classic.itch.zone/html/13500947/index.html",
     "embedded": true,
     "hosted": false
   },
@@ -371,7 +386,8 @@ const games = [
     "description": "Land your spacecraft gently on the marked landing pads.",
     "image": "",
     "url": "./games/lunar-lander/",
-    "hosted": true
+    "hosted": true,
+    "artId": 17
   },
   {
     "id": "typing-racer",
@@ -381,7 +397,8 @@ const games = [
     "description": "Race by typing each phrase accurately and keeping your pace.",
     "image": "",
     "url": "./games/typing-racer/",
-    "hosted": true
+    "hosted": true,
+    "artId": 27
   },
   {
     "id": "fishing-frenzy",
@@ -391,7 +408,8 @@ const games = [
     "description": "Cast your line, reel in fish, and beat your best catch.",
     "image": "",
     "url": "./games/fishing-frenzy/",
-    "hosted": true
+    "hosted": true,
+    "artId": 44
   },
   {
     "id": "dance-arrows",
@@ -401,7 +419,8 @@ const games = [
     "description": "Match the arrows to the beat and build a long streak.",
     "image": "",
     "url": "./games/dance-arrows/",
-    "hosted": true
+    "hosted": true,
+    "artId": 59
   },
   {
     "id": "flags-quiz",
@@ -411,7 +430,8 @@ const games = [
     "description": "Identify countries from their flags in a fast quiz.",
     "image": "",
     "url": "./games/flags-quiz/",
-    "hosted": true
+    "hosted": true,
+    "artId": 62
   },
   {
     "id": "color-flood",
@@ -421,7 +441,8 @@ const games = [
     "description": "Flood the board with one color in as few moves as possible.",
     "image": "",
     "url": "./games/color-flood/",
-    "hosted": true
+    "hosted": true,
+    "artId": 65
   },
   {
     "id": "pixel-painter",
@@ -431,7 +452,8 @@ const games = [
     "description": "Create pixel-art drawings on a simple digital canvas.",
     "image": "",
     "url": "./games/pixel-painter/",
-    "hosted": true
+    "hosted": true,
+    "artId": 68
   },
   {
     "id": "etch-a-sketch",
@@ -441,7 +463,8 @@ const games = [
     "description": "Draw patterns with two controls and start a fresh canvas anytime.",
     "image": "",
     "url": "./games/etch-a-sketch/",
-    "hosted": true
+    "hosted": true,
+    "artId": 69
   },
   {
     "id": "neon-pinball",
@@ -451,7 +474,8 @@ const games = [
     "description": "Keep the ball in play and rack up points on a glowing table.",
     "image": "",
     "url": "./games/neon-pinball/",
-    "hosted": true
+    "hosted": true,
+    "artId": 72
   },
   {
     "id": "train-switcher",
@@ -461,7 +485,8 @@ const games = [
     "description": "Switch tracks to guide each train to its destination.",
     "image": "",
     "url": "./games/train-switcher/",
-    "hosted": true
+    "hosted": true,
+    "artId": 75
   },
   {
     "id": "tangram-puzzle",
@@ -471,7 +496,8 @@ const games = [
     "description": "Fit geometric pieces together to recreate each shape.",
     "image": "",
     "url": "./games/tangram-puzzle/",
-    "hosted": true
+    "hosted": true,
+    "artId": 79
   },
   {
     "id": "jigsaw-lite",
@@ -481,7 +507,8 @@ const games = [
     "description": "Put the pieces together to complete the picture.",
     "image": "",
     "url": "./games/jigsaw-lite/",
-    "hosted": true
+    "hosted": true,
+    "artId": 80
   },
   {
     "id": "shadow-guess",
@@ -491,7 +518,8 @@ const games = [
     "description": "Guess the object from its silhouette before time runs out.",
     "image": "",
     "url": "./games/shadow-guess/",
-    "hosted": true
+    "hosted": true,
+    "artId": 83
   },
   {
     "id": "symbol-match",
@@ -501,7 +529,8 @@ const games = [
     "description": "Match symbols in a quick visual memory challenge.",
     "image": "",
     "url": "./games/symbol-match/",
-    "hosted": true
+    "hosted": true,
+    "artId": 84
   },
   {
     "id": "ice-breaker",
@@ -511,7 +540,8 @@ const games = [
     "description": "Clear the icy puzzle stages and find the route through.",
     "image": "",
     "url": "./games/ice-breaker/",
-    "hosted": true
+    "hosted": true,
+    "artId": 90
   }
 ];
 function makeGameCover(g){
@@ -531,7 +561,12 @@ function makeGameCover(g){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a2a38"/><stop offset="1" stop-color="#090e15"/></linearGradient><radialGradient id="glow"><stop stop-color="'+accent+'" stop-opacity=".28"/><stop offset="1" stop-color="'+accent+'" stop-opacity="0"/></radialGradient></defs><rect width="800" height="460" rx="24" fill="url(#bg)"/><circle cx="480" cy="210" r="270" fill="url(#glow)"/><g opacity=".12" stroke="#fff" stroke-width="2"><path d="M0 100H800M0 200H800M0 300H800M0 400H800M100 0V460M200 0V460M300 0V460M400 0V460M500 0V460M600 0V460M700 0V460"/></g><g>'+motif+'</g><text x="650" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="104">'+safe(g.emoji||"🎮")+'</text><rect x="24" y="24" width="752" height="412" rx="18" fill="none" stroke="'+accent+'" stroke-opacity=".6" stroke-width="3"/><text x="42" y="54" fill="'+accent+'" font-family="Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="4">'+safe(g.category.toUpperCase())+'</text><text x="42" y="395" fill="#fff" font-family="Arial,sans-serif" font-size="'+(g.name.length>22?30:39)+'" font-weight="900">'+safe(g.name)+'</text><rect x="43" y="410" width="92" height="6" rx="3" fill="'+accent+'"/></svg>';
  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 }
-games.forEach(g=>{if(!g.image)g.image=makeGameCover(g)});
+games.forEach(g=>{
+ if(!g.image && g.artId && typeof window.makeGameCover==="function"){
+  g.image=window.makeGameCover({id:g.artId});
+ }
+ if(!g.image)g.image=makeGameCover(g);
+});
 
 const $=id=>document.getElementById(id);
 let activeGame=null,toastTimer=null,loadTimer=null;

@@ -62,7 +62,7 @@ button.secondary{border:1px solid #3c3c3c;background:#1b1b1b;color:var(--text)}b
 <script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id),DB="lemon-games-admin",STORE="games",PRESENCE="lemon-games-presence-v1";
-const BUILTIN=[["Temple Run 2","Runner"],["Snow Rider 3D","Runner"],["Retro Bowl","Sports"],["Lunar Lander","Arcade"],["Typing Racer","Skill"],["Fishing Frenzy","Casual"],["Dance Arrows","Rhythm"],["Flags Quiz","Quiz"],["Color Flood","Puzzle"],["Pixel Painter","Creative"],["Etch A Sketch","Creative"],["Neon Pinball","Arcade"],["Train Switcher","Puzzle"],["Tangram Puzzle","Puzzle"],["Jigsaw Lite","Puzzle"],["Shadow Guess","Puzzle"],["Symbol Match","Puzzle"],["Ice Breaker","Arcade"]];
+const BUILTIN=[["Temple Run 2","Runner"],["Snow Rider 3D","Runner"],["Retro Bowl","Sports"],["Crazy Cattle 3D","Arcade"],["Lunar Lander","Arcade"],["Typing Racer","Skill"],["Fishing Frenzy","Casual"],["Dance Arrows","Rhythm"],["Flags Quiz","Quiz"],["Color Flood","Puzzle"],["Pixel Painter","Creative"],["Etch A Sketch","Creative"],["Neon Pinball","Arcade"],["Train Switcher","Puzzle"],["Tangram Puzzle","Puzzle"],["Jigsaw Lite","Puzzle"],["Shadow Guess","Puzzle"],["Symbol Match","Puzzle"],["Ice Breaker","Arcade"]];
 let dbPromise=null,previewUrl="";
 function status(id,msg,kind){const el=$(id);el.textContent=msg;el.className="status"+(kind?" "+kind:"");}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
