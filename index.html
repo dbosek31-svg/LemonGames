@@ -421,7 +421,7 @@ function setPageNoHash(name){
 function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function card(g){
  const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image),category=escapeHtml(g.category),description=escapeHtml(g.description);
- const sourceLabel=g.custom?"LOCAL UPLOAD":(g.hosted===false?"EMBEDDED IN PLAYER":"HOSTED HERE");
+ const sourceLabel=g.custom?"HOSTED HERE":(g.hosted===false?"EMBEDDED IN PLAYER":"HOSTED HERE");
  return '<article class="game-card">'+
   '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+name+'</h3><span class="pill">'+category+'</span></div>'+
