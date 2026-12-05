@@ -261,7 +261,7 @@ main{width:calc(100% - 88px);max-width:none;margin:0;padding:28px clamp(20px,3vw
       <a class="nav-tab blosl-link" href="https://blosl-ai.pages.dev" title="Blosl AI" aria-label="Blosl AI">Blosl AI</a>
       <a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin">Admin</a>
     </div>
-    <div class="nav-right"><span class="hello-name" id="helloName" aria-live="polite"></span>
+    <div class="nav-right">
       <label class="searchbox" aria-label="Search games"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games…" autocomplete="off"></label>
       <button class="nav-icon" id="randomGame" type="button" aria-label="Pick a random game" title="Random game">🎲</button>
     </div>
@@ -306,8 +306,6 @@ main{width:calc(100% - 88px);max-width:none;margin:0;padding:28px clamp(20px,3vw
   <footer class="footer"><span><strong>🍋 Lemon Games</strong> · your games, one place.</span><span>🍋 Lemon Games · <a class="text-link" href="./admin.html">Admin</a> · <a class="text-link" href="https://blosl-ai.pages.dev">Blosl AI</a></span></footer>
 </main>
 
-<div class="welcome-gate" id="nameGate" hidden>
-<form class="welcome-card" id="nameForm"><div class="welcome-lemon">🍋</div><p class="eyebrow">Welcome to the arcade</p><h2>What should we call you?</h2><p class="welcome-copy">Enter your name or nickname once. Lemon Games remembers it on this device.</p><label for="playerNameInput">Your name</label><input id="playerNameInput" name="playerName" type="text" minlength="1" maxlength="24" autocomplete="nickname" placeholder="Enter a name" required><button class="btn-primary" type="submit">Enter Lemon Games →</button><small>Your name stays in this browser. We do not ask for your street address.</small></form></div>
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
   <div class="player-panel">
     <header class="player-head">
@@ -358,14 +356,6 @@ let recent=[];
 try{const x=JSON.parse(localStorage.getItem("lemon-recent-v3")||"[]");recent=Array.isArray(x)?x:[]}catch(_){}
 const frame=$("gameFrame"),player=$("player"),loading=$("loading");
 
-const PLAYER_NAME_KEY="lemon-player-name-v1";
-let playerName="";try{playerName=localStorage.getItem(PLAYER_NAME_KEY)||""}catch(_){}
-function updateNameBadge(){const badge=$("helloName");if(badge)badge.textContent=playerName?"Hi, "+playerName:""}
-function touchLocalPresence(){if(!playerName)return;try{localStorage.setItem("lemon-local-presence-v1",JSON.stringify({name:playerName,lastSeen:Date.now(),visibility:document.visibilityState}))}catch(_){}}
-function savePlayerName(value){playerName=String(value||"").trim().replace(/\s+/g," ").slice(0,24);if(!playerName)return false;try{localStorage.setItem(PLAYER_NAME_KEY,playerName)}catch(_){toast("This browser could not save your name.");return false}updateNameBadge();touchLocalPresence();$("nameGate").hidden=true;return true}
-updateNameBadge();if(!playerName){$("nameGate").hidden=false;setTimeout(()=>$("playerNameInput").focus(),60)}else touchLocalPresence();
-$("nameForm").addEventListener("submit",e=>{e.preventDefault();if(savePlayerName($("playerNameInput").value))toast("Welcome to Lemon Games, "+playerName+"!")});
-window.addEventListener("focus",touchLocalPresence);document.addEventListener("visibilitychange",touchLocalPresence);setInterval(touchLocalPresence,15000);
 function store(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
 function setPage(name){
