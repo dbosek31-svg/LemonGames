@@ -252,6 +252,14 @@ main{width:calc(100% - 88px);max-width:none;margin:0;padding:28px clamp(20px,3vw
 @media(max-width:800px){main{width:100%;max-width:none;padding:18px 14px 100px}.hero{grid-template-columns:1fr;gap:20px}.hero-visual{width:min(100%,560px);justify-self:center;margin-top:0}.hello-name{max-width:70px}}
 @media(min-width:801px) and (max-width:1100px){.hero{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr)}}
 </style>
+<style id="blosl-app-tile">
+.blosl-app-tile{display:flex;align-items:center;gap:14px;max-width:580px;padding:15px 17px;border:1px solid #f7dc5b55;border-radius:18px;background:linear-gradient(120deg,#f7dc5b12,#1b2938 70%);color:var(--text);transition:transform .16s,border-color .16s,box-shadow .16s}
+.blosl-app-tile:hover{transform:translateY(-2px);border-color:var(--lemon);box-shadow:0 12px 28px #0004}
+.blosl-app-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:15px;background:#f7dc5b20;color:var(--lemon);font-size:28px}
+.blosl-app-copy{display:grid;gap:4px;min-width:0}.blosl-app-copy strong{font-size:13px}.blosl-app-copy small{font-size:10px;color:var(--muted);line-height:1.5}
+.blosl-app-action{margin-left:auto;white-space:nowrap;color:var(--lemon);font-size:10px;font-weight:950}
+@media(max-width:520px){.blosl-app-tile{align-items:flex-start}.blosl-app-action{font-size:9px}.blosl-app-copy small{max-width:210px}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -261,7 +269,7 @@ main{width:calc(100% - 88px);max-width:none;margin:0;padding:28px clamp(20px,3vw
       <button class="nav-tab active" data-page="home" type="button" title="Home" aria-label="Home">Home</button>
       <button class="nav-tab" data-page="games" type="button" title="Games" aria-label="Games">Games</button>
       <button class="nav-tab" data-page="recent" type="button" title="Recent" aria-label="Recent">Recent</button>
-      <a class="nav-tab blosl-link" href="https://blosl-ai.pages.dev" title="Blosl AI" aria-label="Blosl AI">Blosl AI</a>
+      <a class="nav-tab blosl-link" href="https://blosl-ai.pages.dev/" target="_blank" rel="noopener noreferrer" title="Open Blosl AI in a new tab" aria-label="Blosl AI">Blosl AI ↗</a>
       <a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin">Admin</a>
     </div>
     <div class="nav-right">
@@ -287,6 +295,9 @@ main{width:calc(100% - 88px);max-width:none;margin:0;padding:28px clamp(20px,3vw
         <div class="hero-game-tag"><strong>Snow Rider 3D</strong><span>PLAY FEATURED →</span></div>
       </button>
     </div>
+
+    <div class="section-head app-section-head"><div><h2>Apps &amp; tools</h2><p>Useful tools alongside your games.</p></div></div>
+    <a class="blosl-app-tile" href="https://blosl-ai.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Blosl AI in a new tab"><span class="blosl-app-icon" aria-hidden="true">✳</span><span class="blosl-app-copy"><strong>Blosl AI</strong><small>Ask questions, explore ideas, and work with files.</small></span><span class="blosl-app-action">Open app ↗</span></a>
 
     <div class="section-head"><div><h2>Game library</h2><p>New games are being added.</p></div><button class="text-link" data-page="games">See all games →</button></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
