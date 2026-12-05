@@ -18,14 +18,11 @@ button{border:0;border-radius:10px;padding:11px 16px;background:var(--lemon);col
 button.secondary{border:1px solid #444;background:#202020;color:var(--text)}button.danger{border:1px solid #60362f;background:#291714;color:#ffb4a9}
 button:disabled{opacity:.5;cursor:not-allowed}.note{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 0}
 .error{color:#ff9a8e}.good{color:#a6e4b9}.warn{color:#f5d547}#dashboard{display:none}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:#0e0e0e}
-.stat strong{display:block;font-size:20px;color:var(--lemon);margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}
 .game-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .thumb{width:76px;height:52px;object-fit:cover;border-radius:7px;background:#222;flex:none}
 .game-info{min-width:0;flex:1}.game-info strong{display:block}.game-info small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
-.presence{border:1px solid #4f4a27;background:#171507;border-radius:10px;padding:13px;line-height:1.6}.presence strong{color:var(--lemon)}
 footer{padding:18px 0;color:var(--muted);font-size:11px}
-@media(max-width:650px){header{padding:0 14px}.grid,.stats{grid-template-columns:1fr}main{margin-top:25px}.game-row{align-items:flex-start}.thumb{width:65px;height:48px}}
+@media(max-width:650px){header{padding:0 14px}.grid{grid-template-columns:1fr}main{margin-top:25px}.game-row{align-items:flex-start}.thumb{width:65px;height:48px}}
 </style>
 </head>
 <body>
@@ -39,31 +36,15 @@ footer{padding:18px 0;color:var(--muted);font-size:11px}
 </form>
 </div>
 <div id="dashboard">
-<h1>Admin dashboard</h1><p class="sub">Manage games saved on this device.</p>
-<div class="stats"><div class="stat"><strong id="localCount">0</strong><span>Custom games saved on this device</span></div><div class="stat"><strong id="visitorName">Not set</strong><span>Saved visitor name on this device</span></div></div>
+<h1>Admin dashboard</h1><p class="sub">Manage the public Lemon Games website.</p>
 <section class="panel">
-<h2>Visitor profile</h2><div class="presence"><strong id="presenceState">LOCAL DEVICE PROFILE</strong><br><span id="presenceNote">No saved visitor name yet.</span></div>
-<p class="note">Names are saved in this browser only. GitHub Pages cannot show a real global online/offline list or the names of visitors on other devices without a shared backend. This dashboard does not fake online counts.</p>
+<h2>Online visitors and chat</h2>
+<p class="note">Global online status and chat will use the shared Lemon Games backend. No device-only visitor names or fake online counts are shown here.</p>
 </section>
-<section class="panel"><h2>Add a game</h2>
-<form id="addForm">
-<div class="grid">
-<div class="field"><label for="gameName">Game name</label><input id="gameName" maxlength="70" required placeholder="Example: Sky Runner"></div>
-<div class="field"><label for="gameCategory">Category</label><select id="gameCategory"><option>Runner</option><option>Driving</option><option>Platformer</option><option>Arcade</option><option>Sports</option><option>Adventure</option><option>Simulation</option><option>Strategy</option></select></div>
-</div>
-<div class="field"><label for="gameDescription">Description</label><textarea id="gameDescription" maxlength="180" placeholder="Describe the game"></textarea></div>
-<div class="grid">
-<div class="field"><label for="gameFile">Self-contained HTML game</label><input id="gameFile" type="file" accept=".html,text/html" required></div>
-<div class="field"><label for="gameThumbnail">Thumbnail image</label><input id="gameThumbnail" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div>
-</div>
-<button id="addButton" type="submit">Add game to this device</button>
-<p id="formMessage" class="note" role="status">HTML uploads must be a single file: no external game websites, remote scripts, popups, page redirects, or separate asset paths.</p>
-</form>
-</section>
-<section class="panel"><h2>Custom games on this device</h2><div id="gamesList"><p class="note">Loading games…</p></div></section>
-<section class="panel"><h2>Publishing and security</h2>
-<p class="note">Custom games and thumbnails are stored in this browser's IndexedDB. The homepage can display them again in this same browser, but they are not committed to GitHub and other visitors cannot see them. To publish a game to everyone, commit its HTML/assets and catalog entry to this repository.</p>
-<p class="note warn">The requested password 12345 is a front-end gate, not secure authentication. Anyone can inspect a static page's source. Do not use it to protect private information.</p>
+<section class="panel">
+<h2>Publish a game to the website</h2>
+<p class="note">Global publishing is not connected yet. Once the shared backend is connected, games added here will be stored online and appear for every visitor, not just this browser.</p>
+<p class="note warn">The admin page password is only a page gate until server-side authentication is connected. Do not treat it as secure protection yet.</p>
 </section>
 <button id="logout" class="secondary" type="button">Log out</button>
 </div>
@@ -71,49 +52,11 @@ footer{padding:18px 0;color:var(--muted);font-size:11px}
 </main>
 <script>
 (()=>{"use strict";
-const DB_NAME="lemon-games-admin",DB_VERSION=1,STORE="games";const $=id=>document.getElementById(id);
-function openDB(){return new Promise((resolve,reject)=>{
- if(!("indexedDB" in window)){reject(new Error("IndexedDB is unavailable in this browser."));return;}
- const request=indexedDB.open(DB_NAME,DB_VERSION);
- request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:"id"});};
- request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error("Could not open game storage."));
-});}
-async function listGames(){const db=await openDB();return new Promise((resolve,reject)=>{const req=db.transaction(STORE,"readonly").objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});}
-async function saveGame(game){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(game);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error("Could not save the game."));});}
-async function deleteGame(id){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error("Could not remove the game."));});}
-function slug(s){return s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"game";}
-function dataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(new Error("Could not read thumbnail."));r.readAsDataURL(file);});}
-function safeText(s){const el=document.createElement("span");el.textContent=String(s||"");return el.innerHTML;}
-function validateGameHTML(html){
- if(html.length>1500000)throw new Error("HTML must be 1.5 MB or smaller.");
- if(!/<html[\s>]/i.test(html))throw new Error("Choose a complete HTML page.");
- if(/<iframe\b|<base\b|window\.open\s*\(|target\s*=\s*["']_blank|(?:window\.)?(?:parent|top)\.location|location\.(?:href|assign|replace)\s*=/i.test(html))throw new Error("This game contains an external frame, popup, or page-navigation action.");
- if(/<(?:script|link|img|audio|video|source)\b[^>]+(?:src|href)\s*=\s*["'](?:https?:|\/\/)/i.test(html))throw new Error("Remote game assets are not allowed. Use a self-contained HTML file.");
- if(/<(?:script|link|img|audio|video|source)\b[^>]+(?:src|href)\s*=\s*["'](?!data:|blob:|#)[^"']+/i.test(html))throw new Error("This uploader accepts single-file HTML. Separate assets must be committed to GitHub.");
- if(/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/i.test(html))throw new Error("Network-loaded games are not accepted in local uploads.");
-}
-function render(records){
- $("localCount").textContent=records.length;
- const list=$("gamesList");
- if(!records.length){list.innerHTML='<p class="note">No custom games added on this device yet.</p>';return;}
- list.innerHTML=records.map(g=>'<div class="game-row">'+(g.thumbnail?'<img class="thumb" src="'+g.thumbnail+'" alt="">':'<div class="thumb"></div>')+
- '<div class="game-info"><strong>'+safeText(g.name)+'</strong><small>'+safeText(g.category)+' · This device only</small></div>'+
- '<button class="danger" type="button" data-delete="'+safeText(g.id)+'">Remove</button></div>').join("");
- list.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",async()=>{
-  if(!confirm("Remove this game from this device?"))return;
-  try{await deleteGame(button.dataset.delete);await refresh();$("formMessage").textContent="Game removed from this device.";}catch(e){$("formMessage").textContent=e.message;}
- }));
-}
-async function refresh(){try{render(await listGames());}catch(e){$("gamesList").textContent=e.message;}}
+const $=id=>document.getElementById(id);
 function showDashboard(){
- $("login").style.display="none";$("dashboard").style.display="block";sessionStorage.setItem("lemon-admin-session","open");
- let name="";try{name=localStorage.getItem("lemon-player-name-v1")||""}catch(_){}
- $("visitorName").textContent=name||"Not set";
- $("presenceNote").textContent=name?name+" is the saved profile on this browser.":"No saved visitor name yet. The homepage will ask for one.";
- let presence=null;try{presence=JSON.parse(localStorage.getItem("lemon-local-presence-v1")||"null")}catch(_){}
- const recent=Number(presence?.lastSeen||0),fresh=recent>0&&Date.now()-recent<60000;
- $("presenceState").textContent=fresh?"THIS DEVICE ACTIVE RECENTLY":"LOCAL PROFILE ONLY";
- refresh();
+ $("login").style.display="none";
+ $("dashboard").style.display="block";
+ sessionStorage.setItem("lemon-admin-session","open");
 }
 $("loginForm").addEventListener("submit",e=>{
  e.preventDefault();
@@ -121,19 +64,6 @@ $("loginForm").addEventListener("submit",e=>{
  else{$("loginMessage").textContent="Incorrect password.";$("loginMessage").className="note error";$("password").value="";}
 });
 $("logout").addEventListener("click",()=>{sessionStorage.removeItem("lemon-admin-session");location.reload();});
-$("addForm").addEventListener("submit",async e=>{
- e.preventDefault();const button=$("addButton"),message=$("formMessage");button.disabled=true;message.className="note";message.textContent="Checking and saving HTML…";
- try{
-  const name=$("gameName").value.trim(),category=$("gameCategory").value,description=$("gameDescription").value.trim(),file=$("gameFile").files[0],thumb=$("gameThumbnail").files[0];
-  if(!file)throw new Error("Choose a game HTML file.");if(file.size>1500000)throw new Error("HTML must be 1.5 MB or smaller.");if(thumb&&thumb.size>400000)throw new Error("Thumbnail must be 400 KB or smaller.");
-  const html=await file.text();validateGameHTML(html);
-  const records=await listGames(),base="local-"+slug(name);let id=base,suffix=2;
-  while(records.some(g=>g.id===id)){id=base+"-"+suffix++;if(suffix>100)throw new Error("Too many games with that name.");}
-  await saveGame({id,name,category,description,html,thumbnail:thumb?await dataURL(thumb):"",createdAt:Date.now()});
-  $("addForm").reset();message.className="note good";message.textContent="Added on this device. Return to the homepage to see the game.";await refresh();
- }catch(err){message.className="note error";message.textContent=err.message||"Could not add the game.";}
- finally{button.disabled=false;}
-});
 if(sessionStorage.getItem("lemon-admin-session")==="open")showDashboard();
 })();
 </script>
