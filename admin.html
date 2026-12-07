@@ -31,6 +31,18 @@ button.secondary{border:1px solid #3c3c3c;background:#1b1b1b;color:var(--text)}b
 .presence-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#666}.presence-dot.online{background:#78d99a;box-shadow:0 0 10px #78d99a66}
 .empty{padding:20px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #3a3a3a;border-radius:10px}footer{padding:24px 0 0;color:#707068;font-size:11px}
 @media(max-width:820px){.columns{grid-template-columns:1fr}}@media(max-width:560px){header{padding:0 14px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.two{grid-template-columns:1fr}main{margin-top:23px}.panel{padding:15px}.item{align-items:flex-start}.thumb{width:60px;height:45px}}
+
+/* Admin dashboard polish */
+body{background:radial-gradient(ellipse at 12% -10%,#f5d54714,transparent 38%),radial-gradient(ellipse at 95% 18%,#4dd0b01a,transparent 34%),#0b1510!important}
+.panel{border-radius:18px!important;box-shadow:0 16px 42px #0004!important}
+.stat{border-radius:16px!important;min-height:104px}
+.field input:focus{box-shadow:0 0 0 3px #f5d54718!important}
+#builtinList,#customList,#sessionList,#banList{max-height:560px;overflow:auto;padding-right:4px}
+#builtinList::-webkit-scrollbar,#customList::-webkit-scrollbar,#sessionList::-webkit-scrollbar,#banList::-webkit-scrollbar{width:7px}
+#builtinList::-webkit-scrollbar-thumb,#customList::-webkit-scrollbar-thumb,#sessionList::-webkit-scrollbar-thumb,#banList::-webkit-scrollbar-thumb{background:#426248;border-radius:20px}
+.item{transition:background .15s;border-radius:10px;padding-inline:8px}
+.item:hover{background:#ffffff07}
+
 </style>
 <style id="lemon-rounded-admin">
 :root{--rounded-font:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
@@ -153,7 +165,7 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 </section>
 <section id="dashboard" hidden>
 <div class="topline"><div><h1>Admin dashboard</h1><p class="sub">Manage the shared game library and visitors across the live site.</p></div><button id="logout" class="secondary" type="button">Log out</button></div>
-<div class="stats"><div class="stat"><span>Built-in games</span><strong id="builtinCount">76</strong></div><div class="stat"><span>Published custom games</span><strong id="customCount">0</strong></div><div class="stat"><span>Visitors online site-wide</span><strong id="onlineCount">0</strong></div></div>
+<div class="stats"><div class="stat"><span>Built-in games</span><strong id="builtinCount">69</strong></div><div class="stat"><span>Published custom games</span><strong id="customCount">0</strong></div><div class="stat"><span>Visitors online site-wide</span><strong id="onlineCount">0</strong></div></div>
 
 <div class="columns">
 <section class="panel"><h2>Publish a game for everyone</h2><form id="gameForm">
@@ -164,9 +176,9 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 <div class="preview"><img id="thumbnailPreview" alt="Thumbnail preview" hidden><span id="thumbnailHint">Choose the thumbnail visitors will see in the public game library.</span></div>
 <p class="note">Upload one self-contained HTML file (up to 40 MiB; compressed before storage) and a thumbnail (up to 2 MiB). Compressed HTML must fit the 24 MiB storage limit. It is stored online for everyone.</p><button id="addGameButton" type="submit">Publish game</button><p id="formMessage" class="status" role="status"></p>
 </form></section>
-<section class="panel"><h2>Published games</h2><p class="note">These built-in games stay in the public library.</p><div id="builtinList"></div></section>
+<section class="panel" id="builtinPanel"><div class="topline"><div><h2>Built-in library</h2><p class="note">Search the games available in the public catalog.</p></div><span class="badge" id="builtinShown">69 shown</span></div><div class="field"><label for="builtinSearch">Find a built-in game</label><input id="builtinSearch" type="search" placeholder="Search titles and categories…" autocomplete="off"></div><div id="builtinList"></div></section>
 </div>
-<section class="panel"><div class="topline"><div><h2>Published custom games</h2><p class="note">These uploads are visible to every visitor.</p></div><span class="badge" id="customBadge">0 saved</span></div><div id="customList" class="note">Loading…</div></section>
+<section class="panel"><div class="topline"><div><h2>Published custom games</h2><p class="note">These uploads are visible to every visitor.</p></div><span class="badge" id="customBadge">0 saved</span></div><div class="field"><label for="customSearch">Find a custom game</label><input id="customSearch" type="search" placeholder="Search published uploads…" autocomplete="off"></div><div id="customList" class="note">Loading…</div></section>
 <section class="panel"><div class="topline"><div><h2>Live visitor activity</h2><p class="note">Named browser profiles currently online across the public website.</p></div><button id="refreshPresence" class="secondary" type="button">Refresh</button></div>
 <div id="sessionList" class="note">Checking activity…</div><div class="warning">Moderation targets this browser profile using a random ID stored in the browser. Websites cannot read a Chromebook MAC address or hardware ID. Clearing browser data or switching browsers can create a new ID.</div><div class="topline" style="margin-top:18px"><h2>Blocked browser profiles</h2><span class="badge" id="banBadge">0 blocked</span></div><div id="banList" class="note">Loading blocked networks…</div></section>
 </section><footer>🍋 Lemon Games · GitHub Pages</footer></main>
@@ -174,7 +186,7 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id),API="https://lemon-games-api.danielbosek31.workers.dev";
-const BUILTIN=[["Temple Run 2","Runner","🏃"],["Snow Rider 3D","Runner","❄️"],["Retro Bowl","Sports","🏈"],["Crazy Cattle 3D","Arcade","🐑"],["Subway Runner","Runner","🚇"],["Geometry Dash","Action","🔷"],["Geometry Dash World","Action","⚡"],["Geometry Dash Spam","Action","🌊"],["FableDevil (Fan Platformer)","Arcade","😈"],["Basketball Stars","Sports","🏀"],["8 Ball Pool","Sports","🎱"],["Ragdoll Hit","Action","🥊"],["Moto X3M Winter","Racing","🏍️"],["EaglercraftX","Sandbox","🧱"],["Minecraft","Sandbox","⛏️"],["Infinite Craft (Fan Game)","Puzzle","🧪"],["Bloons TD","Strategy","🎈"],["ULTRAKILL","Action","🔥"],["Melon Playground","Sandbox","🍉"],["Granny","Horror","👵"],["Baldi's Basics Plus","Horror","🍎"],["Baldi's Basics Classic","Horror","📏"],["Spacebar Clicker","Action","⌨️"],["Snake","Arcade","🐍"],["Block Drop","Puzzle","🧱"],["Cookie Clicker","Clicker","🍪"],["Doge Miner","Clicker","🐕"],["Breakout","Arcade","🧱"],["Bubble Shooter","Arcade","🫧"],["Air Hockey","Sports","🏒"],["Mini Golf","Sports","⛳"],["Bowling","Sports","🎳"],["Hoop Shot","Sports","🏀"],["Penalty Kick","Sports","⚽"],["Neon Pinball","Arcade","🪩"],["Fruit Slice","Arcade","🔪"],["Cross Road","Runner","🐔"],["Dino Run","Runner","🦖"],["Box Runner","Runner","📦"],["Ice Breaker","Arcade","🧊"],["Gem Match","Puzzle","💎"],["Pipe Connect","Puzzle","🔧"],["Color Flood","Puzzle","🎨"],["Lights Out","Puzzle","💡"],["Slide Puzzle","Puzzle","🧩"],["Tower of Hanoi","Puzzle","🗼"],["Jigsaw Lite","Puzzle","🧩"],["Tangram Puzzle","Puzzle","🔺"],["Train Switcher","Puzzle","🚂"],["Connect Four","Board","🔴"],["Checkers","Board","⚫"],["Reversi","Board","⚪"],["Gomoku","Board","⭕"],["Mancala","Board","🪨"],["Snakes and Ladders","Board","🎲"],["Tic Tac Toe","Board","❌"],["Memory Match","Memory","🃏"],["Symbol Match","Memory","✨"],["Simon Says","Memory","🎛️"],["Piano Tap","Music","🎹"],["Dance Arrows","Music","💃"],["Typing Racer","Arcade","⌨️"],["Flags Quiz","Puzzle","🏁"],["Shadow Guess","Puzzle","🕵️"],["Pixel Painter","Sandbox","🖌️"],["Etch A Sketch","Sandbox","✏️"],["Sonic but Better..?","Action","💨"],["Plants Vs Zombies","Strategy","🌻"],["Hotline Miami","Action","🌴"],["Five Nights at Freddy's 1","FNAF","🐻"],["Five Nights at Freddy's 2","FNAF","🦊"],["Five Nights at Freddy's 3","FNAF","🐰"],["Five Nights at Freddy's 4","FNAF","😈"],["Five Nights at Freddy's Pizzeria Simulator","FNAF","🍕"],["FNAF UCN","FNAF","🎭"],["Fnaf World","FNAF","🌍"]];
+const BUILTIN=[["Temple Run 2","Runner","🏃"],["Snow Rider 3D","Runner","❄️"],["Retro Bowl","Sports","🏈"],["Crazy Cattle 3D","Arcade","🐑"],["Geometry Dash","Action","🔷"],["Geometry Dash World","Action","⚡"],["Geometry Dash Spam","Action","🌊"],["Basketball Stars","Sports","🏀"],["Ragdoll Hit","Action","🥊"],["Moto X3M Winter","Racing","🏍️"],["EaglercraftX","Sandbox","🧱"],["Infinite Craft (Fan Game)","Puzzle","🧪"],["Bloons TD","Strategy","🎈"],["ULTRAKILL","Action","🔥"],["Melon Playground","Sandbox","🍉"],["Granny","Horror","👵"],["Baldi's Basics Plus","Horror","🍎"],["Baldi's Basics Classic","Horror","📏"],["Spacebar Clicker","Action","⌨️"],["Snake","Arcade","🐍"],["Block Drop","Puzzle","🧱"],["Cookie Clicker","Clicker","🍪"],["Doge Miner","Clicker","🐕"],["Breakout","Arcade","🧱"],["Bubble Shooter","Arcade","🫧"],["Air Hockey","Sports","🏒"],["Mini Golf","Sports","⛳"],["Bowling","Sports","🎳"],["Hoop Shot","Sports","🏀"],["Penalty Kick","Sports","⚽"],["Neon Pinball","Arcade","🪩"],["Fruit Slice","Arcade","🔪"],["Cross Road","Runner","🐔"],["Dino Run","Runner","🦖"],["Box Runner","Runner","📦"],["Ice Breaker","Arcade","🧊"],["Gem Match","Puzzle","💎"],["Pipe Connect","Puzzle","🔧"],["Color Flood","Puzzle","🎨"],["Lights Out","Puzzle","💡"],["Slide Puzzle","Puzzle","🧩"],["Tower of Hanoi","Puzzle","🗼"],["Jigsaw Lite","Puzzle","🧩"],["Tangram Puzzle","Puzzle","🔺"],["Train Switcher","Puzzle","🚂"],["Connect Four","Board","🔴"],["Checkers","Board","⚫"],["Reversi","Board","⚪"],["Gomoku","Board","⭕"],["Mancala","Board","🪨"],["Snakes and Ladders","Board","🎲"],["Tic Tac Toe","Board","❌"],["Memory Match","Memory","🃏"],["Symbol Match","Memory","✨"],["Simon Says","Memory","🎛️"],["Piano Tap","Music","🎹"],["Dance Arrows","Music","💃"],["Typing Racer","Arcade","⌨️"],["Flags Quiz","Puzzle","🏁"],["Shadow Guess","Puzzle","🕵️"],["Pixel Painter","Sandbox","🖌️"],["Etch A Sketch","Sandbox","✏️"],["Plants Vs Zombies","Strategy","🌻"],["Five Nights at Freddy's 1","FNAF","🐻"],["Five Nights at Freddy's 2","FNAF","🦊"],["Five Nights at Freddy's 3","FNAF","🐰"],["Five Nights at Freddy's 4","FNAF","😈"],["Five Nights at Freddy's Pizzeria Simulator","FNAF","🍕"],["Fnaf World","FNAF","🌍"]];
 let token="",previewUrl="",refreshTimer=null;
 function status(id,message,kind){const el=$(id);el.textContent=message;el.className="status"+(kind?" "+kind:"");}
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -189,12 +201,19 @@ async function api(path,options={}){
 }
 function renderBuiltins(){
  $("builtinCount").textContent=BUILTIN.length;
- $("builtinList").innerHTML=BUILTIN.map(game=>'<div class="item"><div class="thumb thumb-empty">'+game[2]+'</div><div class="item-main"><strong>'+esc(game[0])+'</strong><small>'+esc(game[1])+' · In public catalog</small></div><span class="badge">LIVE</span></div>').join("");
+ const q=($("builtinSearch")?.value||"").trim().toLowerCase();
+ const list=BUILTIN.filter(game=>(game[0]+" "+game[1]).toLowerCase().includes(q));
+ $("builtinShown").textContent=list.length+" shown";
+ $("builtinList").innerHTML=list.length?list.map(game=>'<div class="item"><div class="thumb thumb-empty">'+game[2]+'</div><div class="item-main"><strong>'+esc(game[0])+'</strong><small>'+esc(game[1])+' · In public catalog</small></div><span class="badge">LIVE</span></div>').join(""):'<div class="empty">No built-in games match that search.</div>';
 }
+let currentCustomGames=[];
 function renderGames(games){
- $("customCount").textContent=games.length;$("customBadge").textContent=games.length+" published";
- if(!games.length){$("customList").innerHTML='<div class="empty">No custom games have been published yet.</div>';return;}
- $("customList").innerHTML=games.map(game=>'<div class="item"><img class="thumb" src="'+esc(game.image)+'" alt=""><div class="item-main"><strong>'+esc(game.name)+'</strong><small>'+esc(game.category)+' · Published '+esc(new Date(game.created_at).toLocaleDateString())+'</small></div><button class="danger" type="button" data-delete="'+esc(game.id)+'">Delete</button></div>').join("");
+ currentCustomGames=Array.isArray(games)?games:[];
+ $("customCount").textContent=currentCustomGames.length;$("customBadge").textContent=currentCustomGames.length+" published";
+ const q=($("customSearch")?.value||"").trim().toLowerCase();
+ const list=currentCustomGames.filter(game=>(game.name+" "+game.category).toLowerCase().includes(q));
+ if(!list.length){$("customList").innerHTML='<div class="empty">'+(currentCustomGames.length?"No uploaded games match that search.":"No custom games have been published yet.")+'</div>';return;}
+ $("customList").innerHTML=list.map(game=>'<div class="item"><img class="thumb" src="'+esc(game.image)+'" alt=""><div class="item-main"><strong>'+esc(game.name)+'</strong><small>'+esc(game.category)+' · Published '+esc(new Date(game.created_at).toLocaleDateString())+'</small></div><button class="danger" type="button" data-delete="'+esc(game.id)+'">Delete</button></div>').join("");
 }
 function ago(seconds){const n=Math.max(0,Number(seconds)||0);return n<60?Math.floor(n)+" sec ago":n<3600?Math.floor(n/60)+" min ago":Math.floor(n/3600)+" hr ago";}
 function renderPresence(data){
@@ -310,6 +329,8 @@ $("customList").addEventListener("click",async event=>{
  try{await api("/api/admin/games/"+encodeURIComponent(button.dataset.delete),{method:"DELETE"});await refresh();}
  catch(error){alert(error.message||"Could not delete the published game.");button.disabled=false;}
 });
+$("builtinSearch").addEventListener("input",renderBuiltins);
+$("customSearch").addEventListener("input",()=>renderGames(currentCustomGames));
 $("refreshPresence").addEventListener("click",refreshVisitors);
 async function resumeSession(){
  try{const saved=sessionStorage.getItem("lemon-admin-token");if(!saved)return;token=saved;await api("/api/admin/games");showDashboard();}

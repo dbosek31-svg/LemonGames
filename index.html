@@ -259,6 +259,35 @@ body{letter-spacing:-.012em}
 h1,h2,h3,h4,.brand,.nav-tab,.play-btn,.pill{font-family:var(--rounded-font)!important;letter-spacing:-.035em}
 .panel,.game-card,.stat,.modal,.player-panel,.searchbox,.nav-icon,.nav-tab,.cover,.play-btn,.pill,.recent-item,.empty{border-radius:20px}
 input,select,textarea{border-radius:15px}
+
+/* Smooth wordmark, editable palettes, no recommended top-right game. */
+.brand-wordmark{display:inline-block;background:linear-gradient(90deg,#fff9d9 0%,var(--lemon) 28%,var(--lemon2) 55%,#fff7dc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.8px;font-weight:950}
+.brand-wordmark em{color:inherit!important;background:none!important}
+.hero{grid-template-columns:1fr!important;background:linear-gradient(115deg,var(--panel2),color-mix(in srgb,var(--panel) 72%,var(--lemon) 9%))!important;border-color:var(--line)!important}
+.hero-copy{max-width:760px!important}
+.hero h1 span{background:linear-gradient(90deg,var(--lemon),var(--lemon2));-webkit-background-clip:text;background-clip:text;color:transparent}
+body{background:radial-gradient(ellipse at 82% -15%,color-mix(in srgb,var(--lemon) 12%,transparent),transparent 42%),radial-gradient(ellipse at 4% 36%,color-mix(in srgb,var(--mint) 10%,transparent),transparent 36%),var(--bg)!important}
+.topbar{background:color-mix(in srgb,var(--bg) 92%,transparent)!important;border-color:var(--line)!important}
+.nav-tab.blosl-link::before,.nav-tab.admin-link::before{content:none!important}
+.nav-tab.blosl-link,.nav-tab.admin-link{display:inline-flex!important;align-items:center;gap:7px;color:var(--muted)!important}
+.nav-tab.blosl-link:hover,.nav-tab.admin-link:hover{color:var(--text)!important}
+.nav-tab.blosl-link svg,.nav-tab.admin-link svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.82}
+.theme-panel{position:fixed;z-index:120;top:78px;right:max(14px,calc((100vw - 1400px)/2));width:min(330px,calc(100vw - 26px));padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 22px 70px #0009;backdrop-filter:blur(18px)}
+.theme-panel[hidden]{display:none!important}
+.theme-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.theme-panel-head strong{font-size:13px}
+.theme-panel-head button{border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);width:30px;height:30px}
+.theme-panel p{margin:6px 0 13px;color:var(--muted);font-size:10px;line-height:1.5}
+.theme-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.theme-swatch{display:flex;align-items:center;gap:6px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:7px;background:var(--panel2);color:var(--text);font-size:10px}
+.theme-swatch i{display:block;width:15px;height:15px;flex:none;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 2px #ffffff26}
+.theme-swatch.selected{border-color:var(--lemon);background:color-mix(in srgb,var(--panel2) 80%,var(--lemon) 9%)}
+.player-panel:fullscreen{width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important}
+.player-panel:fullscreen .player-head,.player-panel:fullscreen .player-foot{display:none!important}
+.player-panel:fullscreen .player-frame{min-height:0;flex:1}
+.player-panel:fullscreen iframe{width:100%;height:100%}
+.player-actions{flex-wrap:wrap}.player-action:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){.theme-panel{top:118px;right:10px}.player-actions{gap:4px}.player-action{padding:7px 7px;font-size:9px}}
+
 </style>
 <style id="blosl-app-tile">
 .blosl-app-tile{display:flex;align-items:center;gap:14px;max-width:580px;padding:15px 17px;border:1px solid #ffe2344d;border-radius:18px;background:linear-gradient(120deg,#ffe23414,#13231d 70%);color:var(--text);transition:transform .16s,border-color .16s,box-shadow .16s}
@@ -1182,21 +1211,34 @@ main{
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <header class="topbar">
   <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="#home" data-page="home"><span class="brand-mark">🍋</span><span>Lemon <em>Games</em></span></a>
+    <a class="brand" href="#home" data-page="home"><span class="brand-mark">🍋</span><span class="brand-wordmark">Lemon <em>Games</em></span></a>
     <div class="navlinks">
       <button class="nav-tab active" data-page="home" type="button" title="Home" aria-label="Home">Home</button>
       <button class="nav-tab" data-page="games" type="button" title="Games" aria-label="Games">Games</button>
       <button class="nav-tab" data-page="recent" type="button" title="Recent" aria-label="Recent">Recent</button>
-      <a class="nav-tab blosl-link" href="https://www.google.com/ai" target="_blank" rel="noopener noreferrer" title="Open Google AI Mode" aria-label="Google AI Mode">AI</a>
-
-      <a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin">Admin</a>
+      <a class="nav-tab blosl-link" href="https://www.google.com/ai" target="_blank" rel="noopener noreferrer" title="Open Google AI Mode" aria-label="Google AI Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5M6 6l3.2 3.2M14.8 14.8L18 18M18 6l-3.2 3.2M9.2 14.8L6 18"/></svg><span>AI</span></a>
+      <a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16"/><circle cx="8" cy="7.5" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="10" cy="16.5" r="1.2"/></svg><span>Admin</span></a>
     </div>
     <div class="nav-right">
       <label class="searchbox" aria-label="Search games"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games…" autocomplete="off"></label>
       <button class="nav-icon" id="randomGame" type="button" aria-label="Pick a random game" title="Random game">🎲</button>
+      <button class="nav-icon theme-toggle" id="themeToggle" type="button" aria-label="Change site colors" title="Change site colors">◐</button>
     </div>
   </nav>
 </header>
+<div class="theme-panel" id="themePanel" hidden aria-label="Site color settings">
+  <div class="theme-panel-head"><strong>Site colors</strong><button id="closeThemePanel" type="button" aria-label="Close color settings">×</button></div>
+  <p>Pick a background and accent color for Lemon Games.</p>
+  <div class="theme-swatches">
+    <button type="button" class="theme-swatch" data-theme="lemon"><i style="--swatch:#f7dc5b"></i><span>Lemon</span></button>
+    <button type="button" class="theme-swatch" data-theme="ocean"><i style="--swatch:#49b8d0"></i><span>Ocean</span></button>
+    <button type="button" class="theme-swatch" data-theme="violet"><i style="--swatch:#a78bfa"></i><span>Violet</span></button>
+    <button type="button" class="theme-swatch" data-theme="rose"><i style="--swatch:#fb7185"></i><span>Rose</span></button>
+    <button type="button" class="theme-swatch" data-theme="emerald"><i style="--swatch:#4ade80"></i><span>Emerald</span></button>
+    <button type="button" class="theme-swatch" data-theme="sunset"><i style="--swatch:#fb923c"></i><span>Sunset</span></button>
+    <button type="button" class="theme-swatch" data-theme="ice"><i style="--swatch:#93c5fd"></i><span>Ice</span></button>
+  </div>
+</div>
 
 <main>
   <section class="page active" id="page-home">
@@ -1228,14 +1270,7 @@ main{
           <button class="btn-primary" data-page="games">Browse all games <span>→</span></button>
         </div>
       </div>
-      <button class="holiday-spot" type="button" data-play="snow-rider-3d" aria-label="Play Holiday Spotlight: Snow Rider 3D">
-        <div class="holiday-spot-tag"><span>FEATURED GAME</span><span>PLAY NOW</span></div>
-        <div class="holiday-spot-media"><img src="./games/assets/covers/snow-rider.svg" alt="Snow Rider 3D winter sledding scene"></div>
-        <div class="holiday-spot-foot">
-          <div><strong>Snow Rider 3D</strong><small>Sled slopes &amp; holiday gifts</small></div>
-          <span class="holiday-play">PLAY ▶</span>
-        </div>
-      </button>
+
     </div>
 
 
@@ -1276,6 +1311,9 @@ main{
       <div class="player-actions">
         
         <button class="player-action" id="restart" type="button">↻ Reload</button>
+        <button class="player-action" id="zoomOut" type="button" title="Zoom out">− Zoom</button>
+        <button class="player-action" id="zoomIn" type="button" title="Zoom in">+ Zoom</button>
+        <button class="player-action" id="zoomReset" type="button" title="Reset zoom">100%</button>
         <button class="player-action" id="fullscreen" type="button">⛶ Fullscreen</button>
         <button class="player-action" id="close" type="button" aria-label="Close game">✕</button>
       </div>
@@ -1284,7 +1322,7 @@ main{
       <div class="loading" id="loading"><div class="spinner"></div><span>Loading your game…</span></div>
       <iframe id="gameFrame" title="Game player" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture; encrypted-media; clipboard-write; pointer-lock" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
-    <div class="player-foot"><strong id="playerStatus">Connecting…</strong><span>The game stays inside Lemon Games. Use Reload if needed.</span></div>
+    <div class="player-foot"><strong id="playerStatus">Connecting…</strong><span>Press Esc to leave fullscreen. Zoom controls are above.</span></div>
   </div>
 </div>
 
@@ -1340,17 +1378,6 @@ let games = [
     "hosted": false
   },
   {
-    "id": "subway-runner",
-    "name": "Subway Runner",
-    "category": "Runner",
-    "emoji": "🚇",
-    "description": "A self-hosted endless runner inspired by Subway Surfers. Not the official game.",
-    "image": "./games/assets/covers/subway-runner.svg",
-    "url": "./games/subway-runner/",
-    "embedded": true,
-    "hosted": true
-  },
-  {
     "id": "geometry-dash",
     "name": "Geometry Dash",
     "category": "Action",
@@ -1384,17 +1411,6 @@ let games = [
     "hosted": true
   },
   {
-    "id": "level-devil",
-    "name": "FableDevil (Fan Platformer)",
-    "category": "Arcade",
-    "emoji": "😈",
-    "description": "A locally hosted trap platformer with tricky levels, inspired by the rage-platformer genre.",
-    "image": "./games/assets/covers/fable-devil.svg",
-    "url": "./games/level-devil/",
-    "embedded": true,
-    "hosted": true
-  },
-  {
     "id": "basketball-stars",
     "name": "Basketball Stars",
     "category": "Sports",
@@ -1402,17 +1418,6 @@ let games = [
     "description": "Hit big dunks and three-pointers in fast-paced arcade basketball.",
     "image": "https://d.pacogames.com/images/fb/basketball-stars-fb.jpg",
     "url": "./games/nexus/basketball-stars.html",
-    "embedded": true,
-    "hosted": true
-  },
-  {
-    "id": "8ball",
-    "name": "8 Ball Pool",
-    "category": "Sports",
-    "emoji": "🎱",
-    "description": "Line up bank shots and sink every ball on the pool table.",
-    "image": "https://www.gamesbs.com/uploads/games/screenshots/f819c6463054a35da022939dac69791f3a2c3b2e.webp",
-    "url": "./games/nexus/8ball.html",
     "embedded": true,
     "hosted": true
   },
@@ -1445,18 +1450,7 @@ let games = [
     "emoji": "🧱",
     "description": "Play classic blocky sandbox crafting and survival right in your browser.",
     "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
-    "url": "./games/nexus/eaglecraft.html",
-    "embedded": true,
-    "hosted": true
-  },
-  {
-    "id": "minecraft",
-    "name": "Minecraft",
-    "category": "Sandbox",
-    "emoji": "⛏️",
-    "description": "Explore, mine blocks, and build in a browser sandbox world.",
-    "image": "https://logos-world.net/wp-content/uploads/2020/04/Minecraft-Emblem.jpg",
-    "url": "./games/nexus/minecraft.html",
+    "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
     "embedded": true,
     "hosted": true
   },
@@ -2023,18 +2017,6 @@ let games = [
     "hosted": true
   },
   {
-    "id": "sonic-but-better",
-    "name": "Sonic but Better..?",
-    "category": "Action",
-    "emoji": "💨",
-    "description": "Play a wild, high-speed browser remix of classic Sonic.",
-    "image": "https://ichef.bbci.co.uk/news/976/cpsprodpb/FB73/production/_119017346_sonicoldemblem1.jpg",
-    "url": "./games/nexus/sonic-but-better.html",
-    "embedded": true,
-    "hosted": true,
-    "bottom": true
-  },
-  {
     "id": "pvz",
     "name": "Plants Vs Zombies",
     "category": "Strategy",
@@ -2042,18 +2024,6 @@ let games = [
     "description": "Plant defenders across your lawn to stop waves of quirky zombies.",
     "image": "https://vignette.wikia.nocookie.net/logopedia/images/0/01/Pvz_logo_stacked_rgb.png/revision/latest?cb=20120408101754",
     "url": "./games/nexus/pvz.html",
-    "embedded": true,
-    "hosted": true,
-    "bottom": true
-  },
-  {
-    "id": "hotline-miami",
-    "name": "Hotline Miami",
-    "category": "Action",
-    "emoji": "🌴",
-    "description": "Fast-paced top-down neon action with instant restarts.",
-    "image": "./games/assets/covers/hotline-miami.svg",
-    "url": "./games/nexus/hotline-miami.html",
     "embedded": true,
     "hosted": true,
     "bottom": true
@@ -2119,18 +2089,6 @@ let games = [
     "bottom": true
   },
   {
-    "id": "fnaf-ucn",
-    "name": "FNAF UCN",
-    "category": "FNAF",
-    "emoji": "🎭",
-    "description": "Face dozens of animatronics in Ultimate Custom Night.",
-    "image": "https://play-lh.googleusercontent.com/pB7dsLLcRgADtFpEPeKc5mSyAn1E1JzrdQ1V7-Y5hizgub3G8e9UJIc5opC9mYXKSBw",
-    "url": "./games/nexus/fnaf-ucn.html",
-    "embedded": true,
-    "hosted": true,
-    "bottom": true
-  },
-  {
     "id": "fnaf-world",
     "name": "Fnaf World",
     "category": "FNAF",
@@ -2170,6 +2128,24 @@ games.forEach(g=>{
 
 const $=id=>document.getElementById(id);
 const API_BASE="https://lemon-games-api.danielbosek31.workers.dev";
+const THEME_PRESETS={
+ lemon:{bg:"#0d131c",panel:"#151f2c",panel2:"#1b2938",line:"#293a4b",lemon:"#f7dc5b",lemon2:"#ffe986",mint:"#9be4c3",blue:"#82b7ed"},
+ ocean:{bg:"#091b27",panel:"#102b3a",panel2:"#15394b",line:"#265165",lemon:"#49b8d0",lemon2:"#9ae6f3",mint:"#76e0d2",blue:"#8bc7ef"},
+ violet:{bg:"#151126",panel:"#211a36",panel2:"#2c2248",line:"#443564",lemon:"#a78bfa",lemon2:"#c4b5fd",mint:"#a5b4fc",blue:"#93c5fd"},
+ rose:{bg:"#24121a",panel:"#351b28",panel2:"#472132",line:"#65354a",lemon:"#fb7185",lemon2:"#fda4af",mint:"#f9a8d4",blue:"#f0abfc"},
+ emerald:{bg:"#091b16",panel:"#102a21",panel2:"#17392c",line:"#2a5843",lemon:"#4ade80",lemon2:"#bbf7d0",mint:"#86efac",blue:"#7dd3fc"},
+ sunset:{bg:"#22170f",panel:"#352317",panel2:"#49301d",line:"#69462b",lemon:"#fb923c",lemon2:"#fdba74",mint:"#fcd34d",blue:"#93c5fd"},
+ ice:{bg:"#0c1b2e",panel:"#142842",panel2:"#1a3654",line:"#2a4c70",lemon:"#93c5fd",lemon2:"#bfdbfe",mint:"#a5f3fc",blue:"#7dd3fc"}
+};
+function applyTheme(name,save=true){
+ const preset=THEME_PRESETS[name]||THEME_PRESETS.lemon;
+ Object.entries(preset).forEach(([key,value])=>document.documentElement.style.setProperty("--"+key,value));
+ document.body.dataset.theme=THEME_PRESETS[name]?name:"lemon";
+ document.querySelectorAll(".theme-swatch").forEach(button=>button.classList.toggle("selected",button.dataset.theme===document.body.dataset.theme));
+ if(save){try{localStorage.setItem("lemon-color-theme",document.body.dataset.theme)}catch(_){}}
+}
+try{applyTheme(localStorage.getItem("lemon-color-theme")||"lemon",false)}catch(_){applyTheme("lemon",false)}
+
 let activeGame=null,toastTimer=null,loadTimer=null,activeCat="All";
 let accessBlocked=false;
 function showAccessBlocked(reason){
@@ -2203,6 +2179,14 @@ let recent=[];
 
 try{const x=JSON.parse(localStorage.getItem("lemon-recent-v3")||"[]");recent=Array.isArray(x)?x:[]}catch(_){}
 const frame=$("gameFrame"),player=$("player"),loading=$("loading");
+let playerZoom=1,lastFullscreenExit=0;
+function setPlayerZoom(value){
+ playerZoom=Math.max(.55,Math.min(1,Math.round(value*10)/10));
+ frame.style.zoom=String(playerZoom);
+ $("zoomReset").textContent=Math.round(playerZoom*100)+"%";
+ $("zoomOut").disabled=playerZoom<=.55;
+ $("zoomIn").disabled=playerZoom>=1;
+}
 let presenceId="";
 try{presenceId=sessionStorage.getItem("lemon-presence-tab")||"";}catch(_){}
 if(!/^[a-f0-9-]{36}$/i.test(presenceId)){presenceId=crypto.randomUUID();try{sessionStorage.setItem("lemon-presence-tab",presenceId)}catch(_){}}
@@ -2293,6 +2277,7 @@ document.addEventListener("error",e=>{
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
  activeGame=game;
+ setPlayerZoom(1);
  $("playerTitle").textContent=game.emoji+" "+game.name;
  $("playerStatus").textContent="Loading "+game.name+"…";
  loading.classList.remove("hidden");
@@ -2310,7 +2295,7 @@ function openGame(id){
  },30000);
 }
 function closeGame(){
- clearTimeout(loadTimer);player.classList.remove("show");frame.src="about:blank";
+ clearTimeout(loadTimer);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});player.classList.remove("show");frame.src="about:blank";setPlayerZoom(1);
  document.body.style.overflow="";activeGame=null;
 }
 function reloadGame(){
@@ -2343,15 +2328,34 @@ $("randomGame").addEventListener("click",()=>{
  if(!source.length){toast("Add your first game in GitHub to use Random Game.");return;}
  const g=source[Math.floor(Math.random()*source.length)];openGame(g.id);
 });
+$("themeToggle").addEventListener("click",event=>{event.stopPropagation();$("themePanel").hidden=!$("themePanel").hidden;});
+$("closeThemePanel").addEventListener("click",()=>$("themePanel").hidden=true);
+$("themePanel").addEventListener("click",event=>{
+ const button=event.target.closest("[data-theme]");if(!button)return;
+ applyTheme(button.dataset.theme);toast("Color theme changed.");
+});
+document.addEventListener("click",event=>{if(!$("themePanel").contains(event.target)&&event.target!==$("themeToggle"))$("themePanel").hidden=true;});
 $("close").addEventListener("click",closeGame);
 $("restart").addEventListener("click",reloadGame);
 $("fullscreen").addEventListener("click",()=>{
  const target=document.querySelector(".player-panel");
+ if(document.fullscreenElement){document.exitFullscreen().catch(()=>toast("Could not leave fullscreen."));return;}
  if(target.requestFullscreen)target.requestFullscreen().catch(()=>toast("Fullscreen is not available here."));
+});
+$("zoomOut").addEventListener("click",()=>setPlayerZoom(playerZoom-.1));
+$("zoomIn").addEventListener("click",()=>setPlayerZoom(playerZoom+.1));
+$("zoomReset").addEventListener("click",()=>setPlayerZoom(1));
+document.addEventListener("fullscreenchange",()=>{
+ const full=!!document.fullscreenElement;
+ $("fullscreen").textContent=full?"⛶ Exit fullscreen":"⛶ Fullscreen";
+ if(!full&&player.classList.contains("show")){
+  lastFullscreenExit=Date.now();
+  $("playerStatus").textContent="Fullscreen exited. The game is still open.";
+ }
 });
 player.addEventListener("click",e=>{if(e.target===player)closeGame()});
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&player.classList.contains("show"))closeGame();
+ if(e.key==="Escape"&&player.classList.contains("show")&&!document.fullscreenElement&&Date.now()-lastFullscreenExit>700)closeGame();
  if(e.key==="/"&&!player.classList.contains("show")&&document.activeElement!==$("globalSearch")){e.preventDefault();$("globalSearch").focus()}
 });
 frame.addEventListener("load",()=>{
@@ -2369,7 +2373,7 @@ function shuffleGames(items){
 function orderGamesTiered(items){
  const top=items.filter(g=>!g.bottom);
  const bottom=items.filter(g=>g.bottom);
- const priorityIds=["temple-run-2","snow-rider-3d","retro-bowl","crazy-cattle","drive-mad","subway-runner","geometry-dash","level-devil","basketball-stars","8ball","ragdoll-hit"];
+ const priorityIds=["temple-run-2","snow-rider-3d","retro-bowl","crazy-cattle","geometry-dash","basketball-stars","ragdoll-hit","eaglecraft"];
  const featuredTop=priorityIds.map(id=>top.find(g=>g.id===id)).filter(Boolean);
  const restTop=shuffleGames(top.filter(g=>!priorityIds.includes(g.id)));
  return [...featuredTop,...restTop,...bottom];
