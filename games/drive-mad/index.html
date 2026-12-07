@@ -2,15 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Drive Mad — Lemon Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101923">
+<title>Drive Mad Fan Version — Lemon Games</title>
 <style>
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050505}
-iframe{display:block;width:100%;height:100%;border:0;background:#050505}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0e1722;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#game{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;z-index:2;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font-size:13px;font-weight:900;text-shadow:0 2px 5px #0009}
+.chip{padding:9px 13px;border:1px solid #ffffff35;border-radius:12px;background:#11243ad9;backdrop-filter:blur(8px)}
+.overlay{position:absolute;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#07111bd0}
+.panel{width:min(560px,100%);padding:27px;border:1px solid #ffffff35;border-radius:24px;background:linear-gradient(145deg,#20384c,#102033);text-align:center;box-shadow:0 24px 80px #0009}
+.panel h1{margin:0 0 8px;color:#ffe15a;font-size:clamp(34px,8vw,58px);letter-spacing:.03em}
+.panel p{color:#d8e8f2;line-height:1.55}
+.btn{border:0;border-radius:14px;padding:14px 28px;background:#ffe15a;color:#182436;font-size:17px;font-weight:950;cursor:pointer}
+.small{font-size:12px;color:#b6c9d7!important}
+.hidden{display:none!important}
+.controls{position:absolute;z-index:3;bottom:16px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}
+.controls button{width:72px;height:58px;border:1px solid #ffffff55;border-radius:17px;background:#14283dbb;color:#fff;font-size:24px;font-weight:900;pointer-events:auto;touch-action:none}
+@media(min-width:850px){.controls button{opacity:.55}}
 </style>
 </head>
 <body>
-<iframe src="https://drivemad.me/iframe/index.html" title="Drive Mad" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; picture-in-picture; encrypted-media; clipboard-write; pointer-lock" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<canvas id="game" aria-label="Self-hosted hill driving game"></canvas>
+<div class="hud"><span class="chip" id="distance">DISTANCE 0 m</span><span class="chip" id="best">BEST 0 m</span><span class="chip" id="level">LEVEL 1</span></div>
+<div class="overlay" id="menu"><div class="panel"><h1>DRIVE MAD</h1><p>A self-hosted hill-driving fan version. Balance your truck, cross the ramps, and reach the finish without flipping.</p><p><b>Controls:</b> D / → accelerate · A / ← brake · R restart · P pause</p><button class="btn" id="start">START DRIVING</button><p class="small">Fan-made Lemon Games version. It is not the official Drive Mad game.</p></div></div>
+<div class="overlay hidden" id="result"><div class="panel"><h1 id="resultTitle">CRASHED!</h1><p id="resultText"></p><button class="btn" id="again">TRY AGAIN</button></div></div>
+<div class="controls"><button id="brake" aria-label="Brake">◀</button><button id="gas" aria-label="Accelerate">▶</button></div>
+<script>
+(()=> {
+"use strict";
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+let w=960,h=540,dpr=1,last=0,world=0,speed=0,carY=0,vy=0,pitch=0,air=false,paused=false,state="menu",keys={},held={gas:false,brake:false},best=0;
+const anchor=0.29,carH=37,finishAt=4300;
+try{best=Number(localStorage.getItem("lemon-drive-best-v2")||0)}catch(e){}
+$("best").textContent="BEST "+best+" m";
+const ramps=[{x:520,width:170,height:76},{x:1180,width:155,height:110},{x:2050,width:190,height:96},{x:3000,width:175,height:125}];
+const gaps=[{x:1650,width:120},{x:2640,width:105},{x:3600,width:135}];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=canvas.clientWidth||innerWidth;h=canvas.clientHeight||innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener("resize",resize);resize();
+function isGap(x){return gaps.some(g=>x>g.x&&x<g.x+g.width)}
+function ground(x){
+ if(isGap(x))return null;
+ let y=h*.68+Math.sin(x*.0026)*18+Math.sin(x*.008)*7;
+ for(const r of ramps){const t=(x-r.x)/r.width;if(t>=0&&t<=1)y-=Math.sin(t*Math.PI)*r.height}
+ return y;
+}
+function reset(){world=0;speed=0;vy=0;pitch=0;air=false;paused=false;state="play";carY=ground(0)-carH;$("menu").classList.add("hidden");$("result").classList.add("hidden")}
+function finish(title,message){state="result";$("resultTitle").textContent=title;$("resultText").textContent=message;$("result").classList.remove("hidden")}
+function onKey(e,down){const key=e.key.toLowerCase();keys[key]=down;if(["arrowleft","arrowright"," "].includes(key))e.preventDefault();if(down&&key==="r")reset();if(down&&key==="p"&&state==="play")paused=!paused;if(down&&(key==="enter"||key===" ")&&state==="menu")reset();if(down&&(key==="enter"||key===" ")&&state==="result")reset()}
+addEventListener("keydown",e=>onKey(e,true));addEventListener("keyup",e=>onKey(e,false));
+function hold(id,which){const el=$(id);el.addEventListener("pointerdown",e=>{e.preventDefault();held[which]=true;el.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(name=>el.addEventListener(name,()=>held[which]=false))}
+hold("gas","gas");hold("brake","brake");
+$("start").onclick=reset;$("again").onclick=reset;
+function drawTruck(x,y,a){
+ ctx.save();ctx.translate(x,y);ctx.rotate(a);
+ ctx.fillStyle="#182536";ctx.fillRect(-42,-11,88,24);
+ ctx.fillStyle="#ffd02e";ctx.beginPath();ctx.moveTo(-40,-13);ctx.lineTo(-34,-34);ctx.lineTo(19,-34);ctx.lineTo(40,-13);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#8dd9f2";ctx.fillRect(5,-29,22,15);
+ ctx.fillStyle="#f4a91c";ctx.fillRect(-30,-39,38,6);
+ for(const xw of [-25,26]){ctx.fillStyle="#0a111a";ctx.beginPath();ctx.arc(xw,13,13,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#b5c5d0";ctx.lineWidth=4;ctx.beginPath();ctx.arc(xw,13,6,0,Math.PI*2);ctx.stroke()}
+ ctx.restore();
+}
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#4da9d1");sky.addColorStop(.58,"#b9e6ea");sky.addColorStop(1,"#e1f3df");ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ for(let i=0;i<6;i++){const cx=((i*233-world*.045)%(w+200)+w+200)%(w+200)-70,cy=62+(i%3)*29;ctx.fillStyle="#ffffff88";ctx.beginPath();ctx.ellipse(cx,cy,39,12,0,0,Math.PI*2);ctx.ellipse(cx+25,cy-5,27,10,0,0,Math.PI*2);ctx.fill()}
+ ctx.fillStyle="#5d9976";ctx.beginPath();ctx.moveTo(0,h);for(let sx=0;sx<=w+8;sx+=8){const gy=ground(world+sx-anchor*w);ctx.lineTo(sx,gy===null?h+50:gy+44)}ctx.lineTo(w,h);ctx.fill();
+ ctx.fillStyle="#334956";ctx.beginPath();let open=false;for(let sx=0;sx<=w+4;sx+=4){const gy=ground(world+sx-anchor*w);if(gy===null){open=false;continue}if(!open){ctx.moveTo(sx,gy+7);open=true}else ctx.lineTo(sx,gy+7)}ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+ ctx.strokeStyle="#263b48";ctx.lineWidth=6;ctx.beginPath();open=false;for(let sx=0;sx<=w+4;sx+=4){const gy=ground(world+sx-anchor*w);if(gy===null){open=false;continue}if(!open){ctx.moveTo(sx,gy);open=true}else ctx.lineTo(sx,gy)}ctx.stroke();
+ ctx.strokeStyle="#e9d59b";ctx.lineWidth=3;ctx.setLineDash([24,22]);ctx.beginPath();open=false;for(let sx=0;sx<=w+4;sx+=4){const gy=ground(world+sx-anchor*w);if(gy===null){open=false;continue}if(!open){ctx.moveTo(sx,gy+18);open=true}else ctx.lineTo(sx,gy+18)}ctx.stroke();ctx.setLineDash([]);
+ for(const r of ramps){const rx=anchor*w+r.x-world;if(rx>-100&&rx<w+100){ctx.fillStyle="#ffe45c";ctx.fillRect(rx,ground(r.x)-r.height-25,7,24);ctx.fillStyle="#23374a";ctx.font="800 13px system-ui";ctx.fillText("RAMP",rx-14,ground(r.x)-r.height-31)}}
+ for(const g of gaps){const gx=anchor*w+g.x-world;if(gx>-160&&gx<w+100){ctx.fillStyle="#172331";ctx.fillRect(gx, h*.66,g.width,h*.37);ctx.strokeStyle="#f0ce69";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(gx-12,h*.66);ctx.lineTo(gx,h*.66-8);ctx.lineTo(gx+g.width,h*.66-8);ctx.lineTo(gx+g.width+12,h*.66);ctx.stroke()}}
+ const playerGround=ground(world);const drawY=air?carY:((playerGround===null)?carY:playerGround-carH);
+ drawTruck(anchor*w,drawY,pitch);
+ const fx=anchor*w+finishAt-world;if(fx>-40&&fx<w+80){ctx.fillStyle="#ffe45c";ctx.fillRect(fx,h*.18,9,h*.48);ctx.fillStyle="#1a2939";ctx.font="900 17px system-ui";ctx.fillText("FINISH",fx-33,h*.16)}
+}
+function update(dt){
+ if(state!=="play"||paused)return;
+ const gas=held.gas||keys["arrowright"]||keys["d"],brake=held.brake||keys["arrowleft"]||keys["a"];
+ const accel=gas?390:0,decel=brake?520:0;speed+=accel*dt-decel*dt-speed*(gas?.07:.58)*dt;speed=Math.max(0,Math.min(390,speed));
+ const oldX=world,oldGround=ground(oldX),nextX=world+speed*dt,nextGround=ground(nextX);world=nextX;
+ if(!air){
+  if(oldGround!==null&&nextGround===null){air=true;vy=30}
+  else if(oldGround!==null&&nextGround!==null&&speed>95&&nextGround<oldGround-9){air=true;vy=-Math.min(280,(oldGround-nextGround)*2.5)}
+  else if(nextGround!==null){carY=nextGround-carH;const slope=(ground(world+22)??nextGround)-(ground(world-22)??nextGround);pitch=Math.atan(slope/44)*.72}
+ }else{
+  vy+=700*dt;carY+=vy*dt;pitch+=(gas?1:-brake? -1:0)*dt*.75;
+  if(nextGround!==null&&vy>0&&carY+carH>=nextGround){air=false;carY=nextGround-carH;vy=0;pitch*=.35}
+ }
+ if(Math.abs(pitch)>1.45){finish("TRUCK FLIPPED","You travelled "+Math.floor(world/10)+" metres. Tap try again and use smaller throttle bursts.");return}
+ if(carY>h+120){finish("FELL OFF THE TRACK","You travelled "+Math.floor(world/10)+" metres. Watch the gaps and slow down before the ramps.");return}
+ const metres=Math.floor(world/10);$("distance").textContent="DISTANCE "+metres+" m";if(metres>best){best=metres;$("best").textContent="BEST "+best+" m";try{localStorage.setItem("lemon-drive-best-v2",String(best))}catch(e){}}
+ $("level").textContent="LEVEL "+(1+Math.floor(world/1050));
+ if(world>=finishAt)finish("LEVEL CLEAR!","You reached the finish after "+metres+" metres.");
+}
+function loop(ts){const dt=Math.min(.035,(ts-last)/1000||0);last=ts;update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
