@@ -1508,267 +1508,257 @@ body{
 (()=>{
 "use strict";
 let games = [
-
-    {
-      "id": "snow-rider-3d",
-      "name": "Snow Rider 3D",
-      "category": "Runner",
-      "emoji": "❄️",
-      "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
-      "image": "https://ozogames.com/uploads/2025/11/Snow-Rider-image-2026.webp",
-      "url": "./games/snow-rider-3d/",
-      "embedded": true,
-      "hosted": false
-    },
-    {
-      "id": "temple-run-2",
-      "name": "Temple Run 2",
-      "category": "Runner",
-      "emoji": "🏃",
-      "description": "Run through ancient paths, leap over obstacles, and collect treasure.",
-      "image": "https://ua.egamersworld.com/uploads/blog/1/17/1716478832886_1716478832887.jpg",
-      "url": "./games/temple-run-2/",
-      "embedded": true,
-      "hosted": false
-    },
-    {
-      "id": "retro-bowl",
-      "name": "Retro Bowl",
-      "category": "Sports",
-      "emoji": "🏈",
-      "description": "Build a football team, manage the roster, and lead your team to wins.",
-      "image": "https://images.igdb.com/igdb/image/upload/t_1080p_2x/sc8vil.webp",
-      "url": "./games/retro-bowl/",
-      "embedded": true,
-      "hosted": false
-    },
-    {
-      "id": "crazy-cattle",
-      "name": "Crazy Cattle 3D",
-      "category": "Arcade",
-      "emoji": "🐑",
-      "description": "Play a chaotic sheep battle game inside the Lemon Games player.",
-      "image": "https://cpsgames.org/thumbs/crazy-cattle-3d_1.webp",
-      "url": "https://html-classic.itch.zone/html/13500947/index.html",
-      "embedded": true,
-      "hosted": false
-    },
-    {
-      "id": "geometry-dash",
-      "name": "Geometry Dash",
-      "category": "Action",
-      "emoji": "🔷",
-      "description": "Jump and fly through rhythm-based obstacle courses.",
-      "image": "https://cdn.mos.cms.futurecdn.net/JiMb2xKg5T7jUJJam4HLGF-970-80.jpg",
-      "url": "./games/nexus/geometry-dash.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "basketball-stars",
-      "name": "Basketball Stars",
-      "category": "Sports",
-      "emoji": "🏀",
-      "description": "Hit big dunks and three-pointers in fast-paced arcade basketball.",
-      "image": "https://d.pacogames.com/images/fb/basketball-stars-fb.jpg",
-      "url": "./games/nexus/basketball-stars.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "ragdoll-hit",
-      "name": "Ragdoll Hit",
-      "category": "Action",
-      "emoji": "🥊",
-      "description": "Battle physics-driven stickman fighters across chaotic arenas.",
-      "image": "https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/thumbnail.png",
-      "url": "./games/nexus/ragdoll-hit.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "moto-x3m-winter",
-      "name": "Moto X3M Winter",
-      "category": "Racing",
-      "emoji": "🏍️",
-      "description": "Pull off flips and speed through icy winter stunt tracks.",
-      "image": "https://img1.ugamezone.com/201901/2019/0505/94/c/553161/original.jpg",
-      "url": "./games/nexus/moto-x3m-winter.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "eaglecraft",
-      "name": "EaglercraftX",
-      "category": "Sandbox",
-      "emoji": "🧱",
-      "description": "Play classic blocky sandbox crafting and survival right in your browser.",
-      "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
-      "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "bloons-td",
-      "name": "Bloons TD",
-      "category": "Strategy",
-      "emoji": "🎈",
-      "description": "Place towers and pop incoming waves of colorful balloons.",
-      "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/b/bloons-td-5-switch/hero",
-      "url": "./games/nexus/bloons-td.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "ultrakill",
-      "name": "ULTRAKILL",
-      "category": "Action",
-      "emoji": "🔥",
-      "description": "Fast-paced retro arena shooter action in your browser.",
-      "image": "https://wallpapers.com/images/hd/ultrakill-game-artwork-xgsd9l8nrbkuldvg.jpg",
-      "url": "./games/nexus/ultrakill.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "melon-playground",
-      "name": "Melon Playground",
-      "category": "Sandbox",
-      "emoji": "🍉",
-      "description": "Experiment with physics, tools, and ragdoll contraptions.",
-      "image": "https://i.pinimg.com/736x/bd/e7/f5/bde7f58165f0359b49ba628f16727db5.jpg",
-      "url": "./games/nexus/melon-playground.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "granny",
-      "name": "Granny",
-      "category": "Horror",
-      "emoji": "👵",
-      "description": "Search the house for keys and escape quietly before Granny hears you.",
-      "image": "https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/granny.png?raw=true",
-      "url": "./games/nexus/granny.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "baldis-basics",
-      "name": "Baldi's Basics Plus",
-      "category": "Horror",
-      "emoji": "🍎",
-      "description": "Explore randomized school floors, dodge Baldi, and gather notebooks.",
-      "image": "https://i.ytimg.com/vi/7SKjBg1eslk/maxresdefault.jpg",
-      "url": "./games/nexus/baldis-basics.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "baldis-basics-classic",
-      "name": "Baldi's Basics Classic",
-      "category": "Horror",
-      "emoji": "📏",
-      "description": "Collect seven notebooks and escape the schoolhouse without getting caught.",
-      "image": "https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/baldi'sbasicsplus.webp?raw=true",
-      "url": "./games/nexus/baldis-basics.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "spacebar-clicker",
-      "name": "Spacebar Clicker",
-      "category": "Action",
-      "emoji": "⌨️",
-      "description": "Mash the spacebar, buy upgrades, and rack up massive scores.",
-      "image": "https://tse2.mm.bing.net/th/id/OIP.BaaQE0h22Ri8w4h2MAOZwgHaHa?pid=Api&h=220&P=0",
-      "url": "./games/nexus/spacebar-clicker.html",
-      "embedded": true,
-      "hosted": true
-    },
-    {
-      "id": "pvz",
-      "name": "Plants Vs Zombies",
-      "category": "Strategy",
-      "emoji": "🌻",
-      "description": "Plant defenders across your lawn to stop waves of quirky zombies.",
-      "image": "https://vignette.wikia.nocookie.net/logopedia/images/0/01/Pvz_logo_stacked_rgb.png/revision/latest?cb=20120408101754",
-      "url": "./games/nexus/pvz.html",
-      "embedded": true,
-      "hosted": true,
-      "bottom": true
-    },
-    {
-      "id": "fnaf1",
-      "name": "Five Nights at Freddy's 1",
-      "category": "FNAF",
-      "emoji": "🐻",
-      "description": "Watch the security cameras and survive the night shift at Freddy's.",
-      "image": "https://image.api.playstation.com/vulcan/img/cfn/11307DoSLwchucsk9cIFbYAUkuJPuQv-VO-yZnBwENvMx2LIl8KhWu89t3V7zhDTFfE55wbSW5908XNkd_RJeNid8t4tbScw.png",
-      "url": "./games/nexus/fnaf1.html",
-      "embedded": true,
-      "hosted": true,
-      "bottom": true
-    },
-    {
-      "id": "fnaf2",
-      "name": "Five Nights at Freddy's 2",
-      "category": "FNAF",
-      "emoji": "🦊",
-      "description": "Check the vents, wind the music box, and survive Freddy Fazbear's Pizza.",
-      "image": "https://tse1.mm.bing.net/th/id/OIP.WbMxAHSM184KwBFjFxyg8wHaEK?pid=Api&h=220&P=0",
-      "url": "./games/nexus/fnaf2.html",
-      "embedded": true,
-      "hosted": true,
-      "bottom": true
-    },
-    {
-      "id": "fnaf3",
-      "name": "Five Nights at Freddy's 3",
-      "category": "FNAF",
-      "emoji": "🐰",
-      "description": "Manage failing systems and stay ahead of Springtrap at Fazbear's Fright.",
-      "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000024638/08708de0a6534fc7ace6a3a76fa4a0a2294c27484a20d93146f66d392699ee5f",
-      "url": "./games/nexus/fnaf3.html",
-      "embedded": true,
-      "hosted": true,
-      "bottom": true
-    },
-    {
-      "id": "fnaf4",
-      "name": "Five Nights at Freddy's 4",
-      "category": "FNAF",
-      "emoji": "😈",
-      "description": "Listen closely in the dark and guard the doors until 6 AM.",
-      "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/f/five-nights-at-freddys-4-switch/hero",
-      "url": "./games/nexus/fnaf4.html",
-      "embedded": true,
-      "hosted": true,
-      "bottom": true
-    },
-    {
-      "id": "fnaf-ps",
-      "name": "Five Nights at Freddy's Pizzeria Simulator",
-      "category": "FNAF",
-      "emoji": "🍕",
-      "description": "Build your own pizzeria by day and survive salvage shifts by night.",
-      "image": "https://nintendoeverything.com/wp-content/uploads/freddy-fazbears-pizza-simulator-1.jpg",
-      "url": "./games/nexus/fnaf-ps.html",
-      "embedded": true,
-      "hosted": true,
-      "bottom": true
-    },
-    {
-      "id": "fnaf-world",
-      "name": "Fnaf World",
-      "category": "FNAF",
-      "emoji": "🌍",
-      "description": "Assemble a party of animatronics in a colorful RPG adventure.",
-      "image": "https://imag.malavida.com/mvimgbig/download-fs/fnaf-world-27444-3.jpg",
-      "url": "./games/nexus/fnaf-world.html",
-      "embedded": true,
-      "hosted": true,
-      "bottom": true
-    }
+  {
+    "id": "snow-rider-3d",
+    "name": "Snow Rider 3D",
+    "category": "Runner",
+    "emoji": "❄️",
+    "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
+    "image": "https://ozogames.com/uploads/2025/11/Snow-Rider-image-2026.webp",
+    "url": "./games/snow-rider-3d/",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "temple-run-2",
+    "name": "Temple Run 2",
+    "category": "Runner",
+    "emoji": "🏃",
+    "description": "Run through ancient paths, leap over obstacles, and collect treasure.",
+    "image": "https://ua.egamersworld.com/uploads/blog/1/17/1716478832886_1716478832887.jpg",
+    "url": "https://poki.com/en/g/temple-run-2",
+    "embedded": true,
+    "hosted": false,
+    "externalLaunch": true
+  },
+  {
+    "id": "retro-bowl",
+    "name": "Retro Bowl",
+    "category": "Sports",
+    "emoji": "🏈",
+    "description": "Build a football team, manage the roster, and lead your team to wins.",
+    "image": "https://images.igdb.com/igdb/image/upload/t_1080p_2x/sc8vil.webp",
+    "url": "https://poki.com/en/g/retro-bowl",
+    "embedded": true,
+    "hosted": false,
+    "externalLaunch": true
+  },
+  {
+    "id": "crazy-cattle",
+    "name": "Crazy Cattle 3D",
+    "category": "Arcade",
+    "emoji": "🐑",
+    "description": "Play a chaotic sheep battle game inside the Lemon Games player.",
+    "image": "https://cpsgames.org/thumbs/crazy-cattle-3d_1.webp",
+    "url": "https://html-classic.itch.zone/html/13500947/index.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "geometry-dash",
+    "name": "Geometry Dash",
+    "category": "Action",
+    "emoji": "🔷",
+    "description": "Jump and fly through rhythm-based obstacle courses.",
+    "image": "https://cdn.mos.cms.futurecdn.net/JiMb2xKg5T7jUJJam4HLGF-970-80.jpg",
+    "url": "./games/nexus/geometry-dash.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "basketball-stars",
+    "name": "Basketball Stars",
+    "category": "Sports",
+    "emoji": "🏀",
+    "description": "Hit big dunks and three-pointers in fast-paced arcade basketball.",
+    "image": "https://d.pacogames.com/images/fb/basketball-stars-fb.jpg",
+    "url": "./games/nexus/basketball-stars.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "ragdoll-hit",
+    "name": "Ragdoll Hit",
+    "category": "Action",
+    "emoji": "🥊",
+    "description": "Battle physics-driven stickman fighters across chaotic arenas.",
+    "image": "https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/thumbnail.png",
+    "url": "./games/nexus/ragdoll-hit.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "moto-x3m-winter",
+    "name": "Moto X3M Winter",
+    "category": "Racing",
+    "emoji": "🏍️",
+    "description": "Pull off flips and speed through icy winter stunt tracks.",
+    "image": "https://img1.ugamezone.com/201901/2019/0505/94/c/553161/original.jpg",
+    "url": "./games/nexus/moto-x3m-winter.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "eaglecraft",
+    "name": "EaglercraftX",
+    "category": "Sandbox",
+    "emoji": "🧱",
+    "description": "Play classic blocky sandbox crafting and survival right in your browser.",
+    "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
+    "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
+    "embedded": true,
+    "hosted": true
+  },
+  {
+    "id": "bloons-td",
+    "name": "Bloons TD",
+    "category": "Strategy",
+    "emoji": "🎈",
+    "description": "Place towers and pop incoming waves of colorful balloons.",
+    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/b/bloons-td-5-switch/hero",
+    "url": "./games/nexus/bloons-td.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "melon-playground",
+    "name": "Melon Playground",
+    "category": "Sandbox",
+    "emoji": "🍉",
+    "description": "Experiment with physics, tools, and ragdoll contraptions.",
+    "image": "https://i.pinimg.com/736x/bd/e7/f5/bde7f58165f0359b49ba628f16727db5.jpg",
+    "url": "./games/nexus/melon-playground.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "granny",
+    "name": "Granny",
+    "category": "Horror",
+    "emoji": "👵",
+    "description": "Search the house for keys and escape quietly before Granny hears you.",
+    "image": "https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/granny.png?raw=true",
+    "url": "./games/nexus/granny.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "baldis-basics",
+    "name": "Baldi's Basics Plus",
+    "category": "Horror",
+    "emoji": "🍎",
+    "description": "Explore randomized school floors, dodge Baldi, and gather notebooks.",
+    "image": "https://i.ytimg.com/vi/7SKjBg1eslk/maxresdefault.jpg",
+    "url": "./games/nexus/baldis-basics.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "baldis-basics-classic",
+    "name": "Baldi's Basics Classic",
+    "category": "Horror",
+    "emoji": "📏",
+    "description": "Collect seven notebooks and escape the schoolhouse without getting caught.",
+    "image": "https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/baldi'sbasicsplus.webp?raw=true",
+    "url": "./games/nexus/baldis-basics.html",
+    "embedded": true,
+    "hosted": false
+  },
+  {
+    "id": "spacebar-clicker",
+    "name": "Spacebar Clicker",
+    "category": "Action",
+    "emoji": "⌨️",
+    "description": "Mash the spacebar, buy upgrades, and rack up massive scores.",
+    "image": "https://tse2.mm.bing.net/th/id/OIP.BaaQE0h22Ri8w4h2MAOZwgHaHa?pid=Api&h=220&P=0",
+    "url": "./games/nexus/spacebar-clicker.html",
+    "embedded": true,
+    "hosted": true
+  },
+  {
+    "id": "pvz",
+    "name": "Plants Vs Zombies",
+    "category": "Strategy",
+    "emoji": "🌻",
+    "description": "Plant defenders across your lawn to stop waves of quirky zombies.",
+    "image": "https://vignette.wikia.nocookie.net/logopedia/images/0/01/Pvz_logo_stacked_rgb.png/revision/latest?cb=20120408101754",
+    "url": "./games/nexus/pvz.html",
+    "embedded": true,
+    "hosted": false,
+    "bottom": true
+  },
+  {
+    "id": "fnaf1",
+    "name": "Five Nights at Freddy's 1",
+    "category": "FNAF",
+    "emoji": "🐻",
+    "description": "Watch the security cameras and survive the night shift at Freddy's.",
+    "image": "https://image.api.playstation.com/vulcan/img/cfn/11307DoSLwchucsk9cIFbYAUkuJPuQv-VO-yZnBwENvMx2LIl8KhWu89t3V7zhDTFfE55wbSW5908XNkd_RJeNid8t4tbScw.png",
+    "url": "./games/nexus/fnaf1.html",
+    "embedded": true,
+    "hosted": false,
+    "bottom": true
+  },
+  {
+    "id": "fnaf2",
+    "name": "Five Nights at Freddy's 2",
+    "category": "FNAF",
+    "emoji": "🦊",
+    "description": "Check the vents, wind the music box, and survive Freddy Fazbear's Pizza.",
+    "image": "https://tse1.mm.bing.net/th/id/OIP.WbMxAHSM184KwBFjFxyg8wHaEK?pid=Api&h=220&P=0",
+    "url": "./games/nexus/fnaf2.html",
+    "embedded": true,
+    "hosted": false,
+    "bottom": true
+  },
+  {
+    "id": "fnaf3",
+    "name": "Five Nights at Freddy's 3",
+    "category": "FNAF",
+    "emoji": "🐰",
+    "description": "Manage failing systems and stay ahead of Springtrap at Fazbear's Fright.",
+    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000024638/08708de0a6534fc7ace6a3a76fa4a0a2294c27484a20d93146f66d392699ee5f",
+    "url": "./games/nexus/fnaf3.html",
+    "embedded": true,
+    "hosted": false,
+    "bottom": true
+  },
+  {
+    "id": "fnaf4",
+    "name": "Five Nights at Freddy's 4",
+    "category": "FNAF",
+    "emoji": "😈",
+    "description": "Listen closely in the dark and guard the doors until 6 AM.",
+    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/f/five-nights-at-freddys-4-switch/hero",
+    "url": "./games/nexus/fnaf4.html",
+    "embedded": true,
+    "hosted": false,
+    "bottom": true
+  },
+  {
+    "id": "fnaf-ps",
+    "name": "Five Nights at Freddy's Pizzeria Simulator",
+    "category": "FNAF",
+    "emoji": "🍕",
+    "description": "Build your own pizzeria by day and survive salvage shifts by night.",
+    "image": "https://nintendoeverything.com/wp-content/uploads/freddy-fazbears-pizza-simulator-1.jpg",
+    "url": "./games/nexus/fnaf-ps.html",
+    "embedded": true,
+    "hosted": false,
+    "bottom": true
+  },
+  {
+    "id": "fnaf-world",
+    "name": "Fnaf World",
+    "category": "FNAF",
+    "emoji": "🌍",
+    "description": "Assemble a party of animatronics in a colorful RPG adventure.",
+    "image": "https://imag.malavida.com/mvimgbig/download-fs/fnaf-world-27444-3.jpg",
+    "url": "./games/nexus/fnaf-world.html",
+    "embedded": true,
+    "hosted": false,
+    "bottom": true
+  }
 ];
 // No generated emoji/shape thumbnail placeholders are used.
 const $=id=>document.getElementById(id);
@@ -1885,7 +1875,7 @@ function setPageNoHash(name){
 function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function card(g){
  const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image),category=escapeHtml(g.category),description=escapeHtml(g.description);
- const sourceLabel=g.custom?"HOSTED HERE":(g.hosted===false?"EMBEDDED IN PLAYER":"HOSTED HERE");
+ const sourceLabel=g.externalLaunch?"OFFICIAL HOST · NEW TAB":(g.custom?"LEMON API HOST":(g.hosted===false?"THIRD-PARTY GAME FILES":"HOSTED ON LEMON GAMES"));
  return '<article class="game-card">'+
   '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+name+'</h3><span class="pill">'+category+'</span></div>'+
@@ -1930,6 +1920,14 @@ document.addEventListener("error",e=>{
 
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
+ recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store("lemon-recent-v3",recent);
+ renderRecent();
+ if(game.externalLaunch){
+  const tab=window.open(game.url,"_blank");
+  if(tab)tab.opener=null;
+  else toast("Allow pop-ups to open the official game host.");
+  return;
+ }
  activeGame=game;
  setPlayerZoom(1);
  $("playerTitle").textContent=game.emoji+" "+game.name;
@@ -1939,8 +1937,6 @@ function openGame(id){
  document.body.style.overflow="hidden";
  clearTimeout(loadTimer);
  frame.src=game.url;
- recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store("lemon-recent-v3",recent);
- renderRecent();
  loadTimer=setTimeout(()=>{
   if(activeGame===game&&!loading.classList.contains("hidden")){
    loading.classList.add("hidden");
