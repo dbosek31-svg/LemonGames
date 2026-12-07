@@ -162,7 +162,7 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 <div class="field"><label for="gameDescription">Description</label><textarea id="gameDescription" maxlength="180" placeholder="What do players do?"></textarea></div>
 <div class="field"><label for="gameFile">Single-file HTML game</label><input id="gameFile" type="file" accept=".html,.htm,text/html" required></div>
 <div class="preview"><img id="thumbnailPreview" alt="Thumbnail preview" hidden><span id="thumbnailHint">Choose the thumbnail visitors will see in the public game library.</span></div>
-<p class="note">Upload one self-contained HTML file (up to 3 MB) and a thumbnail (up to 2 MB). It is stored online, not just in this browser.</p><button id="addGameButton" type="submit">Publish game</button><p id="formMessage" class="status" role="status"></p>
+<p class="note">Upload one self-contained HTML file (up to 40 MiB; compressed before storage) and a thumbnail (up to 2 MiB). Compressed HTML must fit the 24 MiB storage limit. It is stored online for everyone.</p><button id="addGameButton" type="submit">Publish game</button><p id="formMessage" class="status" role="status"></p>
 </form></section>
 <section class="panel"><h2>Published games</h2><p class="note">These built-in games stay in the public library.</p><div id="builtinList"></div></section>
 </div>
@@ -259,12 +259,16 @@ $("logout").addEventListener("click",async()=>{try{await api("/api/admin/logout"
 $("gameForm").addEventListener("submit",async event=>{
  event.preventDefault();const button=$("addGameButton"),file=$("gameFile").files[0],thumbnail=$("gameThumbnail").files[0],name=$("gameName").value.trim();
  if(!name||!file||!thumbnail){status("formMessage","Add the game name, HTML file, and thumbnail.","error");return;}
- if(!/\.html?$/i.test(file.name)||file.size>3*1024*1024){status("formMessage","Choose a complete .html file no larger than 3 MB.","error");return;}
+ if(!/\.html?$/i.test(file.name)||file.size>40*1024*1024){status("formMessage","Choose a complete .html file no larger than 40 MiB.","error");return;}
  if(!["image/png","image/jpeg","image/webp","image/gif"].includes(thumbnail.type)||thumbnail.size>2*1024*1024){status("formMessage","Choose a PNG, JPG, WEBP, or GIF thumbnail up to 2 MB.","error");return;}
- button.disabled=true;button.textContent="Publishing…";status("formMessage","Uploading to the shared game library…");
+ button.disabled=true;button.textContent="Compressing…";status("formMessage","Compressing the HTML file in your browser…");
  try{
+  if(typeof CompressionStream!=="function")throw new Error("Your browser does not support large-file compression. Update Chrome and try again.");
+  const compressedHtml=await new Response(file.stream().pipeThrough(new CompressionStream("gzip"))).blob();
+  if(compressedHtml.size>24*1024*1024)throw new Error("This file is still larger than the 24 MiB storage limit after compression.");
+  button.textContent="Uploading…";status("formMessage","Uploading the compressed game to the shared library…");
   const data=new FormData();data.set("name",name);data.set("category",$("gameCategory").value);data.set("description",$("gameDescription").value.trim());
-  data.set("html",file,file.name);data.set("thumbnail",thumbnail,thumbnail.name);
+  data.set("html",compressedHtml,file.name+".gz");data.set("htmlEncoding","gzip");data.set("htmlOriginalSize",String(file.size));data.set("thumbnail",thumbnail,thumbnail.name);
   await api("/api/admin/games",{method:"POST",body:data});
   $("gameForm").reset();$("thumbnailPreview").hidden=true;$("thumbnailHint").textContent="Choose the thumbnail visitors will see in the public game library.";
   if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl="";}
