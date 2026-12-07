@@ -1,4 +1,4 @@
-const CACHE_NAME = "lemon-games-v30";;;
+const CACHE_NAME = "lemon-games-v31";;;
 const CORE = [
   "./",
   "./index.html",
