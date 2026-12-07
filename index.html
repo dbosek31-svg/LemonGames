@@ -1248,7 +1248,7 @@ main{
       </a>
     </section>
 
-    <div class="section-head"><div><h2>Popular games</h2><p>Find a favorite, try something new, and jump back into your recent games.</p></div><button class="text-link" data-page="games">See all games →</button></div>
+    <div class="section-head"><div><h2>Full game collection</h2><p>Every available LemonGames title is shown below. Search or use categories to narrow it down.</p></div><span class="result-count" id="homeGameCount">77 games</span></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
 
   </section>
@@ -2275,8 +2275,8 @@ function renderCategoryFilters(){
  el.innerHTML=cats.map(c=>'<button class="filter'+(c===activeCat?" active":"")+'" type="button" data-cat="'+escapeHtml(c)+'">'+escapeHtml(c)+'</button>').join("");
 }
 function renderHome(){
- const visibleGames=games.filter(g=>!g.bottom).slice(0,12);
- renderGrid("homeFeatured",visibleGames,"homeEmpty");
+ // Show the entire public collection on the homepage, not just a 12-game preview.
+ renderGrid("homeFeatured",games,"homeEmpty","homeGameCount");
 }
 function renderGames(){
  const q=$("globalSearch").value.trim().toLowerCase();
