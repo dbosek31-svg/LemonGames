@@ -4,16 +4,14 @@ Live site: https://dbosek31-svg.github.io/LemonGames/
 
 ## Public game library
 
-The built-in public catalog contains only:
+The public catalog includes browser games hosted locally and clearly labelled fan-made alternatives.
 
-- Temple Run 2
-- Snow Rider 3D
-- Retro Bowl
-- Crazy Cattle 3D
+- Drive Mad (Fan Version): a self-hosted hill-driving game inspired by the original
+- Subway Runner: a self-hosted endless runner inspired by the subway-runner genre
+- FableDevil: a separate MIT-licensed trap platformer fan game
+- Infinite Craft (Fan Game): a Nova Craft element-combination project pinned to a fixed source revision
 
-The order is shuffled when the games page loads. There is no single featured-game banner. Other game source folders and assets remain in the repository, but they are not listed in the public catalog.
-
-Crazy Cattle 3D is currently embedded from its hosted HTML5 page; it is not stored in this repository.
+Monkey Mart is temporarily hidden from the public catalog while its game source is repaired. The existing EaglercraftX entry has not been replaced with additional client builds.
 
 ## Admin panel
 
@@ -28,3 +26,6 @@ Uploads currently support one self-contained HTML file (up to 3 MB) and one PNG,
 The public game catalog and uploads use a Cloudflare Worker API backed by D1 and Workers KV. The frontend is hosted on GitHub Pages. The API restricts browser requests to the Lemon Games site origin, validates uploaded HTML and image files, and requires an authenticated admin session for management endpoints.
 
 See `THIRD_PARTY_NOTICES.md` for imported game licensing and attribution.
+
+
+The Drive Mad-style and Subway Runner games run from local Lemon Games HTML files and do not require a third-party game-site iframe. FableDevil's source license is included in its game folder.
