@@ -288,6 +288,10 @@ body{background:radial-gradient(ellipse at 82% -15%,color-mix(in srgb,var(--lemo
 .player-actions{flex-wrap:wrap}.player-action:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:700px){.theme-panel{top:118px;right:10px}.player-actions{gap:4px}.player-action{padding:7px 7px;font-size:9px}}
 
+
+.theme-toggle{width:58px!important;padding:0 8px!important;font-size:10px!important;font-weight:900!important;letter-spacing:.01em}
+.blosl-app-icon{display:grid!important;place-items:center!important;background:transparent!important;border:1px solid var(--line)!important;color:var(--muted)!important;box-shadow:none!important}
+.blosl-app-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <style id="blosl-app-tile">
 .blosl-app-tile{display:flex;align-items:center;gap:14px;max-width:580px;padding:15px 17px;border:1px solid #ffe2344d;border-radius:18px;background:linear-gradient(120deg,#ffe23414,#13231d 70%);color:var(--text);transition:transform .16s,border-color .16s,box-shadow .16s}
@@ -1222,7 +1226,7 @@ main{
     <div class="nav-right">
       <label class="searchbox" aria-label="Search games"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games…" autocomplete="off"></label>
       <button class="nav-icon" id="randomGame" type="button" aria-label="Pick a random game" title="Random game">🎲</button>
-      <button class="nav-icon theme-toggle" id="themeToggle" type="button" aria-label="Change site colors" title="Change site colors">◐</button>
+      <button class="nav-icon theme-toggle" id="themeToggle" type="button" aria-label="Site color settings" title="Site color settings">Colors</button>
     </div>
   </nav>
 </header>
@@ -1277,7 +1281,7 @@ main{
     <section class="app-section" aria-labelledby="appsTitle">
       <div class="section-head"><div><h2 id="appsTitle">Apps &amp; tools</h2><p>Useful tools alongside your games.</p></div></div>
       <a class="blosl-app-tile" href="https://www.google.com/ai" target="_blank" rel="noopener noreferrer" aria-label="Open Google AI Mode">
-        <span class="blosl-app-icon" aria-hidden="true">✦</span>
+        <span class="blosl-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5M6 6l3.2 3.2M14.8 14.8L18 18M18 6l-3.2 3.2M9.2 14.8L6 18"/></svg></span>
         <span class="blosl-app-copy"><strong>Google AI Mode</strong><small>Ask questions, explore topics, upload images and files, and continue conversations.</small></span>
         <span class="blosl-app-action">Open AI ↗</span>
       </a>
