@@ -159,8 +159,8 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 <header><div class="brand">🍋 Lemon <b>Games</b> Admin</div><a href="./index.html">← Back to games</a></header>
 <main>
 <section id="loginView" class="login-wrap">
-<h1>Admin access</h1><p class="sub">Manage games published for everyone and view live site activity.</p>
-<form id="loginForm" class="panel"><div class="field"><label for="password">Admin password</label><input id="password" type="password" inputmode="numeric" autocomplete="current-password" required></div><button type="submit">Enter admin panel</button><p id="loginMessage" class="status" role="status"></p></form>
+<h1>Admin access</h1><p class="sub">Enter the admin code to unlock the dashboard. Visitor details remain hidden until access is approved.</p>
+<form id="loginForm" class="panel"><div class="field"><label for="password">Admin code</label><input id="password" type="password" inputmode="numeric" autocomplete="current-password" required></div><button type="submit">Enter admin panel</button><p id="loginMessage" class="status" role="status"></p></form>
 
 </section>
 <section id="dashboard" hidden>
@@ -186,7 +186,7 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id),API="https://lemon-games-api.danielbosek31.workers.dev";
-const BUILTIN=[["Temple Run 2","Runner","🏃"],["Snow Rider 3D","Runner","❄️"],["Retro Bowl","Sports","🏈"],["Crazy Cattle 3D","Arcade","🐑"],["Geometry Dash","Action","🔷"],["Geometry Dash World","Action","⚡"],["Geometry Dash Spam","Action","🌊"],["Basketball Stars","Sports","🏀"],["Ragdoll Hit","Action","🥊"],["Moto X3M Winter","Racing","🏍️"],["EaglercraftX","Sandbox","🧱"],["Infinite Craft (Fan Game)","Puzzle","🧪"],["Bloons TD","Strategy","🎈"],["ULTRAKILL","Action","🔥"],["Melon Playground","Sandbox","🍉"],["Granny","Horror","👵"],["Baldi's Basics Plus","Horror","🍎"],["Baldi's Basics Classic","Horror","📏"],["Spacebar Clicker","Action","⌨️"],["Snake","Arcade","🐍"],["Block Drop","Puzzle","🧱"],["Cookie Clicker","Clicker","🍪"],["Doge Miner","Clicker","🐕"],["Breakout","Arcade","🧱"],["Bubble Shooter","Arcade","🫧"],["Air Hockey","Sports","🏒"],["Mini Golf","Sports","⛳"],["Bowling","Sports","🎳"],["Hoop Shot","Sports","🏀"],["Penalty Kick","Sports","⚽"],["Neon Pinball","Arcade","🪩"],["Fruit Slice","Arcade","🔪"],["Cross Road","Runner","🐔"],["Dino Run","Runner","🦖"],["Box Runner","Runner","📦"],["Ice Breaker","Arcade","🧊"],["Gem Match","Puzzle","💎"],["Pipe Connect","Puzzle","🔧"],["Color Flood","Puzzle","🎨"],["Lights Out","Puzzle","💡"],["Slide Puzzle","Puzzle","🧩"],["Tower of Hanoi","Puzzle","🗼"],["Jigsaw Lite","Puzzle","🧩"],["Tangram Puzzle","Puzzle","🔺"],["Train Switcher","Puzzle","🚂"],["Connect Four","Board","🔴"],["Checkers","Board","⚫"],["Reversi","Board","⚪"],["Gomoku","Board","⭕"],["Mancala","Board","🪨"],["Snakes and Ladders","Board","🎲"],["Tic Tac Toe","Board","❌"],["Memory Match","Memory","🃏"],["Symbol Match","Memory","✨"],["Simon Says","Memory","🎛️"],["Piano Tap","Music","🎹"],["Dance Arrows","Music","💃"],["Typing Racer","Arcade","⌨️"],["Flags Quiz","Puzzle","🏁"],["Shadow Guess","Puzzle","🕵️"],["Pixel Painter","Sandbox","🖌️"],["Etch A Sketch","Sandbox","✏️"],["Plants Vs Zombies","Strategy","🌻"],["Five Nights at Freddy's 1","FNAF","🐻"],["Five Nights at Freddy's 2","FNAF","🦊"],["Five Nights at Freddy's 3","FNAF","🐰"],["Five Nights at Freddy's 4","FNAF","😈"],["Five Nights at Freddy's Pizzeria Simulator","FNAF","🍕"],["Fnaf World","FNAF","🌍"]];
+const BUILTIN=[["Temple Run 2","Runner","🏃"],["Snow Rider 3D","Runner","❄️"],["Retro Bowl","Sports","🏈"],["Crazy Cattle 3D","Arcade","🐑"],["Geometry Dash","Action","🔷"],["Geometry Dash World","Action","⚡"],["Geometry Dash Spam","Action","🌊"],["Basketball Stars","Sports","🏀"],["Ragdoll Hit","Action","🥊"],["Moto X3M Winter","Racing","🏍️"],["EaglercraftX","Sandbox","🧱"],["Infinite Craft (Fan Game)","Puzzle","🧪"],["Bloons TD","Strategy","🎈"],["ULTRAKILL","Action","🔥"],["Melon Playground","Sandbox","🍉"],["Granny","Horror","👵"],["Baldi's Basics Plus","Horror","🍎"],["Baldi's Basics Classic","Horror","📏"],["Spacebar Clicker","Action","⌨️"],["Snake","Arcade","🐍"],["Block Drop","Puzzle","🧱"],["Cookie Clicker","Clicker","🍪"],["Doge Miner","Clicker","🐕"],["Breakout","Arcade","🧱"],["Bubble Shooter","Arcade","🫧"],["Air Hockey","Sports","🏒"],["Mini Golf","Sports","⛳"],["Bowling","Sports","🎳"],["Hoop Shot","Sports","🏀"],["Penalty Kick","Sports","⚽"],["Neon Pinball","Arcade","🪩"],["Fruit Slice","Arcade","🔪"],["Cross Road","Runner","🐔"],["Dino Run","Runner","🦖"],["Box Runner","Runner","📦"],["Ice Breaker","Arcade","🧊"],["Gem Match","Puzzle","💎"],["Pipe Connect","Puzzle","🔧"],["Color Flood","Puzzle","🎨"],["Lights Out","Puzzle","💡"],["Slide Puzzle","Puzzle","🧩"],["Tower of Hanoi","Puzzle","🗼"],["Jigsaw Lite","Puzzle","🧩"],["Tangram Puzzle","Puzzle","🔺"],["Train Switcher","Puzzle","🚂"],["Connect Four","Board","🔴"],["Checkers","Board","⚫"],["Reversi","Board","⚪"],["Gomoku","Board","⭕"],["Mancala","Board","🪨"],["Tic Tac Toe","Board","❌"],["Memory Match","Memory","🃏"],["Symbol Match","Memory","✨"],["Simon Says","Memory","🎛️"],["Piano Tap","Music","🎹"],["Dance Arrows","Music","💃"],["Typing Racer","Arcade","⌨️"],["Flags Quiz","Puzzle","🏁"],["Shadow Guess","Puzzle","🕵️"],["Pixel Painter","Sandbox","🖌️"],["Etch A Sketch","Sandbox","✏️"],["Plants Vs Zombies","Strategy","🌻"],["Five Nights at Freddy's 1","FNAF","🐻"],["Five Nights at Freddy's 2","FNAF","🦊"],["Five Nights at Freddy's 3","FNAF","🐰"],["Five Nights at Freddy's 4","FNAF","😈"],["Five Nights at Freddy's Pizzeria Simulator","FNAF","🍕"],["Fnaf World","FNAF","🌍"]];
 let token="",previewUrl="",refreshTimer=null;
 function status(id,message,kind){const el=$(id);el.textContent=message;el.className="status"+(kind?" "+kind:"");}
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -270,7 +270,7 @@ $("loginForm").addEventListener("submit",async event=>{
  button.disabled=true;status("loginMessage","Signing in…");
  try{
   const result=await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:$("password").value})});
-  token=result.token;sessionStorage.setItem("lemon-admin-token",token);$("password").value="";status("loginMessage","Signed in.","good");showDashboard();
+  token=result.token;$("password").value="";status("loginMessage","Signed in.","good");showDashboard();
  }catch(error){$("password").value="";status("loginMessage",error.message,"error");}
  finally{button.disabled=false;}
 });
@@ -332,10 +332,7 @@ $("customList").addEventListener("click",async event=>{
 $("builtinSearch").addEventListener("input",renderBuiltins);
 $("customSearch").addEventListener("input",()=>renderGames(currentCustomGames));
 $("refreshPresence").addEventListener("click",refreshVisitors);
-async function resumeSession(){
- try{const saved=sessionStorage.getItem("lemon-admin-token");if(!saved)return;token=saved;await api("/api/admin/games");showDashboard();}
- catch(_){clearLogin();}
-}
-resumeSession();
+// Always show the code form first; visitor details remain hidden until backend authentication succeeds.
+clearLogin();
 })();
 </script></body></html>

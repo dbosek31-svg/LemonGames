@@ -1210,6 +1210,38 @@ main{
   #snowCanvas{display:none!important}
 }
 </style>
+<style id="lemon-clean-settings-and-snow">
+.hero{min-height:270px!important;max-height:none!important;width:min(100%,1180px)!important;margin:0 auto 22px!important;padding:30px clamp(22px,3.3vw,44px)!important;grid-template-columns:minmax(0,1fr) minmax(250px,.72fr)!important;gap:clamp(18px,3vw,38px)!important}
+.hero-copy{max-width:560px!important}.hero h1{font-size:clamp(39px,4.4vw,61px)!important;line-height:1!important;margin:0 0 10px!important}.hero-copy p{margin:0!important;font-size:13px!important;color:#d2e0d2!important}
+.hero .holiday-spot{display:block!important;justify-self:end!important;width:min(100%,330px)!important;min-width:0!important;padding:0!important;text-align:left!important;cursor:pointer!important}
+.hero .holiday-spot-media{display:block!important;overflow:hidden!important;border-radius:15px!important}.hero .holiday-spot-media img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.hero .holiday-spot-tag,.hero .holiday-spot-foot{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}.hero .holiday-spot-foot{display:block!important}
+@media(max-width:900px){.hero{min-height:0!important;grid-template-columns:1fr!important;padding:25px 22px!important}.hero .holiday-spot{justify-self:start!important;width:min(100%,430px)!important}}
+@media(max-width:560px){.hero{padding:24px 17px!important}.hero h1{font-size:clamp(38px,11vw,53px)!important}}
+.nav-tab[data-page="home"]::before{content:"🏠"!important;font-size:17px!important}.nav-tab[data-page="games"]::before{content:"🎮"!important;font-size:17px!important}.nav-tab[data-page="recent"]::before{content:"🕘"!important;font-size:17px!important}
+.nav-tab.blosl-link::before{content:"🤖"!important;font-size:17px!important}.nav-tab.admin-link::before{content:"🔐"!important;font-size:17px!important}.nav-tab.blosl-link svg,.nav-tab.admin-link svg{display:none!important}.nav-tab.blosl-link,.nav-tab.admin-link{gap:7px!important}
+#themeToggle{width:44px!important;height:44px!important;padding:0!important;font-size:19px!important;display:grid!important;place-items:center!important}
+.theme-panel{width:min(360px,calc(100vw - 24px))!important;max-height:min(78vh,650px)!important;overflow:auto!important;padding:17px!important;z-index:120!important}
+.settings-section{margin-top:15px!important}.settings-section h3{margin:0 0 9px!important;color:var(--text)!important;font:800 11px/1.2 Nunito,system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.wallpaper-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.wallpaper-choice{min-width:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;align-items:stretch!important;padding:6px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--panel2)!important;color:var(--text)!important;font-size:10px!important}
+.wallpaper-choice>span:last-child{text-align:center!important;font-weight:800!important}.wallpaper-choice.selected{border-color:var(--lemon)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--lemon) 25%,transparent)!important}
+.wallpaper-preview{display:block!important;height:42px!important;border-radius:8px!important;border:1px solid #ffffff20!important}
+.wallpaper-classic{background:radial-gradient(circle at 70% 20%,#31443c,#10171f 72%)!important}
+.wallpaper-aurora{background:radial-gradient(ellipse at 25% 20%,#1a987c 0,transparent 42%),radial-gradient(ellipse at 75% 40%,#5649a9 0,transparent 45%),#09111e!important}
+.wallpaper-snowfield{background:linear-gradient(160deg,#a8c7df 0%,#dcebf3 48%,#718eab 49%,#1c3045 100%)!important}
+.wallpaper-ocean{background:radial-gradient(ellipse at 50% 100%,#087f9b 0,transparent 58%),linear-gradient(135deg,#07182c,#102e52)!important}
+.wallpaper-sunset{background:linear-gradient(155deg,#2b1743 0%,#a34050 48%,#f49a4b 100%)!important}
+.wallpaper-midnight{background:radial-gradient(circle at 18% 28%,#7486b7 0 1px,transparent 2px),radial-gradient(circle at 72% 65%,#8ca5d9 0 1px,transparent 2px),linear-gradient(145deg,#050711,#171a32)!important}
+body[data-wallpaper="classic"]{background:radial-gradient(ellipse at 82% -15%,color-mix(in srgb,var(--lemon) 12%,transparent),transparent 42%),radial-gradient(ellipse at 4% 36%,color-mix(in srgb,var(--mint) 10%,transparent),transparent 36%),var(--bg)!important;background-attachment:fixed!important}
+body[data-wallpaper="aurora"]{background:radial-gradient(ellipse at 18% 0%,#1b8e7850,transparent 34rem),radial-gradient(ellipse at 82% 18%,#6550ad42,transparent 34rem),linear-gradient(145deg,#08131d,#0b1324 60%,#101425)!important;background-attachment:fixed!important}
+body[data-wallpaper="snowfield"]{background:radial-gradient(ellipse at 52% -15%,#d5edf655,transparent 35rem),linear-gradient(160deg,#15293a 0%,#243e56 54%,#101b2b 100%)!important;background-attachment:fixed!important}
+body[data-wallpaper="ocean"]{background:radial-gradient(ellipse at 15% 5%,#087f9b45,transparent 32rem),radial-gradient(ellipse at 88% 60%,#1455a044,transparent 34rem),linear-gradient(145deg,#061522,#092238 65%,#071522)!important;background-attachment:fixed!important}
+body[data-wallpaper="sunset"]{background:radial-gradient(ellipse at 20% 0%,#f0844a3d,transparent 32rem),radial-gradient(ellipse at 90% 40%,#a33c6650,transparent 32rem),linear-gradient(145deg,#21152b,#291729 60%,#10131c)!important;background-attachment:fixed!important}
+body[data-wallpaper="midnight"]{background:radial-gradient(circle at 14% 22%,#b0c5ff 0 1px,transparent 2px),radial-gradient(circle at 74% 64%,#8da2df 0 1px,transparent 2px),radial-gradient(ellipse at 50% 0%,#22294b,transparent 45rem),#070914!important;background-attachment:fixed!important}
+#snowCanvas{display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important;z-index:30!important;pointer-events:none!important;opacity:.62!important}
+@media(prefers-reduced-motion:reduce){#snowCanvas{display:none!important}}
+</style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -1218,62 +1250,55 @@ main{
     <a class="brand" href="#home" data-page="home"><span class="brand-mark">🍋</span><span class="brand-wordmark">Lemon <em>Games</em></span></a>
     <div class="navlinks">
       <button class="nav-tab active" data-page="home" type="button" title="Home" aria-label="Home">Home</button>
-      <button class="nav-tab" data-page="games" type="button" title="Games" aria-label="Games">Games</button>
+      <button class="nav-tab" data-page="games" type="button" title="Catalog" aria-label="Catalog">Catalog</button>
       <button class="nav-tab" data-page="recent" type="button" title="Recent" aria-label="Recent">Recent</button>
       <a class="nav-tab blosl-link" href="https://www.google.com/ai" target="_blank" rel="noopener noreferrer" title="Open Google AI Mode" aria-label="Google AI Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5M6 6l3.2 3.2M14.8 14.8L18 18M18 6l-3.2 3.2M9.2 14.8L6 18"/></svg><span>AI</span></a>
       <a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16"/><circle cx="8" cy="7.5" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="10" cy="16.5" r="1.2"/></svg><span>Admin</span></a>
     </div>
     <div class="nav-right">
       <label class="searchbox" aria-label="Search games"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games…" autocomplete="off"></label>
-      <button class="nav-icon" id="randomGame" type="button" aria-label="Pick a random game" title="Random game">🎲</button>
-      <button class="nav-icon theme-toggle" id="themeToggle" type="button" aria-label="Site color settings" title="Site color settings">Colors</button>
+      <button class="nav-icon theme-toggle" id="themeToggle" type="button" aria-label="Settings" title="Settings">⚙️</button>
     </div>
   </nav>
 </header>
-<div class="theme-panel" id="themePanel" hidden aria-label="Site color settings">
-  <div class="theme-panel-head"><strong>Site colors</strong><button id="closeThemePanel" type="button" aria-label="Close color settings">×</button></div>
-  <p>Pick a background and accent color for Lemon Games.</p>
-  <div class="theme-swatches">
-    <button type="button" class="theme-swatch" data-theme="lemon"><i style="--swatch:#f7dc5b"></i><span>Lemon</span></button>
-    <button type="button" class="theme-swatch" data-theme="ocean"><i style="--swatch:#49b8d0"></i><span>Ocean</span></button>
-    <button type="button" class="theme-swatch" data-theme="violet"><i style="--swatch:#a78bfa"></i><span>Violet</span></button>
-    <button type="button" class="theme-swatch" data-theme="rose"><i style="--swatch:#fb7185"></i><span>Rose</span></button>
-    <button type="button" class="theme-swatch" data-theme="emerald"><i style="--swatch:#4ade80"></i><span>Emerald</span></button>
-    <button type="button" class="theme-swatch" data-theme="sunset"><i style="--swatch:#fb923c"></i><span>Sunset</span></button>
-    <button type="button" class="theme-swatch" data-theme="ice"><i style="--swatch:#93c5fd"></i><span>Ice</span></button>
-  </div>
+<div class="theme-panel" id="themePanel" hidden aria-label="Settings">
+  <div class="theme-panel-head"><strong>Settings</strong><button id="closeThemePanel" type="button" aria-label="Close settings">×</button></div>
+  <p>Choose a color theme and a wallpaper. Changes save on this device and are available to everyone using it.</p>
+  <section class="settings-section" aria-label="Color themes"><h3>Color theme</h3>
+    <div class="theme-swatches">
+      <button type="button" class="theme-swatch" data-theme="lemon"><i style="--swatch:#f7dc5b"></i><span>Lemon</span></button>
+      <button type="button" class="theme-swatch" data-theme="ocean"><i style="--swatch:#49b8d0"></i><span>Ocean</span></button>
+      <button type="button" class="theme-swatch" data-theme="violet"><i style="--swatch:#a78bfa"></i><span>Violet</span></button>
+      <button type="button" class="theme-swatch" data-theme="rose"><i style="--swatch:#fb7185"></i><span>Rose</span></button>
+      <button type="button" class="theme-swatch" data-theme="emerald"><i style="--swatch:#4ade80"></i><span>Emerald</span></button>
+      <button type="button" class="theme-swatch" data-theme="sunset"><i style="--swatch:#fb923c"></i><span>Sunset</span></button>
+      <button type="button" class="theme-swatch" data-theme="ice"><i style="--swatch:#93c5fd"></i><span>Ice</span></button>
+    </div>
+  </section>
+  <section class="settings-section" aria-label="Wallpapers"><h3>Wallpaper</h3>
+    <div class="wallpaper-grid">
+      <button type="button" class="wallpaper-choice" data-wallpaper="classic"><span class="wallpaper-preview wallpaper-classic"></span><span>Classic</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="aurora"><span class="wallpaper-preview wallpaper-aurora"></span><span>Aurora</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="snowfield"><span class="wallpaper-preview wallpaper-snowfield"></span><span>Snowfield</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="ocean"><span class="wallpaper-preview wallpaper-ocean"></span><span>Ocean</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="sunset"><span class="wallpaper-preview wallpaper-sunset"></span><span>Sunset</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="midnight"><span class="wallpaper-preview wallpaper-midnight"></span><span>Midnight</span></button>
+    </div>
+  </section>
 </div>
 
 <main>
   <section class="page active" id="page-home">
     <div class="hero">
-      <div class="xmas-garland" aria-hidden="true">
-        <svg viewBox="0 0 1200 34" preserveAspectRatio="none">
-          <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="#2f5e48" stroke-width="2.5"/>
-          <circle class="xmas-bulb" cx="75" cy="14" r="5" fill="#e63946"/>
-          <circle class="xmas-bulb" cx="155" cy="16" r="5" fill="#ffe234"/>
-          <circle class="xmas-bulb" cx="235" cy="12" r="5" fill="#52b788"/>
-          <circle class="xmas-bulb" cx="315" cy="8" r="5" fill="#fff3b0"/>
-          <circle class="xmas-bulb" cx="395" cy="13" r="5" fill="#e63946"/>
-          <circle class="xmas-bulb" cx="475" cy="14" r="5" fill="#ffe234"/>
-          <circle class="xmas-bulb" cx="555" cy="10" r="5" fill="#52b788"/>
-          <circle class="xmas-bulb" cx="645" cy="10" r="5" fill="#fff3b0"/>
-          <circle class="xmas-bulb" cx="725" cy="14" r="5" fill="#e63946"/>
-          <circle class="xmas-bulb" cx="805" cy="13" r="5" fill="#ffe234"/>
-          <circle class="xmas-bulb" cx="885" cy="8" r="5" fill="#52b788"/>
-          <circle class="xmas-bulb" cx="965" cy="12" r="5" fill="#fff3b0"/>
-          <circle class="xmas-bulb" cx="1045" cy="16" r="5" fill="#e63946"/>
-          <circle class="xmas-bulb" cx="1125" cy="14" r="5" fill="#ffe234"/>
-        </svg>
-      </div>
       <div class="hero-copy">
-        <span class="eyebrow">THE FREE BROWSER ARCADE</span>
         <h1>Lemon <span>Games</span></h1>
-        <p>Pick a game and jump straight in. Explore arcade favorites, racing challenges, platformers, and more — all in one place.</p>
-        <div class="hero-actions">
-          <button class="btn-primary" data-page="games">Browse all games <span>→</span></button>
-        </div>
+        <p>Find something fun to play.</p>
       </div>
+      <button class="holiday-spot" type="button" data-play="snow-rider-3d" aria-label="Play featured game Snow Rider 3D">
+        <span class="holiday-spot-tag"><span>FEATURED GAME</span><span>PLAY NOW ↗</span></span>
+        <span class="holiday-spot-media"><img src="./games/assets/covers/snow-rider.svg" alt="Snow Rider 3D thumbnail"></span>
+        <span class="holiday-spot-foot"><strong>Snow Rider 3D</strong><small>Featured on Lemon Games</small></span>
+      </button>
 
     </div>
 
@@ -1294,7 +1319,7 @@ main{
 
   <section class="page" id="page-games">
     <div class="section-head"><div><h2>All games</h2><p>Your complete browser games collection, curated with favorites up top.</p></div><span class="result-count" id="gameCount">0 games</span></div>
-    <div class="toolbar"><div class="filters" id="categoryFilters"></div><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="random">Featured order</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
+    <div class="toolbar"><div class="filters" id="categoryFilters"></div><label class="sort-label">Sort <select id="sortGames" aria-label="Sort games"><option value="featured">Featured order</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="recent">Recently played</option></select></label></div>
     <div class="grid" id="gameGrid"></div>
     <div class="empty" id="gameEmpty">No games match that search. Try another title or category.</div>
   </section>
@@ -1354,8 +1379,8 @@ let games = [
     "category": "Runner",
     "emoji": "❄️",
     "description": "Ride down snowy slopes, dodge obstacles, and collect gifts.",
-    "image": "https://gamebiz.com/img/snow-rider-3d-poster.jpg",
-    "url": "https://gamebiz.com/game/snow-rider-3d",
+    "image": "./games/assets/covers/snow-rider.svg",
+    "url": "./games/snow-rider-3d/",
     "embedded": true,
     "hosted": false
   },
@@ -1889,17 +1914,6 @@ let games = [
     "hosted": true
   },
   {
-    "id": "snakes-ladders",
-    "name": "Snakes and Ladders",
-    "category": "Board",
-    "emoji": "🎲",
-    "description": "Roll the dice, climb lucky ladders, and avoid sliding snakes.",
-    "image": "./games/assets/covers/snakes-ladders.svg",
-    "url": "./games/snakes-ladders/",
-    "embedded": true,
-    "hosted": true
-  },
-  {
     "id": "tic-tac-toe",
     "name": "Tic Tac Toe",
     "category": "Board",
@@ -2148,7 +2162,17 @@ function applyTheme(name,save=true){
  document.querySelectorAll(".theme-swatch").forEach(button=>button.classList.toggle("selected",button.dataset.theme===document.body.dataset.theme));
  if(save){try{localStorage.setItem("lemon-color-theme",document.body.dataset.theme)}catch(_){}}
 }
-try{applyTheme(localStorage.getItem("lemon-color-theme")||"lemon",false)}catch(_){applyTheme("lemon",false)}
+function applyWallpaper(name,save=true){
+ const valid=["classic","aurora","snowfield","ocean","sunset","midnight"];
+ const selected=valid.includes(name)?name:"classic";
+ document.body.dataset.wallpaper=selected;
+ document.querySelectorAll(".wallpaper-choice").forEach(button=>button.classList.toggle("selected",button.dataset.wallpaper===selected));
+ if(save){try{localStorage.setItem("lemon-wallpaper",selected)}catch(_){}}
+}
+try{
+ applyTheme(localStorage.getItem("lemon-color-theme")||"lemon",false);
+ applyWallpaper(localStorage.getItem("lemon-wallpaper")||"classic",false);
+}catch(_){applyTheme("lemon",false);applyWallpaper("classic",false)}
 
 let activeGame=null,toastTimer=null,loadTimer=null,activeCat="All";
 let accessBlocked=false;
@@ -2258,7 +2282,7 @@ function renderHome(){
 function renderGames(){
  const q=$("globalSearch").value.trim().toLowerCase();
  let list=games.filter(g=>(activeCat==="All"||g.category===activeCat)&&(!q||(g.name+" "+g.category+" "+g.description).toLowerCase().includes(q)));
- const sort=$("sortGames")?.value||"random";
+ const sort=$("sortGames")?.value||"featured";
  if(sort==="az")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
  else if(sort==="za")list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
  else if(sort==="recent")list=[...list].sort((a,b)=>{const ai=recent.indexOf(a.id),bi=recent.indexOf(b.id);return (ai<0?999:ai)-(bi<0?999:bi)});
@@ -2326,17 +2350,14 @@ $("globalSearch").addEventListener("input",()=>{
  if(location.hash!=="#games")setPage("games");
  renderGames();
 });
-$("randomGame").addEventListener("click",()=>{
- const pool=games.filter(g=>!g.bottom);
- const source=pool.length?pool:games;
- if(!source.length){toast("Add your first game in GitHub to use Random Game.");return;}
- const g=source[Math.floor(Math.random()*source.length)];openGame(g.id);
-});
+
 $("themeToggle").addEventListener("click",event=>{event.stopPropagation();$("themePanel").hidden=!$("themePanel").hidden;});
 $("closeThemePanel").addEventListener("click",()=>$("themePanel").hidden=true);
 $("themePanel").addEventListener("click",event=>{
- const button=event.target.closest("[data-theme]");if(!button)return;
- applyTheme(button.dataset.theme);toast("Color theme changed.");
+ const themeButton=event.target.closest("[data-theme]");
+ if(themeButton){applyTheme(themeButton.dataset.theme);toast("Color theme changed.");return;}
+ const wallpaperButton=event.target.closest("[data-wallpaper]");
+ if(wallpaperButton){applyWallpaper(wallpaperButton.dataset.wallpaper);toast("Wallpaper changed.");}
 });
 document.addEventListener("click",event=>{if(!$("themePanel").contains(event.target)&&event.target!==$("themeToggle"))$("themePanel").hidden=true;});
 $("close").addEventListener("click",closeGame);
@@ -2409,25 +2430,22 @@ $("sortGames").addEventListener("change",renderGames);
  const canvas=$("snowCanvas");
  if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const ctx=canvas.getContext("2d");if(!ctx)return;
- let w=0,h=0;
- function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
- resize();
- window.addEventListener("resize",resize);
- const flakes=Array.from({length:34},()=>({
-  x:Math.random()*w,y:Math.random()*h,
-  r:Math.random()*1.8+0.8,
-  vy:Math.random()*0.45+0.25,
-  vx:(Math.random()-0.5)*0.3,
-  a:Math.random()*0.32+0.15
+ let w=0,h=0,dpr=1;
+ function resize(){
+  dpr=Math.min(2,window.devicePixelRatio||1);w=window.innerWidth;h=window.innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ resize();window.addEventListener("resize",resize,{passive:true});
+ const flakes=Array.from({length:92},()=>({
+  x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.65,vy:Math.random()*.9+.35,
+  vx:(Math.random()-.5)*.34,a:Math.random()*.48+.2,phase:Math.random()*Math.PI*2
  }));
- function step(){
-  ctx.clearRect(0,0,w,h);
+ function step(now){
+  ctx.clearRect(0,0,w,h);const wind=Math.sin(now*.00022)*.26;
   for(const f of flakes){
-   f.y+=f.vy;f.x+=f.vx;
-   if(f.y>h){f.y=-4;f.x=Math.random()*w;}
-   if(f.x>w)f.x=0;if(f.x<0)f.x=w;
-   ctx.fillStyle="rgba(255,255,255,"+f.a+")";
-   ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+   f.y+=f.vy;f.phase+=.012;f.x+=f.vx+wind+Math.sin(f.phase)*.12;
+   if(f.y>h+5){f.y=-6;f.x=Math.random()*w;}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;
+   ctx.fillStyle="rgba(255,255,255,"+f.a+")";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
   }
   requestAnimationFrame(step);
  }
