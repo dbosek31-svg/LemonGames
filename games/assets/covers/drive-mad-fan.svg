@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4caad4"/><stop offset="1" stop-color="#c8eaf0"/></linearGradient><linearGradient id="road" x2="0" y2="1"><stop stop-color="#526773"/><stop offset="1" stop-color="#243c49"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<rect width="800" height="500" fill="url(#sky)"/><circle cx="650" cy="90" r="56" fill="#fff3b0" opacity=".8"/>
+<path d="M0 340 130 285 240 325 365 242 500 300 645 215 800 275V500H0Z" fill="#5d9a76"/>
+<path d="M0 410 170 380 285 335 395 360 510 268 635 310 800 235" fill="none" stroke="#334c58" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 410 170 380 285 335 395 360 510 268 635 310 800 235" fill="none" stroke="#e5d7a0" stroke-width="5" stroke-dasharray="25 20" stroke-linecap="round"/>
+<ellipse cx="390" cy="370" rx="180" ry="25" fill="#08131c" opacity=".3" filter="url(#shadow)"/>
+<g transform="translate(370 285) rotate(-13)"><rect x="-126" y="-24" width="252" height="54" rx="14" fill="#192838"/><path d="M-105-26 -78-80 51-80 104-27Z" fill="#ffd438" stroke="#172637" stroke-width="8"/><path d="M-59-70H-7V-33H-79Z" fill="#8ed5ec"/><path d="M5-70H45L82-33H5Z" fill="#8ed5ec"/><rect x="-95" y="-89" width="130" height="10" rx="5" fill="#f0a91b"/><circle cx="-75" cy="31" r="32" fill="#101821" stroke="#a7bbc7" stroke-width="8"/><circle cx="78" cy="31" r="32" fill="#101821" stroke="#a7bbc7" stroke-width="8"/><circle cx="-75" cy="31" r="11" fill="#e1e6e5"/><circle cx="78" cy="31" r="11" fill="#e1e6e5"/></g>
+<path d="M590 150 620 100 650 150 680 100 710 150" fill="none" stroke="#ffe15a" stroke-width="9" stroke-linecap="round"/>
+<rect x="28" y="28" width="744" height="444" rx="24" fill="none" stroke="#ffffff8a" stroke-width="3"/>
+<text x="52" y="435" font-family="Arial,sans-serif" font-size="46" font-weight="900" fill="#fff" letter-spacing="2">DRIVE MAD</text><text x="55" y="462" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#ffe15a" letter-spacing="5">HILL DRIVING FAN VERSION</text></svg>
