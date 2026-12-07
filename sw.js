@@ -1,10 +1,9 @@
-const CACHE_NAME = "lemon-games-v32";;;
+const CACHE_NAME = "lemon-games-v33";;;
 const CORE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.svg",
-  "./games/drive-mad/",
   "./games/subway-runner/",
   "./games/level-devil/",
   "./games/level-devil/style.css",
