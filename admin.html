@@ -70,7 +70,7 @@ button,button.secondary,button.danger{border-radius:999px}
 </div>
 <section class="panel"><div class="topline"><div><h2>Published custom games</h2><p class="note">These uploads are visible to every visitor.</p></div><span class="badge" id="customBadge">0 saved</span></div><div id="customList" class="note">Loading…</div></section>
 <section class="panel"><div class="topline"><div><h2>Live visitor activity</h2><p class="note">Visitors currently online across the public website.</p></div><button id="refreshPresence" class="secondary" type="button">Refresh</button></div>
-<div id="sessionList" class="note">Checking activity…</div></section>
+<div id="sessionList" class="note">Checking activity…</div><div class="warning">Network blocking uses a hashed public IP address, not a Chromebook hardware address. Other people sharing that Wi-Fi/network may also be blocked. A changing IP can also affect the result.</div><div class="topline" style="margin-top:18px"><h2>Banned network addresses</h2><span class="badge" id="banBadge">0 blocked</span></div><div id="banList" class="note">Loading blocked networks…</div></section>
 </section><footer>🍋 Lemon Games · GitHub Pages</footer></main>
 <script>
 (()=>{
@@ -100,16 +100,45 @@ function renderGames(games){
 }
 function ago(seconds){const n=Math.max(0,Number(seconds)||0);return n<60?Math.floor(n)+" sec ago":n<3600?Math.floor(n/60)+" min ago":Math.floor(n/3600)+" hr ago";}
 function renderPresence(data){
- const guests=Array.isArray(data.visitors)?data.visitors:[];$("onlineCount").textContent=Number(data.online||guests.length);
- if(!guests.length){$("sessionList").innerHTML='<div class="empty">No visitors are currently online. The count updates as people use the site.</div>';return;}
- $("sessionList").innerHTML=guests.map(guest=>{const online=!!guest.online;return '<div class="item"><div class="item-main"><strong><span class="presence-dot '+(online?"online":"")+'"></span>'+esc(guest.guest||"Guest")+'</strong><small>'+esc(guest.page||"Games")+" · last seen "+esc(ago(guest.secondsAgo))+'</small></div><span class="badge">'+(online?"ONLINE":"OFFLINE")+'</span></div>';}).join("");
+ const guests=Array.isArray(data.visitors)?data.visitors:[];
+ $("onlineCount").textContent=Number(data.online||guests.length);
+ if(!guests.length){
+  $("sessionList").innerHTML='<div class="empty">No visitors are currently online. The count updates as people use the site.</div>';
+  return;
+ }
+ $("sessionList").innerHTML=guests.map(guest=>{
+  const online=!!guest.online;
+  const network=guest.networkId?("Network "+guest.networkId):"Network unavailable";
+  const action=guest.ipHash
+   ?'<button class="danger" type="button" data-ban-ip="'+esc(guest.ipHash)+'" data-network="'+esc(guest.networkId)+'">Block network</button>'
+   :'<span class="badge">No network ID</span>';
+  return '<div class="item"><div class="item-main"><strong><span class="presence-dot '+(online?"online":"")+'"></span>'+esc(guest.guest||"Visitor")+'</strong><small>'+esc(network)+" · "+esc(guest.page||"Games")+" · last seen "+esc(ago(guest.secondsAgo))+'</small></div><span class="badge">'+(online?"ONLINE":"OFFLINE")+'</span>'+action+'</div>';
+ }).join("");
+}
+function renderBans(data){
+ const bans=Array.isArray(data.bans)?data.bans:[];
+ $("banBadge").textContent=bans.length+" blocked";
+ if(!bans.length){
+  $("banList").innerHTML='<div class="empty">No network addresses are blocked.</div>';
+  return;
+ }
+ $("banList").innerHTML=bans.map(ban=>{
+  const network=ban.networkId||String(ban.ipHash||"").slice(0,10);
+  const date=ban.createdAt?new Date(ban.createdAt*1000).toLocaleString():"";
+  return '<div class="item"><div class="item-main"><strong>Network '+esc(network)+'</strong><small>'+esc(ban.reason||"Blocked by site admin")+(date?" · "+esc(date):"")+'</small></div><button class="secondary" type="button" data-unban-ip="'+esc(ban.ipHash)+'">Unblock</button></div>';
+ }).join("");
 }
 async function refresh(){
  renderBuiltins();
- const [gameData,presenceData]=await Promise.all([api("/api/admin/games"),api("/api/admin/presence")]);
- renderGames(gameData.games||[]);renderPresence(presenceData);
+ const [gameData,presenceData,banData]=await Promise.all([api("/api/admin/games"),api("/api/admin/presence"),api("/api/admin/bans")]);
+ renderGames(gameData.games||[]);renderPresence(presenceData);renderBans(banData);
 }
-async function refreshVisitors(){try{renderPresence(await api("/api/admin/presence"));}catch(error){status("formMessage",error.message,"error");}}
+async function refreshVisitors(){
+ try{
+  const [presenceData,banData]=await Promise.all([api("/api/admin/presence"),api("/api/admin/bans")]);
+  renderPresence(presenceData);renderBans(banData);
+ }catch(error){status("formMessage",error.message,"error");}
+}
 function showDashboard(){
  $("loginView").hidden=true;$("dashboard").hidden=false;
  refresh().catch(error=>status("formMessage",error.message,"error"));
@@ -149,6 +178,29 @@ $("gameThumbnail").addEventListener("change",()=>{
  const file=$("gameThumbnail").files[0];if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl="";}
  if(!file){$("thumbnailPreview").hidden=true;return;}
  previewUrl=URL.createObjectURL(file);$("thumbnailPreview").src=previewUrl;$("thumbnailPreview").hidden=false;
+});
+$("sessionList").addEventListener("click",async event=>{
+ const button=event.target.closest("[data-ban-ip]");
+ if(!button)return;
+ const network=button.dataset.network||"this network";
+ if(!confirm("Block "+network+" from Lemon Games? Anyone sharing this public network address may also be blocked."))return;
+ const reason=prompt("Optional reason for this network block:","Blocked by site admin");
+ if(reason===null)return;
+ button.disabled=true;
+ try{
+  await api("/api/admin/bans",{method:"POST",body:JSON.stringify({ipHash:button.dataset.banIp,reason:reason.trim()||"Blocked by site admin"})});
+  await refreshVisitors();
+ }catch(error){alert(error.message||"Could not block this network.");button.disabled=false;}
+});
+$("banList").addEventListener("click",async event=>{
+ const button=event.target.closest("[data-unban-ip]");
+ if(!button)return;
+ if(!confirm("Remove this network block?"))return;
+ button.disabled=true;
+ try{
+  await api("/api/admin/bans/"+encodeURIComponent(button.dataset.unbanIp),{method:"DELETE"});
+  await refreshVisitors();
+ }catch(error){alert(error.message||"Could not remove the block.");button.disabled=false;}
 });
 $("customList").addEventListener("click",async event=>{
  const button=event.target.closest("[data-delete]");if(!button)return;
