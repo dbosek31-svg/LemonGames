@@ -1440,6 +1440,17 @@ body[data-wallpaper="midnight"]{background:radial-gradient(circle at 14% 22%,#b0
 let games = [
 
     {
+      "id": "snow-rider-3d",
+      "name": "Snow Rider 3D",
+      "category": "Runner",
+      "emoji": "❄️",
+      "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
+      "image": "https://ozogames.com/uploads/2025/11/Snow-Rider-image-2026.webp",
+      "url": "./games/snow-rider-3d/",
+      "embedded": true,
+      "hosted": false
+    },
+    {
       "id": "temple-run-2",
       "name": "Temple Run 2",
       "category": "Runner",
@@ -1941,8 +1952,11 @@ function shuffleGames(items){
  return shuffled;
 }
 function orderGamesTiered(items){
- // Shuffle the full catalog together, including games previously pinned to the bottom.
- return shuffleGames(items);
+ // Keep the four requested games fixed at the top; shuffle everything else on each load.
+ const firstIds=["snow-rider-3d","retro-bowl","ragdoll-hit","eaglecraft"];
+ const first=firstIds.map(id=>items.find(game=>game.id===id)).filter(Boolean);
+ const pinned=new Set(firstIds);
+ return [...first,...shuffleGames(items.filter(game=>!pinned.has(game.id)))];
 }
 async function loadPublishedGames(){
  try{
