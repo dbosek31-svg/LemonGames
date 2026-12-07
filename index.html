@@ -1832,7 +1832,7 @@ function renderGames(){
  if(sort==="az")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
  else if(sort==="za")list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
  else if(sort==="recent")list=[...list].sort((a,b)=>{const ai=recent.indexOf(a.id),bi=recent.indexOf(b.id);return (ai<0?999:ai)-(bi<0?999:bi)});
- else list=[...list.filter(g=>!g.bottom),...list.filter(g=>g.bottom)];
+ // Keep the randomized catalog order for the default view.
  renderGrid("gameGrid",list,"gameEmpty","gameCount");
 }
 function renderRecent(){
@@ -1941,12 +1941,8 @@ function shuffleGames(items){
  return shuffled;
 }
 function orderGamesTiered(items){
- const top=items.filter(g=>!g.bottom);
- const bottom=items.filter(g=>g.bottom);
- const priorityIds=["temple-run-2","snow-rider-3d","retro-bowl","crazy-cattle","geometry-dash","basketball-stars","ragdoll-hit","eaglecraft"];
- const featuredTop=priorityIds.map(id=>top.find(g=>g.id===id)).filter(Boolean);
- const restTop=shuffleGames(top.filter(g=>!priorityIds.includes(g.id)));
- return [...featuredTop,...restTop,...bottom];
+ // Shuffle the full catalog together, including games previously pinned to the bottom.
+ return shuffleGames(items);
 }
 async function loadPublishedGames(){
  try{
