@@ -958,7 +958,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 @media(prefers-reduced-motion:reduce){
  .xmas-bulb{animation:none}
- #snowCanvas{display:none}
 }
 
 </style>
@@ -1207,7 +1206,6 @@ main{
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  #snowCanvas{display:none!important}
 }
 </style>
 <style id="lemon-clean-settings-and-snow">
@@ -1240,7 +1238,50 @@ body[data-wallpaper="ocean"]{background:radial-gradient(ellipse at 15% 5%,#087f9
 body[data-wallpaper="sunset"]{background:radial-gradient(ellipse at 20% 0%,#f0844a3d,transparent 32rem),radial-gradient(ellipse at 90% 40%,#a33c6650,transparent 32rem),linear-gradient(145deg,#21152b,#291729 60%,#10131c)!important;background-attachment:fixed!important}
 body[data-wallpaper="midnight"]{background:radial-gradient(circle at 14% 22%,#b0c5ff 0 1px,transparent 2px),radial-gradient(circle at 74% 64%,#8da2df 0 1px,transparent 2px),radial-gradient(ellipse at 50% 0%,#22294b,transparent 45rem),#070914!important;background-attachment:fixed!important}
 #snowCanvas{display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important;z-index:30!important;pointer-events:none!important;opacity:.62!important}
-@media(prefers-reduced-motion:reduce){#snowCanvas{display:none!important}}
+@media(prefers-reduced-motion:reduce){}
+ 
+/* Christmas polish: keep the page festive and let the snow remain visible. */
+.hero{
+  border-color:rgba(143,219,178,.38)!important;
+  background:
+    radial-gradient(ellipse at 83% 47%,rgba(255,224,115,.13),transparent 28%),
+    radial-gradient(ellipse at 2% 100%,rgba(202,64,70,.14),transparent 35%),
+    linear-gradient(125deg,#153d2a 0%,#0c2b1d 58%,#142d20 100%)!important;
+}
+.holiday-label{
+  display:inline-flex!important;align-items:center;gap:8px;margin-bottom:13px;
+  color:#ffe18a!important;font-size:10px!important;font-weight:950!important;
+  letter-spacing:.19em!important;text-shadow:0 1px 12px #f6d66a44;
+}
+.christmas-tree-wrap{
+  position:relative;justify-self:center;display:grid;place-items:center;
+  width:min(100%,290px);min-height:225px;isolation:isolate;
+}
+.christmas-tree-wrap::before{
+  content:"";position:absolute;inset:4% 2% 0;border-radius:50%;
+  background:radial-gradient(ellipse,#e8f5ff15 0%,#e8f5ff08 38%,transparent 70%);
+  z-index:-1;
+}
+.christmas-tree-wrap svg{
+  display:block;width:min(100%,250px);height:auto;overflow:visible;
+  filter:drop-shadow(0 17px 25px #0007);
+  animation:treeGlow 4s ease-in-out infinite alternate;
+}
+@keyframes treeGlow{from{filter:drop-shadow(0 14px 20px #0006)}to{filter:drop-shadow(0 17px 25px #f5d66b24)}}
+#snowCanvas{
+  display:block!important;visibility:visible!important;opacity:.82!important;
+  position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
+  z-index:85!important;pointer-events:none!important;
+}
+@media(max-width:900px){
+  .christmas-tree-wrap{justify-self:center;width:min(100%,240px);min-height:195px;margin-top:-4px}
+  .christmas-tree-wrap svg{width:min(100%,218px)}
+}
+@media(max-width:560px){
+  .holiday-label{margin-bottom:9px;font-size:9px!important}
+  .christmas-tree-wrap{min-height:175px;margin-top:0}
+  .christmas-tree-wrap svg{width:190px}
+}
 </style>
 </head>
 <body>
@@ -1291,14 +1332,49 @@ body[data-wallpaper="midnight"]{background:radial-gradient(circle at 14% 22%,#b0
   <section class="page active" id="page-home">
     <div class="hero">
       <div class="hero-copy">
+        <span class="holiday-label">✦ HAPPY HOLIDAYS ✦</span>
         <h1>Lemon <span>Games</span></h1>
         <p>Find something fun to play.</p>
       </div>
-      <button class="holiday-spot" type="button" data-play="snow-rider-3d" aria-label="Play featured game Snow Rider 3D">
-        <span class="holiday-spot-tag"><span>FEATURED GAME</span><span>PLAY NOW ↗</span></span>
-        <span class="holiday-spot-media"><img src="./games/assets/covers/snow-rider.svg" alt="Snow Rider 3D thumbnail"></span>
-        <span class="holiday-spot-foot"><strong>Snow Rider 3D</strong><small>Featured on Lemon Games</small></span>
-      </button>
+      <div class="christmas-tree-wrap" aria-hidden="true">
+        <svg viewBox="0 0 260 280" role="presentation">
+          <defs>
+            <linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#39a96b"/>
+              <stop offset="1" stop-color="#12613d"/>
+            </linearGradient>
+            <linearGradient id="treeLight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8fe6a4"/>
+              <stop offset="1" stop-color="#287c50"/>
+            </linearGradient>
+            <radialGradient id="treeGlow">
+              <stop offset="0" stop-color="#ffe98a" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#ffe98a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="132" cy="257" rx="104" ry="14" fill="#d9efff" opacity=".18"/>
+          <circle cx="132" cy="133" r="116" fill="url(#treeGlow)"/>
+          <path d="M132 18 118 48 91 82 107 82 71 126 91 126 49 177 111 177 111 220 153 220 153 177 214 177 173 126 193 126 157 82 174 82 146 48Z" fill="url(#treeGreen)" stroke="#7bd69b" stroke-opacity=".48" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M132 28 117 63 139 63 102 108 129 108 82 160 132 160 132 215" fill="none" stroke="url(#treeLight)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+          <path d="M132 18 137 31 151 32 140 41 144 55 132 47 120 55 124 41 113 32 127 31Z" fill="#ffe27b" stroke="#fff0ae" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M86 110Q131 132 179 110M69 158Q131 185 198 158" fill="none" stroke="#f5d66b" stroke-width="3" stroke-linecap="round" opacity=".88"/>
+          <g stroke="#fff4c2" stroke-width="1.5">
+            <circle cx="111" cy="90" r="7" fill="#e75b5b"/><circle cx="155" cy="106" r="7" fill="#f8d86b"/>
+            <circle cx="91" cy="151" r="8" fill="#f0c65c"/><circle cx="172" cy="151" r="8" fill="#df6262"/>
+            <circle cx="132" cy="175" r="8" fill="#f1d56d"/><circle cx="117" cy="132" r="6" fill="#e66b70"/>
+            <circle cx="155" cy="72" r="5" fill="#d75e66"/><circle cx="106" cy="185" r="6" fill="#74d9a0"/>
+          </g>
+          <path d="M118 219h29v23h-29Z" rx="3" fill="#8a5533"/>
+          <g>
+            <rect x="48" y="218" width="42" height="31" rx="4" fill="#c94e50" stroke="#f3b0a3" stroke-width="2"/>
+            <path d="M67 218v31M48 229h42" stroke="#f8d76c" stroke-width="5"/>
+            <rect x="166" y="211" width="46" height="38" rx="4" fill="#e4b84e" stroke="#ffedaa" stroke-width="2"/>
+            <path d="M189 211v38M166 224h46" stroke="#c84e50" stroke-width="5"/>
+            <path d="M64 219q-14-15-16-3 1 8 16 3 12-14 17-5 2 7-17 5M187 212q-14-14-17-4 1 8 17 4 13-13 18-4 2 7-18 4" fill="none" stroke="#ffdf78" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g fill="#fff" opacity=".9"><circle cx="39" cy="79" r="2.5"/><circle cx="218" cy="93" r="2"/><circle cx="207" cy="46" r="2.5"/><circle cx="57" cy="202" r="2"/><circle cx="224" cy="190" r="2.5"/></g>
+        </svg>
+      </div>
 
     </div>
 
@@ -2428,7 +2504,7 @@ $("sortGames").addEventListener("change",renderGames);
 
 (function initSnow(){
  const canvas=$("snowCanvas");
- if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(!canvas)return;
  const ctx=canvas.getContext("2d");if(!ctx)return;
  let w=0,h=0,dpr=1;
  function resize(){
@@ -2436,9 +2512,9 @@ $("sortGames").addEventListener("change",renderGames);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  }
  resize();window.addEventListener("resize",resize,{passive:true});
- const flakes=Array.from({length:92},()=>({
-  x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.65,vy:Math.random()*.9+.35,
-  vx:(Math.random()-.5)*.34,a:Math.random()*.48+.2,phase:Math.random()*Math.PI*2
+ const flakes=Array.from({length:148},()=>({
+  x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.7+.8,vy:Math.random()*1.05+.48,
+  vx:(Math.random()-.5)*.38,a:Math.random()*.52+.32,phase:Math.random()*Math.PI*2
  }));
  function step(now){
   ctx.clearRect(0,0,w,h);const wind=Math.sin(now*.00022)*.26;
