@@ -25,7 +25,7 @@ Uploads currently support one self-contained HTML file (up to 3 MB) and one PNG,
 
 The public game catalog and uploads use a Cloudflare Worker API backed by D1 and Workers KV. The frontend is hosted on GitHub Pages. The API restricts browser requests to the Lemon Games site origin, validates uploaded HTML and image files, and requires an authenticated admin session for management endpoints.
 
-See `THIRD_PARTY_NOTICES.md` for imported game licensing and attribution.
+See `THIRD_PARTY_NOTICES.md` for imported game licensing and attribution. Google image-search thumbnail sources are listed in `THUMBNAIL_SOURCES.md`.
 
 
 The Drive Mad-style and Subway Runner games run from local Lemon Games HTML files and do not require a third-party game-site iframe. FableDevil's source license is included in its game folder.
