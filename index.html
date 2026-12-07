@@ -1165,6 +1165,34 @@ games.forEach(g=>{
 const $=id=>document.getElementById(id);
 const API_BASE="https://lemon-games-api.danielbosek31.workers.dev";
 let activeGame=null,toastTimer=null,loadTimer=null,activeCat="All";
+let accessBlocked=false;
+function showAccessBlocked(reason){
+ if(accessBlocked)return;
+ accessBlocked=true;
+ const style=document.createElement("style");
+ style.textContent="#lemon-access-block{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:rgba(5,7,9,.98);color:#f5f5f2;font-family:system-ui,sans-serif;text-align:center}#lemon-access-block .block-card{width:min(480px,100%);padding:32px 26px;border:1px solid #4a3e21;border-radius:22px;background:linear-gradient(145deg,#19170f,#111);box-shadow:0 28px 90px #000b}#lemon-access-block .block-icon{font-size:42px}#lemon-access-block h1{margin:14px 0 9px;font-size:27px}#lemon-access-block p{color:#b9b6aa;font-size:13px;line-height:1.65}";
+ document.head.appendChild(style);
+ const overlay=document.createElement("section");overlay.id="lemon-access-block";
+ const card=document.createElement("div");card.className="block-card";
+ const icon=document.createElement("div");icon.className="block-icon";icon.textContent="🍋";
+ const title=document.createElement("h1");title.textContent="Access blocked";
+ const message=document.createElement("p");message.textContent="This network address has been blocked from Lemon Games by the site administrator.";
+ card.append(icon,title,message);
+ if(reason){const detail=document.createElement("p");detail.textContent="Reason: "+reason;card.append(detail);}
+ overlay.append(card);document.body.append(overlay);document.body.style.overflow="hidden";
+ if(player)player.classList.remove("show");
+}
+async function checkSiteAccess(){
+ try{
+  const response=await fetch(API_BASE+"/api/access/check",{cache:"no-store"});
+  if(response.status===403){
+   let data={};try{data=await response.json();}catch(_){}
+   showAccessBlocked(data.reason||"");
+  }
+ }catch(error){console.warn("Lemon Games access check unavailable:",error);}
+}
+checkSiteAccess();
+setInterval(()=>{if(document.visibilityState==="visible")checkSiteAccess()},20000);
 let recent=[];
 
 try{const x=JSON.parse(localStorage.getItem("lemon-recent-v3")||"[]");recent=Array.isArray(x)?x:[]}catch(_){}
@@ -1176,7 +1204,7 @@ function updatePresence(){
  const visible=document.visibilityState==="visible";
  const route=visible?"/api/presence/heartbeat":"/api/presence/leave";
  const payload={sessionId:presenceId,page:(location.hash.slice(1)||"home"),gameId:null};
- fetch(API_BASE+route,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
+ fetch(API_BASE+route,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true}).then(response=>{if(response.status===403)showAccessBlocked("Network address blocked by site admin.");}).catch(()=>{});
 }
 updatePresence();
 setInterval(()=>{if(document.visibilityState==="visible")updatePresence()},25000);
