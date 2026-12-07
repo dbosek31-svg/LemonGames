@@ -29,3 +29,8 @@ See `THIRD_PARTY_NOTICES.md` for imported game licensing and attribution. Google
 
 
 The Drive Mad-style and Subway Runner games run from local Lemon Games HTML files and do not require a third-party game-site iframe. FableDevil's source license is included in its game folder.
+
+
+### Network moderation
+
+The admin panel can block and unblock visitor network addresses. The Worker stores a one-way SHA-256 fingerprint of the public IP reported by Cloudflare; it does not store the raw address or a Chromebook hardware identifier. Blocking a shared network may affect multiple people, and IP addresses can change. Because the public site itself is served as static GitHub Pages content, this is a best-effort browser/API gate, not an unbypassable network firewall. Move the public site behind a server or Cloudflare proxy for authoritative enforcement.
