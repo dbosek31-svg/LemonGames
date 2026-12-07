@@ -1,13 +1,9 @@
-const CACHE_NAME = "lemon-games-v34";;;
+const CACHE_NAME = "lemon-games-v35";;;
 const CORE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.svg",
-  "./games/subway-runner/",
-  "./games/level-devil/",
-  "./games/level-devil/style.css",
-  "./games/level-devil/game.js",
   "./games/nexus/infinite-craft.html"
 ];
 self.addEventListener("install", event => {
