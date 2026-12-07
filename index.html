@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b0a">
+<meta name="theme-color" content="#092016">
 <meta name="application-name" content="Lemon Games">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<meta name="description" content="Play free browser games on Lemon Games. Explore arcade, racing, platform, sports, and puzzle games.">
+<meta name="description" content="Step into the Lemon Games Christmas Arcade: free browser games, winter picks, festive fun, and no downloads needed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -713,8 +713,225 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 }
 
 </style>
+<style id="lemon-christmas-refresh">
+
+/* Lemon Games — Christmas Arcade edition */
+:root{
+  color-scheme:dark;
+  --bg:#07140f;--panel:#102319;--panel2:#172f22;--line:#294936;
+  --text:#fffdf5;--muted:#b0c0b2;--lemon:#ffdf65;--lemon2:#ffedaa;
+  --mint:#8fdbb2;--blue:#a6d9ec;--cranberry:#df5962;--pine:#123b29;
+  --display:"Fredoka","Nunito",system-ui,sans-serif;
+  --shadow:0 25px 75px rgba(0,0,0,.43);
+}
+html{scroll-padding-top:100px}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(36,117,73,.27),transparent 34rem),
+    radial-gradient(ellipse at 92% 30%,rgba(171,44,58,.11),transparent 32rem),
+    radial-gradient(ellipse at 60% 100%,rgba(255,223,101,.07),transparent 40rem),
+    #07140f;
+  color:var(--text);
+  font-family:"Nunito",system-ui,sans-serif;
+}
+#snowCanvas{
+  position:fixed;inset:0;width:100%;height:100%;z-index:10;
+  pointer-events:none;opacity:.72;
+}
+.topbar{
+  background:rgba(5,19,13,.91);
+  border-bottom:1px solid rgba(143,219,178,.19);
+  box-shadow:0 10px 35px rgba(0,0,0,.22);
+}
+.topbar::after{
+  height:3px;bottom:-1px;
+  background:linear-gradient(90deg,transparent,#df5962 12%,#ffdf65 28%,#8fdbb2 46%,#df5962 63%,#ffdf65 82%,transparent);
+  opacity:.68;
+}
+.nav{min-height:78px}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:-.4px}
+.brand-mark{
+  position:relative;
+  background:linear-gradient(145deg,#fff2b5,#ffdf65);
+  box-shadow:0 8px 24px rgba(255,223,101,.2),0 0 0 1px rgba(255,255,255,.14) inset;
+}
+.brand-mark::after{
+  content:"🎅"!important;display:block!important;position:absolute;top:-13px;right:-9px;
+  font-size:16px;line-height:1;transform:rotate(13deg);pointer-events:none;
+  filter:drop-shadow(0 2px 2px #0008);
+}
+.brand em{color:var(--lemon)}
+.nav-tab{color:#c0d0c2}
+.nav-tab:hover{background:rgba(143,219,178,.09);border-color:rgba(143,219,178,.17)}
+.nav-tab.active{background:rgba(255,223,101,.12);border-color:rgba(255,223,101,.28);color:var(--lemon)}
+.searchbox,.nav-icon{background:#102319;border-color:#31523c}
+.searchbox:focus-within{border-color:var(--lemon);box-shadow:0 0 0 3px rgba(255,223,101,.12)}
+.searchbox>span{color:var(--lemon)}
+.nav-icon{color:var(--lemon)}
+.nav-icon:hover{border-color:var(--lemon);background:#1b3827}
+main{position:relative;z-index:15}
+.hero{
+  isolation:isolate;overflow:hidden;min-height:450px;padding-top:66px;
+  border:1px solid rgba(143,219,178,.28);border-radius:28px;
+  background:
+    radial-gradient(ellipse at 78% 44%,rgba(255,223,101,.16),transparent 26%),
+    radial-gradient(ellipse at 6% 100%,rgba(223,89,98,.19),transparent 32%),
+    linear-gradient(125deg,#123b29 0%,#0c281c 52%,#13291d 100%);
+  box-shadow:0 26px 80px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.hero::before{
+  right:-145px;top:-275px;width:650px;height:650px;
+  border:1px solid rgba(255,223,101,.14);
+  background:radial-gradient(circle,rgba(255,223,101,.12),transparent 68%);
+  box-shadow:0 0 0 38px rgba(255,223,101,.025),0 0 0 90px rgba(255,223,101,.018);
+}
+.hero::after{
+  content:"";position:absolute;z-index:-1;left:42%;bottom:-310px;width:600px;height:600px;
+  border:1px solid rgba(143,219,178,.13);border-radius:50%;
+  box-shadow:0 0 0 42px rgba(143,219,178,.025),0 0 0 90px rgba(143,219,178,.015);
+}
+.xmas-garland{
+  display:block!important;position:absolute;left:0;right:0;top:0;height:39px;z-index:4;
+  overflow:hidden;pointer-events:none;
+}
+.xmas-garland svg{display:block;width:100%;height:39px}
+.xmas-garland path{stroke:#467a55!important;stroke-width:4!important}
+.xmas-bulb{filter:drop-shadow(0 0 5px currentColor);animation:holidayGlow 1.8s ease-in-out infinite alternate}
+.xmas-bulb:nth-of-type(3n){animation-delay:.7s}
+.xmas-bulb:nth-of-type(3n + 1){animation-delay:1.2s}
+@keyframes holidayGlow{from{opacity:.65;filter:brightness(.82) drop-shadow(0 0 2px currentColor)}to{opacity:1;filter:brightness(1.35) drop-shadow(0 0 8px currentColor)}}
+.eyebrow{color:#ffe998;letter-spacing:1.8px}
+.eyebrow::before{background:var(--cranberry);box-shadow:0 0 12px rgba(223,89,98,.75)}
+.hero h1{font-family:var(--display);font-weight:700;letter-spacing:-2.5px}
+.hero h1 span{color:var(--lemon)}
+.hero-copy p{color:#d1dfd1;font-size:14px;line-height:1.8}
+.btn-primary{
+  background:linear-gradient(135deg,#ffed9c,#ffda4f)!important;color:#1b2414!important;
+  border:1px solid rgba(255,255,255,.3);border-radius:999px;
+  box-shadow:0 8px 26px rgba(255,218,79,.17);
+}
+.btn-primary:hover{box-shadow:0 12px 32px rgba(255,218,79,.26)}
+.btn-secondary{background:#153a29;border-color:#4c7558;color:#f4f9ec;border-radius:999px}
+.holiday-spot{
+  border:1px solid rgba(255,223,101,.4);border-radius:22px;
+  background:linear-gradient(150deg,rgba(28,70,46,.95),rgba(10,31,21,.96));
+  box-shadow:0 25px 55px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.holiday-spot:hover{border-color:var(--lemon);box-shadow:0 28px 65px rgba(0,0,0,.5),0 0 28px rgba(255,223,101,.12)}
+.holiday-spot-tag{color:#e7f0df}
+.holiday-spot-tag span:last-child{color:var(--lemon)}
+.holiday-spot-media{background:#d9e6d5;border:1px solid rgba(255,255,255,.15)}
+.holiday-spot-foot strong{font-family:var(--display);font-size:18px}
+.holiday-spot-foot small{color:#b8cbbb}
+.holiday-play{background:linear-gradient(135deg,#ffe995,#ffdb55);color:#182214;border-radius:999px}
+.holiday-banner{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;
+  gap:20px;min-height:122px;margin:25px 0 42px;padding:22px 25px 22px 142px;
+  overflow:hidden;border:1px solid rgba(223,89,98,.3);border-radius:20px;
+  background:
+    radial-gradient(circle at 9% 50%,rgba(255,223,101,.12),transparent 16rem),
+    linear-gradient(105deg,#173c29 0%,#102c1e 56%,#351b20 100%);
+  box-shadow:0 14px 40px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.holiday-banner::before,.holiday-banner::after{
+  content:"";position:absolute;z-index:-1;width:180px;height:180px;border:1px solid rgba(255,223,101,.12);border-radius:50%;
+}
+.holiday-banner::before{left:-92px;top:-88px;box-shadow:0 0 0 19px rgba(255,223,101,.025),0 0 0 40px rgba(255,223,101,.018)}
+.holiday-banner::after{right:80px;bottom:-150px;box-shadow:0 0 0 22px rgba(255,255,255,.02)}
+.holiday-banner-art{
+  position:absolute;left:22px;top:0;bottom:0;width:100px;display:grid;place-items:center;
+}
+.gift{position:absolute;display:grid;place-items:center;text-shadow:0 8px 20px #0008}
+.gift-one{font-size:58px;transform:rotate(-12deg);left:12px;top:22px}
+.gift-two{font-size:28px;right:4px;top:12px;color:#d5f0e4}
+.gift-three{font-size:30px;right:0;bottom:15px;color:#ffe58a}
+.holiday-banner-copy{display:grid;gap:5px;min-width:0}
+.holiday-banner-kicker{color:#ffdf78;font-size:9px;font-weight:950;letter-spacing:1.8px}
+.holiday-banner-copy strong{font:700 clamp(17px,2vw,23px)/1.2 var(--display);color:#fff9e8}
+.holiday-banner-copy small{color:#c0d2c1;font-size:11px}
+.holiday-banner-stamp{
+  display:grid;place-items:center;flex:none;width:72px;height:72px;
+  border:1px solid rgba(255,223,101,.45);border-radius:50%;
+  background:rgba(255,223,101,.09);color:#ffe68a;transform:rotate(9deg);
+}
+.holiday-banner-stamp span{font-size:23px;line-height:1}
+.holiday-banner-stamp strong{font:700 10px var(--display);letter-spacing:1px}
+.holiday-banner-stamp small{font-size:7px;letter-spacing:1.2px}
+.section-head h2{font-family:var(--display);font-weight:700;letter-spacing:-.7px}
+.section-head p{color:#afc0b0}
+.text-link{color:var(--lemon)}
+.grid{gap:16px}
+.game-card{
+  background:linear-gradient(160deg,#14291c,#0d1c14);
+  border:1px solid #2b4b35;border-radius:17px;
+  box-shadow:0 8px 25px rgba(0,0,0,.16);
+}
+.game-card:hover{
+  border-color:rgba(255,223,101,.62);
+  box-shadow:0 18px 44px rgba(0,0,0,.38),0 0 24px rgba(255,223,101,.055);
+}
+.cover{background:#14251a}
+.cover:after{background:linear-gradient(transparent,rgba(5,20,12,.78))}
+.game-card h3{font-family:var(--display);font-weight:600}
+.game-card p{color:#adbcad}
+.pill{border-color:rgba(143,219,178,.28);background:rgba(143,219,178,.08);color:#addfc0}
+.play-btn{
+  border-radius:999px;background:linear-gradient(135deg,#ffe995,#ffdb55);
+  color:#1b2414;box-shadow:0 4px 12px rgba(255,223,101,.1);
+}
+.play-btn:hover{filter:brightness(1.08)}
+.filter{background:#102319;border-color:#2a4934;color:#b5c5b6}
+.filter.active,.filter:hover{background:var(--lemon);border-color:var(--lemon);color:#162015}
+.sort-label select{background:#102319;border-color:#2a4934;color:#f5f2e4}
+.empty{border-color:#37533e;background:#102219;color:#b9c7ba}
+.quick-cat,.category-card,.more-card,.info-panel,.recent-item{
+  border-color:#2b4b35;background:linear-gradient(145deg,#152a1d,#0e1d14);
+}
+.quick-cat:hover,.category-card:hover,.more-card:hover,.recent-item:hover{border-color:#e4ca5b}
+.footer{border-color:#294936;color:#93a997}
+.footer strong{color:#fff4cc}
+.player-panel{border-color:#31513a;background:#07140f}
+.player-head,.player-foot{background:#102319;border-color:#294936}
+.player-action{background:#193323;border-color:#365741}
+.player-action:hover{border-color:var(--lemon);color:var(--lemon)}
+.loading{background:radial-gradient(circle at 50% 40%,#1b422b,#08170f 65%);color:#e3eedf}
+.spinner{border-color:#426147;border-top-color:var(--lemon)}
+.toast{border-color:#537044;background:#173222;color:#fff9e7}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lemon);outline-offset:3px}
+@media(max-width:900px){
+ .holiday-banner{padding-left:122px}
+ .holiday-banner-art{left:13px}
+}
+@media(max-width:700px){
+ .hero{padding-top:58px}
+ .holiday-banner{min-height:114px;padding:18px 17px 18px 105px;gap:12px;margin:20px 0 34px}
+ .holiday-banner-art{left:6px;width:85px}
+ .gift-one{font-size:50px;left:8px}
+ .gift-two{font-size:22px;right:2px}
+ .gift-three{font-size:24px}
+ .holiday-banner-stamp{width:58px;height:58px}
+ .holiday-banner-copy small{font-size:9px;line-height:1.45}
+}
+@media(max-width:450px){
+ .holiday-banner{padding-right:12px}
+ .holiday-banner-stamp{width:48px;height:48px}
+ .holiday-banner-stamp span{font-size:17px}
+ .holiday-banner-stamp strong{font-size:8px}
+ .holiday-banner-stamp small{font-size:6px}
+ .holiday-banner-copy strong{font-size:16px}
+ .holiday-banner-kicker{font-size:7px;letter-spacing:1.1px}
+ .xmas-garland{height:32px}
+ .xmas-garland svg{height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ .xmas-bulb{animation:none}
+ #snowCanvas{display:none}
+}
+
+</style>
 </head>
 <body>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 <header class="topbar">
   <nav class="nav" aria-label="Main navigation">
     <a class="brand" href="#home" data-page="home"><span class="brand-mark">🍋</span><span>Lemon <em>Games</em></span></a>
@@ -755,21 +972,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
         </svg>
       </div>
       <div class="hero-copy">
-        <span class="eyebrow">THE FREE BROWSER ARCADE</span>
+        <span class="eyebrow">🎄 THE LEMON CHRISTMAS ARCADE</span>
         <h1>Lemon <span>Games</span></h1>
-        <p>Pick a game and jump straight in. Explore arcade favorites, racing challenges, platformers, and more — all in one place.</p>
+        <p>Warm up your winter break with a sleigh-full of arcade favorites, racing challenges, platformers, and more. Pick a game, hit play, and let the holiday fun begin.</p>
         <div class="hero-actions">
-          <button class="btn-primary" data-page="games">Browse all games <span>→</span></button>
+          <button class="btn-primary" data-page="games">Explore the arcade <span>→</span></button>
         </div>
       </div>
       <button class="holiday-spot" type="button" data-play="snow-rider-3d" aria-label="Play Holiday Spotlight: Snow Rider 3D">
-        <div class="holiday-spot-tag"><span>FEATURED GAME</span><span>PLAY NOW</span></div>
+        <div class="holiday-spot-tag"><span>❄ WINTER FEATURE</span><span>PLAY NOW ✦</span></div>
         <div class="holiday-spot-media"><img src="./games/assets/covers/snow-rider.svg" alt="Snow Rider 3D winter sledding scene"></div>
         <div class="holiday-spot-foot">
-          <div><strong>Snow Rider 3D</strong><small>Sled slopes &amp; holiday gifts</small></div>
+          <div><strong>Snow Rider 3D</strong><small>Race snowy slopes and collect presents</small></div>
           <span class="holiday-play">PLAY ▶</span>
         </div>
       </button>
+    </div>
+
+    <div class="holiday-banner">
+      <div class="holiday-banner-art" aria-hidden="true"><span class="gift gift-one">🎁</span><span class="gift gift-two">❄</span><span class="gift gift-three">✦</span></div>
+      <div class="holiday-banner-copy"><span class="holiday-banner-kicker">THE HOLIDAY ARCADE IS OPEN</span><strong>Make your winter break legendary.</strong><small>Free games, festive vibes, and instant play — no downloads needed.</small></div>
+      <div class="holiday-banner-stamp"><span>🍋</span><strong>PLAY</strong><small>ALL DAY</small></div>
     </div>
 
     <div class="section-head"><div><h2>Popular games</h2><p>Find a favorite, try something new, and jump back into your recent games.</p></div><button class="text-link" data-page="games">See all games →</button></div>
