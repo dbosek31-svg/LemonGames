@@ -2244,7 +2244,7 @@ renderHome();renderGames();renderRecent();
  if(!canvas||!ctx)return;
  const lowPower=(Number(navigator.hardwareConcurrency)||8)<=4||(Number(navigator.deviceMemory)||8)<=4;
  const dpr=Math.min(.85,window.devicePixelRatio||1);
- const cellCount=22,flakeCount=lowPower?8:12,frameDelay=125;
+ const cellCount=22,flakeCount=lowPower?25:30,frameDelay=125;
  let width=0,height=0,lastFrame=0,lastScan=0,lastWipe=0,raf=0,running=false;
  let cards=[],flakes=[],dust=[];
  const rand=(min,max)=>min+Math.random()*(max-min);
