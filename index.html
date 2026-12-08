@@ -1336,6 +1336,7 @@ body{
 @media(prefers-reduced-motion:reduce){
   .xmas-bulb,.gift-one,.gift-two{animation:none!important}
 }
+.play-btn:disabled,.cover:disabled{cursor:not-allowed!important;opacity:.58!important;filter:saturate(.65)!important}.play-btn:disabled:hover{filter:saturate(.65)!important}
 </style>
 
 </head>
@@ -1522,7 +1523,8 @@ let games = [
     "image": "https://ozogames.com/uploads/2025/11/Snow-Rider-image-2026.webp",
     "url": "./games/snow-rider-3d/",
     "embedded": true,
-    "hosted": false
+    "hosted": false,
+    "localOnlyUnavailable": true
   },
   {
     "id": "temple-run-2",
@@ -1531,10 +1533,10 @@ let games = [
     "emoji": "🏃",
     "description": "Run through ancient paths, leap over obstacles, and collect treasure.",
     "image": "https://ua.egamersworld.com/uploads/blog/1/17/1716478832886_1716478832887.jpg",
-    "url": "https://poki.com/en/g/temple-run-2",
+    "url": "./games/temple-run-2/",
     "embedded": true,
     "hosted": false,
-    "externalLaunch": true
+    "localOnlyUnavailable": true
   },
   {
     "id": "retro-bowl",
@@ -1543,10 +1545,10 @@ let games = [
     "emoji": "🏈",
     "description": "Build a football team, manage the roster, and lead your team to wins.",
     "image": "https://images.igdb.com/igdb/image/upload/t_1080p_2x/sc8vil.webp",
-    "url": "https://poki.com/en/g/retro-bowl",
+    "url": "./games/retro-bowl/",
     "embedded": true,
     "hosted": false,
-    "externalLaunch": true
+    "localOnlyUnavailable": true
   },
   {
     "id": "crazy-cattle",
@@ -1891,11 +1893,13 @@ function setPageNoHash(name){
 function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function card(g){
  const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image),category=escapeHtml(g.category),description=escapeHtml(g.description);
- const sourceLabel=g.externalLaunch?"OFFICIAL HOST · NEW TAB":(g.custom?"LEMON API HOST":(g.hosted===false?"THIRD-PARTY GAME FILES":"HOSTED ON LEMON GAMES"));
+ const unavailable=!!g.localOnlyUnavailable;
+ const sourceLabel=unavailable?"LOCAL BUILD NEEDED":(g.custom?"LEMON API HOST":(g.hosted===false?"THIRD-PARTY GAME FILES":"HOSTED ON LEMON GAMES"));
+ const disabled=unavailable?" disabled aria-disabled=\"true\"":"";
  return '<article class="game-card">'+
-  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
+  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"'+disabled+'><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+name+'</h3><span class="pill">'+category+'</span></div>'+
-  '<p>'+description+'</p><div class="card-bottom"><span class="provider-note">● '+sourceLabel+'</span><button class="play-btn" data-play="'+id+'" type="button">PLAY ▶</button></div></div></article>';
+  '<p>'+description+'</p><div class="card-bottom"><span class="provider-note">● '+sourceLabel+'</span><button class="play-btn" data-play="'+id+'" type="button"'+disabled+'>'+(unavailable?"NOT AVAILABLE":"PLAY ▶")+'</button></div></div></article>';
 }
 
 function renderGrid(target,list,empty,countEl){
@@ -1936,14 +1940,10 @@ document.addEventListener("error",e=>{
 
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
+ if(game.localOnlyUnavailable){toast("This title needs an authorized local game package before it can run on Lemon Games.");return;}
+ if(game.externalLaunch){toast("Outside game tabs are disabled on Lemon Games.");return;}
  recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store("lemon-recent-v3",recent);
  renderRecent();
- if(game.externalLaunch){
-  const tab=window.open(game.url,"_blank");
-  if(tab)tab.opener=null;
-  else toast("Allow pop-ups to open the official game host.");
-  return;
- }
  activeGame=game;
  setPlayerZoom(1);
  $("playerTitle").textContent=game.emoji+" "+game.name;
