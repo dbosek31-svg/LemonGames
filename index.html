@@ -1464,7 +1464,7 @@ body{
       </a>
     </section>
 
-    <div class="section-head"><div><h2>Full game collection</h2><p>Every available LemonGames title is shown below. Search or use categories to narrow it down.</p></div><span class="result-count" id="homeGameCount">68 games</span></div>
+    <div class="section-head"><div><h2>Full game collection</h2><p>Every available LemonGames title is shown below. Search or use categories to narrow it down.</p></div><span class="result-count" id="homeGameCount">18 games</span></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
 
   </section>
@@ -1515,245 +1515,184 @@ body{
 "use strict";
 let games = [
   {
-    "id": "snow-rider-3d",
-    "name": "Snow Rider 3D",
-    "category": "Runner",
-    "emoji": "❄️",
-    "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
-    "image": "https://ozogames.com/uploads/2025/11/Snow-Rider-image-2026.webp",
-    "url": "./games/snow-rider-3d/",
-    "embedded": true,
-    "hosted": false,
-    "localOnlyUnavailable": true
-  },
-  {
-    "id": "temple-run-2",
-    "name": "Temple Run 2",
+    "id": "sprint-bot",
+    "name": "Sprint Bot",
     "category": "Runner",
     "emoji": "🏃",
-    "description": "Run through ancient paths, leap over obstacles, and collect treasure.",
-    "image": "https://ua.egamersworld.com/uploads/blog/1/17/1716478832886_1716478832887.jpg",
-    "url": "./games/temple-run-2/",
-    "embedded": true,
-    "hosted": false,
-    "localOnlyUnavailable": true
+    "description": "Jump and duck through a fast-moving obstacle course.",
+    "image": "./games/assets/local-covers/local-sprint-bot.png",
+    "url": "./games/local-sprint-bot/",
+    "hosted": true
   },
   {
-    "id": "retro-bowl",
-    "name": "Retro Bowl",
-    "category": "Sports",
-    "emoji": "🏈",
-    "description": "Build a football team, manage the roster, and lead your team to wins.",
-    "image": "https://images.igdb.com/igdb/image/upload/t_1080p_2x/sc8vil.webp",
-    "url": "./games/retro-bowl/",
-    "embedded": true,
-    "hosted": false,
-    "localOnlyUnavailable": true
-  },
-  {
-    "id": "crazy-cattle",
-    "name": "Crazy Cattle 3D",
-    "category": "Arcade",
-    "emoji": "🐑",
-    "description": "Play a chaotic sheep battle game inside the Lemon Games player.",
-    "image": "https://cpsgames.org/thumbs/crazy-cattle-3d_1.webp",
-    "url": "https://html-classic.itch.zone/html/13500947/index.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
-    "id": "geometry-dash",
-    "name": "Geometry Dash",
-    "category": "Action",
-    "emoji": "🔷",
-    "description": "Jump and fly through rhythm-based obstacle courses.",
-    "image": "https://cdn.mos.cms.futurecdn.net/JiMb2xKg5T7jUJJam4HLGF-970-80.jpg",
-    "url": "./games/nexus/geometry-dash.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
-    "id": "basketball-stars",
-    "name": "Basketball Stars",
+    "id": "buzzer-hoops",
+    "name": "Buzzer Hoops",
     "category": "Sports",
     "emoji": "🏀",
-    "description": "Hit big dunks and three-pointers in fast-paced arcade basketball.",
-    "image": "https://d.pacogames.com/images/fb/basketball-stars-fb.jpg",
-    "url": "./games/nexus/basketball-stars.html",
-    "embedded": true,
-    "hosted": false
+    "description": "Take quick basketball shots and chase a high score.",
+    "image": "./games/assets/local-covers/local-buzzer-hoops.png",
+    "url": "./games/local-buzzer-hoops/",
+    "hosted": true
   },
   {
-    "id": "ragdoll-hit",
-    "name": "Ragdoll Hit",
-    "category": "Action",
-    "emoji": "🥊",
-    "description": "Battle physics-driven stickman fighters across chaotic arenas.",
-    "image": "https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/thumbnail.png",
-    "url": "./games/nexus/ragdoll-hit.html",
-    "embedded": true,
-    "hosted": false
+    "id": "leaf-leap",
+    "name": "Leaf Leap",
+    "category": "Platformer",
+    "emoji": "🍃",
+    "description": "Jump across colorful platforms and avoid hazards.",
+    "image": "./games/assets/local-covers/local-leaf-leap.png",
+    "url": "./games/local-leaf-leap/",
+    "hosted": true
   },
   {
-    "id": "eaglecraft",
-    "name": "EaglercraftX",
-    "category": "Sandbox",
+    "id": "brick-burst",
+    "name": "Brick Burst",
+    "category": "Arcade",
     "emoji": "🧱",
-    "description": "Play classic blocky sandbox crafting and survival right in your browser.",
-    "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
-    "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
-    "embedded": true,
+    "description": "Bounce the ball and clear rows of bricks.",
+    "image": "./games/assets/local-covers/local-brick-burst.png",
+    "url": "./games/local-brick-burst/",
     "hosted": true
   },
   {
-    "id": "bloons-td",
-    "name": "Bloons TD",
-    "category": "Strategy",
-    "emoji": "🎈",
-    "description": "Place towers and pop incoming waves of colorful balloons.",
-    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/b/bloons-td-5-switch/hero",
-    "url": "./games/nexus/bloons-td.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
-    "id": "melon-playground",
-    "name": "Melon Playground",
-    "category": "Sandbox",
-    "emoji": "🍉",
-    "description": "Experiment with physics, tools, and ragdoll contraptions.",
-    "image": "https://i.pinimg.com/736x/bd/e7/f5/bde7f58165f0359b49ba628f16727db5.jpg",
-    "url": "./games/nexus/melon-playground.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
-    "id": "granny",
-    "name": "Granny",
-    "category": "Horror",
-    "emoji": "👵",
-    "description": "Search the house for keys and escape quietly before Granny hears you.",
-    "image": "https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/granny.png?raw=true",
-    "url": "./games/nexus/granny.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
-    "id": "baldis-basics",
-    "name": "Baldi's Basics Plus",
-    "category": "Horror",
-    "emoji": "🍎",
-    "description": "Explore randomized school floors, dodge Baldi, and gather notebooks.",
-    "image": "https://i.ytimg.com/vi/7SKjBg1eslk/maxresdefault.jpg",
-    "url": "./games/nexus/baldis-basics.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
-    "id": "baldis-basics-classic",
-    "name": "Baldi's Basics Classic",
-    "category": "Horror",
-    "emoji": "📏",
-    "description": "Collect seven notebooks and escape the schoolhouse without getting caught.",
-    "image": "https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/baldi'sbasicsplus.webp?raw=true",
-    "url": "./games/nexus/baldis-basics.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
-    "id": "spacebar-clicker",
-    "name": "Spacebar Clicker",
-    "category": "Action",
-    "emoji": "⌨️",
-    "description": "Mash the spacebar, buy upgrades, and rack up massive scores.",
-    "image": "https://tse2.mm.bing.net/th/id/OIP.BaaQE0h22Ri8w4h2MAOZwgHaHa?pid=Api&h=220&P=0",
-    "url": "./games/nexus/spacebar-clicker.html",
-    "embedded": true,
+    "id": "paddle-duel",
+    "name": "Paddle Duel",
+    "category": "Arcade",
+    "emoji": "🏓",
+    "description": "Face a computer opponent in a fast paddle match.",
+    "image": "./games/assets/local-covers/local-paddle-duel.png",
+    "url": "./games/local-paddle-duel/",
     "hosted": true
   },
   {
-    "id": "pvz",
-    "name": "Plants Vs Zombies",
-    "category": "Strategy",
-    "emoji": "🌻",
-    "description": "Plant defenders across your lawn to stop waves of quirky zombies.",
-    "image": "https://vignette.wikia.nocookie.net/logopedia/images/0/01/Pvz_logo_stacked_rgb.png/revision/latest?cb=20120408101754",
-    "url": "./games/nexus/pvz.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
+    "id": "memory-match",
+    "name": "Memory Match",
+    "category": "Puzzle",
+    "emoji": "🧠",
+    "description": "Flip cards and find matching pairs.",
+    "image": "./games/assets/local-covers/local-memory-match.png",
+    "url": "./games/local-memory-match/",
+    "hosted": true
   },
   {
-    "id": "fnaf1",
-    "name": "Five Nights at Freddy's 1",
-    "category": "FNAF",
-    "emoji": "🐻",
-    "description": "Watch the security cameras and survive the night shift at Freddy's.",
-    "image": "https://image.api.playstation.com/vulcan/img/cfn/11307DoSLwchucsk9cIFbYAUkuJPuQv-VO-yZnBwENvMx2LIl8KhWu89t3V7zhDTFfE55wbSW5908XNkd_RJeNid8t4tbScw.png",
-    "url": "./games/nexus/fnaf1.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
+    "id": "2048",
+    "name": "2048",
+    "category": "Puzzle",
+    "emoji": "🔢",
+    "description": "Slide numbered tiles and combine matching values.",
+    "image": "./games/assets/local-covers/local-2048.png",
+    "url": "./games/local-2048/",
+    "hosted": true
   },
   {
-    "id": "fnaf2",
-    "name": "Five Nights at Freddy's 2",
-    "category": "FNAF",
-    "emoji": "🦊",
-    "description": "Check the vents, wind the music box, and survive Freddy Fazbear's Pizza.",
-    "image": "https://tse1.mm.bing.net/th/id/OIP.WbMxAHSM184KwBFjFxyg8wHaEK?pid=Api&h=220&P=0",
-    "url": "./games/nexus/fnaf2.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
+    "id": "quick-quiz",
+    "name": "Quick Quiz",
+    "category": "Trivia",
+    "emoji": "❓",
+    "description": "Answer timed questions and build your score.",
+    "image": "./games/assets/local-covers/local-quick-quiz.png",
+    "url": "./games/local-quick-quiz/",
+    "hosted": true
   },
   {
-    "id": "fnaf3",
-    "name": "Five Nights at Freddy's 3",
-    "category": "FNAF",
-    "emoji": "🐰",
-    "description": "Manage failing systems and stay ahead of Springtrap at Fazbear's Fright.",
-    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000024638/08708de0a6534fc7ace6a3a76fa4a0a2294c27484a20d93146f66d392699ee5f",
-    "url": "./games/nexus/fnaf3.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
+    "id": "bolt-workshop",
+    "name": "Bolt Workshop",
+    "category": "Clicker",
+    "emoji": "🔧",
+    "description": "Tap to earn, buy upgrades and grow your workshop.",
+    "image": "./games/assets/local-covers/local-bolt-workshop.png",
+    "url": "./games/local-bolt-workshop/",
+    "hosted": true
   },
   {
-    "id": "fnaf4",
-    "name": "Five Nights at Freddy's 4",
-    "category": "FNAF",
-    "emoji": "😈",
-    "description": "Listen closely in the dark and guard the doors until 6 AM.",
-    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/f/five-nights-at-freddys-4-switch/hero",
-    "url": "./games/nexus/fnaf4.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
+    "id": "golf-solitaire",
+    "name": "Golf Solitaire",
+    "category": "Cards",
+    "emoji": "🃏",
+    "description": "Clear the tableau by playing cards one rank higher or lower.",
+    "image": "./games/assets/local-covers/local-golf-solitaire.png",
+    "url": "./games/local-golf-solitaire/",
+    "hosted": true
   },
   {
-    "id": "fnaf-ps",
-    "name": "Five Nights at Freddy's Pizzeria Simulator",
-    "category": "FNAF",
-    "emoji": "🍕",
-    "description": "Build your own pizzeria by day and survive salvage shifts by night.",
-    "image": "https://nintendoeverything.com/wp-content/uploads/freddy-fazbears-pizza-simulator-1.jpg",
-    "url": "./games/nexus/fnaf-ps.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
+    "id": "gem-swap",
+    "name": "Gem Swap",
+    "category": "Puzzle",
+    "emoji": "💎",
+    "description": "Swap adjacent gems to make matches and cascades.",
+    "image": "./games/assets/local-covers/local-gem-swap.png",
+    "url": "./games/local-gem-swap/",
+    "hosted": true
   },
   {
-    "id": "fnaf-world",
-    "name": "Fnaf World",
-    "category": "FNAF",
-    "emoji": "🌍",
-    "description": "Assemble a party of animatronics in a colorful RPG adventure.",
-    "image": "https://imag.malavida.com/mvimgbig/download-fs/fnaf-world-27444-3.jpg",
-    "url": "./games/nexus/fnaf-world.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
+    "id": "maze-dash",
+    "name": "Maze Dash",
+    "category": "Puzzle",
+    "emoji": "🧩",
+    "description": "Find your way through a freshly generated maze.",
+    "image": "./games/assets/local-covers/local-maze-dash.png",
+    "url": "./games/local-maze-dash/",
+    "hosted": true
+  },
+  {
+    "id": "word-search",
+    "name": "Word Search",
+    "category": "Word",
+    "emoji": "🔤",
+    "description": "Find hidden words in a letter grid.",
+    "image": "./games/assets/local-covers/local-word-search.png",
+    "url": "./games/local-word-search/",
+    "hosted": true
+  },
+  {
+    "id": "sort-it-out",
+    "name": "Sort It Out",
+    "category": "Puzzle",
+    "emoji": "🗂️",
+    "description": "Drag objects into the right groups.",
+    "image": "./games/assets/local-covers/local-sort-it-out.png",
+    "url": "./games/local-sort-it-out/",
+    "hosted": true
+  },
+  {
+    "id": "conway-life",
+    "name": "Conway's Game of Life",
+    "category": "Simulation",
+    "emoji": "🟩",
+    "description": "Build patterns and watch them evolve.",
+    "image": "./games/assets/local-covers/local-conway-life.png",
+    "url": "./games/local-conway-life/",
+    "hosted": true
+  },
+  {
+    "id": "sunset-sprint",
+    "name": "Sunset Sprint",
+    "category": "Racing",
+    "emoji": "🏎️",
+    "description": "Race along a winding road and beat the clock.",
+    "image": "./games/assets/local-covers/local-sunset-sprint.png",
+    "url": "./games/local-sunset-sprint/",
+    "hosted": true
+  },
+  {
+    "id": "snake",
+    "name": "Snake",
+    "category": "Arcade",
+    "emoji": "🐍",
+    "description": "Guide the snake, collect food and avoid your tail.",
+    "image": "./games/assets/local-covers/local-snake.png",
+    "url": "./games/local-snake/",
+    "hosted": true
+  },
+  {
+    "id": "burrow-bop",
+    "name": "Burrow Bop",
+    "category": "Arcade",
+    "emoji": "🐾",
+    "description": "Test your timing as moles pop up from their burrows.",
+    "image": "./games/assets/local-covers/local-burrow-bop.png",
+    "url": "./games/local-burrow-bop/",
+    "hosted": true
   }
 ];
 // No generated emoji/shape thumbnail placeholders are used.
@@ -1893,13 +1832,10 @@ function setPageNoHash(name){
 function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function card(g){
  const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image),category=escapeHtml(g.category),description=escapeHtml(g.description);
- const unavailable=!!g.localOnlyUnavailable;
- const sourceLabel=unavailable?"LOCAL BUILD NEEDED":(g.custom?"LEMON API HOST":(g.hosted===false?"THIRD-PARTY GAME FILES":"HOSTED ON LEMON GAMES"));
- const disabled=unavailable?" disabled aria-disabled=\"true\"":"";
  return '<article class="game-card">'+
-  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"'+disabled+'><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
+  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+name+'</h3><span class="pill">'+category+'</span></div>'+
-  '<p>'+description+'</p><div class="card-bottom"><span class="provider-note">● '+sourceLabel+'</span><button class="play-btn" data-play="'+id+'" type="button"'+disabled+'>'+(unavailable?"NOT AVAILABLE":"PLAY ▶")+'</button></div></div></article>';
+  '<p>'+description+'</p><div class="card-bottom"><span class="provider-note">● HOSTED HERE</span><button class="play-btn" data-play="'+id+'" type="button">PLAY ▶</button></div></div></article>';
 }
 
 function renderGrid(target,list,empty,countEl){
@@ -1940,8 +1876,6 @@ document.addEventListener("error",e=>{
 
 function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
- if(game.localOnlyUnavailable){toast("This title needs an authorized local game package before it can run on Lemon Games.");return;}
- if(game.externalLaunch){toast("Outside game tabs are disabled on Lemon Games.");return;}
  recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store("lemon-recent-v3",recent);
  renderRecent();
  activeGame=game;
@@ -2052,32 +1986,14 @@ function shuffleGames(items){
  return shuffled;
 }
 function orderGamesTiered(items){
- // Keep the four requested games fixed at the top; shuffle everything else on each load.
- const firstIds=["snow-rider-3d","retro-bowl","ragdoll-hit","eaglecraft"];
+ // Keep the first four locally hosted titles fixed; shuffle the rest on each load.
+ const firstIds=["sprint-bot","buzzer-hoops","leaf-leap","brick-burst"];
  const first=firstIds.map(id=>items.find(game=>game.id===id)).filter(Boolean);
  const pinned=new Set(firstIds);
  return [...first,...shuffleGames(items.filter(game=>!pinned.has(game.id)))];
 }
-async function loadPublishedGames(){
- try{
-  const response=await fetch(API_BASE+"/api/games",{cache:"no-store"});
-  if(!response.ok)throw new Error("Shared game list unavailable.");
-  const result=await response.json();
-  const apiOrigin=new URL(API_BASE).origin;
-  (Array.isArray(result.games)?result.games:[]).forEach(item=>{
-   if(!item||typeof item.id!=="string"||games.some(existing=>existing.id===item.id))return;
-   let gameUrl,imageUrl;
-   try{gameUrl=new URL(item.url);imageUrl=new URL(item.image);}catch(_){return;}
-   if(gameUrl.origin!==apiOrigin||!gameUrl.pathname.startsWith("/play/")||imageUrl.origin!==apiOrigin||!imageUrl.pathname.startsWith("/api/thumb/"))return;
-   const game={id:item.id,name:String(item.name||"Custom game"),category:String(item.category||"Arcade"),emoji:item.emoji||"🎮",description:String(item.description||""),image:imageUrl.href,url:gameUrl.href,custom:true,hosted:true};
-   games.push(game);
-  });
- }catch(error){console.warn("Lemon Games shared catalog:",error);}
- games=orderGamesTiered(games);
- renderCategoryFilters();renderHome();renderGames();renderRecent();
-}
 games=orderGamesTiered(games);
-loadPublishedGames();
+
 renderCategoryFilters();renderHome();renderGames();renderRecent();
 $("sortGames").addEventListener("change",renderGames);
 
