@@ -1231,6 +1231,9 @@ main{
 .wallpaper-ocean{background:radial-gradient(ellipse at 50% 100%,#087f9b 0,transparent 58%),linear-gradient(135deg,#07182c,#102e52)!important}
 .wallpaper-sunset{background:linear-gradient(155deg,#2b1743 0%,#a34050 48%,#f49a4b 100%)!important}
 .wallpaper-midnight{background:radial-gradient(circle at 18% 28%,#7486b7 0 1px,transparent 2px),radial-gradient(circle at 72% 65%,#8ca5d9 0 1px,transparent 2px),linear-gradient(145deg,#050711,#171a32)!important}
+.wallpaper-christmas{background:radial-gradient(circle at 18% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 75% 45%,#fff 0 1px,transparent 2px),radial-gradient(ellipse at 18% 5%,#2b8753 0,transparent 48%),radial-gradient(ellipse at 84% 85%,#a52e42 0,transparent 45%),linear-gradient(145deg,#071a11,#173923 62%,#27151a)!important}
+.theme-swatch:focus-visible,.wallpaper-choice:focus-visible{outline:2px solid var(--lemon)!important;outline-offset:3px!important}
+.theme-swatch,.wallpaper-choice{cursor:pointer!important;pointer-events:auto!important;position:relative!important;z-index:1!important}
 body[data-wallpaper="classic"]{background:radial-gradient(ellipse at 82% -15%,color-mix(in srgb,var(--lemon) 12%,transparent),transparent 42%),radial-gradient(ellipse at 4% 36%,color-mix(in srgb,var(--mint) 10%,transparent),transparent 36%),var(--bg)!important;background-attachment:fixed!important}
 body[data-wallpaper="aurora"]{background:radial-gradient(ellipse at 18% 0%,#1b8e7850,transparent 34rem),radial-gradient(ellipse at 82% 18%,#6550ad42,transparent 34rem),linear-gradient(145deg,#08131d,#0b1324 60%,#101425)!important;background-attachment:fixed!important}
 body[data-wallpaper="snowfield"]{background:radial-gradient(ellipse at 52% -15%,#d5edf655,transparent 35rem),linear-gradient(160deg,#15293a 0%,#243e56 54%,#101b2b 100%)!important;background-attachment:fixed!important}
@@ -1356,26 +1359,28 @@ body{
 </header>
 <div class="theme-panel" id="themePanel" hidden aria-label="Settings">
   <div class="theme-panel-head"><strong>Settings</strong><button id="closeThemePanel" type="button" aria-label="Close settings">×</button></div>
-  <p>Choose a color theme and a wallpaper. Changes save on this device and are available to everyone using it.</p>
+  <p>Choose a color theme and a wallpaper. Your choices save automatically in this browser.</p>
   <section class="settings-section" aria-label="Color themes"><h3>Color theme</h3>
     <div class="theme-swatches">
-      <button type="button" class="theme-swatch" data-theme="lemon"><i style="--swatch:#f7dc5b"></i><span>Lemon</span></button>
-      <button type="button" class="theme-swatch" data-theme="ocean"><i style="--swatch:#49b8d0"></i><span>Ocean</span></button>
-      <button type="button" class="theme-swatch" data-theme="violet"><i style="--swatch:#a78bfa"></i><span>Violet</span></button>
-      <button type="button" class="theme-swatch" data-theme="rose"><i style="--swatch:#fb7185"></i><span>Rose</span></button>
-      <button type="button" class="theme-swatch" data-theme="emerald"><i style="--swatch:#4ade80"></i><span>Emerald</span></button>
-      <button type="button" class="theme-swatch" data-theme="sunset"><i style="--swatch:#fb923c"></i><span>Sunset</span></button>
-      <button type="button" class="theme-swatch" data-theme="ice"><i style="--swatch:#93c5fd"></i><span>Ice</span></button>
+      <button type="button" class="theme-swatch" data-theme="lemon" aria-pressed="false"><i style="--swatch:#f7dc5b"></i><span>Lemon</span></button>
+      <button type="button" class="theme-swatch" data-theme="ocean" aria-pressed="false"><i style="--swatch:#55d9de"></i><span>Ocean</span></button>
+      <button type="button" class="theme-swatch" data-theme="violet" aria-pressed="false"><i style="--swatch:#bb9aff"></i><span>Plum</span></button>
+      <button type="button" class="theme-swatch" data-theme="rose" aria-pressed="false"><i style="--swatch:#ff829b"></i><span>Rose</span></button>
+      <button type="button" class="theme-swatch" data-theme="emerald" aria-pressed="false"><i style="--swatch:#70d88b"></i><span>Forest</span></button>
+      <button type="button" class="theme-swatch" data-theme="sunset" aria-pressed="false"><i style="--swatch:#ffad62"></i><span>Ember</span></button>
+      <button type="button" class="theme-swatch" data-theme="ice" aria-pressed="false"><i style="--swatch:#a2d8ff"></i><span>Glacier</span></button>
+      <button type="button" class="theme-swatch" data-theme="christmas" aria-pressed="false"><i style="--swatch:#f3d36b"></i><span>Christmas</span></button>
     </div>
   </section>
   <section class="settings-section" aria-label="Wallpapers"><h3>Wallpaper</h3>
     <div class="wallpaper-grid">
-      <button type="button" class="wallpaper-choice" data-wallpaper="classic"><span class="wallpaper-preview wallpaper-classic"></span><span>Classic</span></button>
-      <button type="button" class="wallpaper-choice" data-wallpaper="aurora"><span class="wallpaper-preview wallpaper-aurora"></span><span>Aurora</span></button>
-      <button type="button" class="wallpaper-choice" data-wallpaper="snowfield"><span class="wallpaper-preview wallpaper-snowfield"></span><span>Snowfield</span></button>
-      <button type="button" class="wallpaper-choice" data-wallpaper="ocean"><span class="wallpaper-preview wallpaper-ocean"></span><span>Ocean</span></button>
-      <button type="button" class="wallpaper-choice" data-wallpaper="sunset"><span class="wallpaper-preview wallpaper-sunset"></span><span>Sunset</span></button>
-      <button type="button" class="wallpaper-choice" data-wallpaper="midnight"><span class="wallpaper-preview wallpaper-midnight"></span><span>Midnight</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="classic" aria-pressed="false"><span class="wallpaper-preview wallpaper-classic"></span><span>Classic</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="aurora" aria-pressed="false"><span class="wallpaper-preview wallpaper-aurora"></span><span>Aurora</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="snowfield" aria-pressed="false"><span class="wallpaper-preview wallpaper-snowfield"></span><span>Snowfall</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="ocean" aria-pressed="false"><span class="wallpaper-preview wallpaper-ocean"></span><span>Ocean</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="sunset" aria-pressed="false"><span class="wallpaper-preview wallpaper-sunset"></span><span>Ember</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="midnight" aria-pressed="false"><span class="wallpaper-preview wallpaper-midnight"></span><span>Starlight</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="christmas" aria-pressed="false"><span class="wallpaper-preview wallpaper-christmas"></span><span>Christmas</span></button>
     </div>
   </section>
 </div>
@@ -1753,26 +1758,48 @@ let games = [
 const $=id=>document.getElementById(id);
 const API_BASE="https://lemon-games-api.danielbosek31.workers.dev";
 const THEME_PRESETS={
- lemon:{bg:"#0d131c",panel:"#151f2c",panel2:"#1b2938",line:"#293a4b",lemon:"#f7dc5b",lemon2:"#ffe986",mint:"#9be4c3",blue:"#82b7ed"},
- ocean:{bg:"#091b27",panel:"#102b3a",panel2:"#15394b",line:"#265165",lemon:"#49b8d0",lemon2:"#9ae6f3",mint:"#76e0d2",blue:"#8bc7ef"},
- violet:{bg:"#151126",panel:"#211a36",panel2:"#2c2248",line:"#443564",lemon:"#a78bfa",lemon2:"#c4b5fd",mint:"#a5b4fc",blue:"#93c5fd"},
- rose:{bg:"#24121a",panel:"#351b28",panel2:"#472132",line:"#65354a",lemon:"#fb7185",lemon2:"#fda4af",mint:"#f9a8d4",blue:"#f0abfc"},
- emerald:{bg:"#091b16",panel:"#102a21",panel2:"#17392c",line:"#2a5843",lemon:"#4ade80",lemon2:"#bbf7d0",mint:"#86efac",blue:"#7dd3fc"},
- sunset:{bg:"#22170f",panel:"#352317",panel2:"#49301d",line:"#69462b",lemon:"#fb923c",lemon2:"#fdba74",mint:"#fcd34d",blue:"#93c5fd"},
- ice:{bg:"#0c1b2e",panel:"#142842",panel2:"#1a3654",line:"#2a4c70",lemon:"#93c5fd",lemon2:"#bfdbfe",mint:"#a5f3fc",blue:"#7dd3fc"}
+ lemon:{bg:"#15170d",panel:"#202416",panel2:"#2a321b",line:"#4b5730",lemon:"#f7dc5b",lemon2:"#fff0a8",mint:"#b5d88a",blue:"#9ccebd"},
+ ocean:{bg:"#08212b",panel:"#0d3440",panel2:"#14505b",line:"#297685",lemon:"#55d9de",lemon2:"#a8ffff",mint:"#74e3ca",blue:"#83c7ff"},
+ violet:{bg:"#1b1428",panel:"#2b1e3c",panel2:"#3b2a50",line:"#634675",lemon:"#bb9aff",lemon2:"#e0ceff",mint:"#d1b5ff",blue:"#a8b9ff"},
+ rose:{bg:"#28151d",panel:"#3a202b",panel2:"#4a2937",line:"#754354",lemon:"#ff829b",lemon2:"#ffc0ce",mint:"#f4a9c7",blue:"#e5b6ef"},
+ emerald:{bg:"#0c2119",panel:"#173426",panel2:"#204635",line:"#3f7052",lemon:"#70d88b",lemon2:"#b7f2c4",mint:"#a9e7b6",blue:"#8fd7d6"},
+ sunset:{bg:"#27190f",panel:"#3c2719",panel2:"#523520",line:"#805434",lemon:"#ffad62",lemon2:"#ffddb0",mint:"#f5c879",blue:"#b3c9ed"},
+ ice:{bg:"#132433",panel:"#1c3548",panel2:"#27475e",line:"#426e88",lemon:"#a2d8ff",lemon2:"#d5f0ff",mint:"#a7f0e8",blue:"#b4c5ff"},
+ christmas:{bg:"#101c13",panel:"#18291c",panel2:"#243b29",line:"#456b4a",lemon:"#f3d36b",lemon2:"#ffedab",mint:"#9fddb0",blue:"#e27b83"}
 };
+const WALLPAPER_BACKGROUNDS={
+ classic:"radial-gradient(ellipse at 82% -15%,color-mix(in srgb,var(--lemon) 12%,transparent),transparent 42%),radial-gradient(ellipse at 4% 36%,color-mix(in srgb,var(--mint) 10%,transparent),transparent 36%),var(--bg)",
+ aurora:"radial-gradient(ellipse at 18% 0%,#1b8e7850,transparent 34rem),radial-gradient(ellipse at 82% 18%,#6550ad42,transparent 34rem),linear-gradient(145deg,#08131d,#0b1324 60%,#101425)",
+ snowfield:"radial-gradient(ellipse at 52% -15%,#d5edf655,transparent 35rem),linear-gradient(160deg,#15293a 0%,#243e56 54%,#101b2b 100%)",
+ ocean:"radial-gradient(ellipse at 15% 5%,#087f9b55,transparent 32rem),radial-gradient(ellipse at 88% 60%,#168ba455,transparent 34rem),linear-gradient(145deg,#06232d,#0b3d50 65%,#071c29)",
+ sunset:"radial-gradient(ellipse at 20% 0%,#f0844a50,transparent 32rem),radial-gradient(ellipse at 90% 40%,#a33c6650,transparent 32rem),linear-gradient(145deg,#21152b,#291729 60%,#10131c)",
+ midnight:"radial-gradient(circle at 14% 22%,#b0c5ff 0 1px,transparent 2px),radial-gradient(circle at 74% 64%,#8da2df 0 1px,transparent 2px),radial-gradient(ellipse at 50% 0%,#22294b,transparent 45rem),#070914",
+ christmas:"radial-gradient(circle at 10% 16%,#ffffff75 0 1px,transparent 2px),radial-gradient(circle at 35% 34%,#ffffff55 0 1px,transparent 2px),radial-gradient(circle at 67% 22%,#ffffff65 0 1px,transparent 2px),radial-gradient(circle at 88% 65%,#ffffff55 0 1px,transparent 2px),radial-gradient(ellipse at 15% 0%,#1a704545,transparent 30rem),radial-gradient(ellipse at 88% 30%,#9c273b38,transparent 28rem),linear-gradient(145deg,#071a11 0%,#102b1c 52%,#24151a 100%)"
+};
+function syncSettingButtons(){
+ document.querySelectorAll(".theme-swatch").forEach(button=>{
+  const selected=button.dataset.theme===document.body.dataset.theme;
+  button.classList.toggle("selected",selected);button.setAttribute("aria-pressed",String(selected));
+ });
+ document.querySelectorAll(".wallpaper-choice").forEach(button=>{
+  const selected=button.dataset.wallpaper===document.body.dataset.wallpaper;
+  button.classList.toggle("selected",selected);button.setAttribute("aria-pressed",String(selected));
+ });
+}
 function applyTheme(name,save=true){
- const preset=THEME_PRESETS[name]||THEME_PRESETS.lemon;
+ const selected=Object.prototype.hasOwnProperty.call(THEME_PRESETS,name)?name:"lemon";
+ const preset=THEME_PRESETS[selected];
  Object.entries(preset).forEach(([key,value])=>document.documentElement.style.setProperty("--"+key,value));
- document.body.dataset.theme=THEME_PRESETS[name]?name:"lemon";
- document.querySelectorAll(".theme-swatch").forEach(button=>button.classList.toggle("selected",button.dataset.theme===document.body.dataset.theme));
- if(save){try{localStorage.setItem("lemon-color-theme",document.body.dataset.theme)}catch(_){}}
+ document.body.dataset.theme=selected;
+ syncSettingButtons();
+ if(save){try{localStorage.setItem("lemon-color-theme",selected)}catch(_){}}
 }
 function applyWallpaper(name,save=true){
- const valid=["classic","aurora","snowfield","ocean","sunset","midnight"];
- const selected=valid.includes(name)?name:"classic";
+ const selected=Object.prototype.hasOwnProperty.call(WALLPAPER_BACKGROUNDS,name)?name:"classic";
  document.body.dataset.wallpaper=selected;
- document.querySelectorAll(".wallpaper-choice").forEach(button=>button.classList.toggle("selected",button.dataset.wallpaper===selected));
+ document.body.style.setProperty("background",WALLPAPER_BACKGROUNDS[selected],"important");
+ document.body.style.setProperty("background-attachment","fixed","important");
+ syncSettingButtons();
  if(save){try{localStorage.setItem("lemon-wallpaper",selected)}catch(_){}}
 }
 try{
@@ -1962,15 +1989,33 @@ $("globalSearch").addEventListener("input",()=>{
  renderGames();
 });
 
-$("themeToggle").addEventListener("click",event=>{event.stopPropagation();$("themePanel").hidden=!$("themePanel").hidden;});
-$("closeThemePanel").addEventListener("click",()=>$("themePanel").hidden=true);
-$("themePanel").addEventListener("click",event=>{
- const themeButton=event.target.closest("[data-theme]");
- if(themeButton){applyTheme(themeButton.dataset.theme);toast("Color theme changed.");return;}
- const wallpaperButton=event.target.closest("[data-wallpaper]");
- if(wallpaperButton){applyWallpaper(wallpaperButton.dataset.wallpaper);toast("Wallpaper changed.");}
+const settingsPanel=$("themePanel"),settingsToggle=$("themeToggle");
+settingsToggle.setAttribute("aria-expanded","false");
+settingsToggle.addEventListener("click",event=>{
+ event.preventDefault();event.stopPropagation();
+ settingsPanel.hidden=!settingsPanel.hidden;
+ settingsToggle.setAttribute("aria-expanded",String(!settingsPanel.hidden));
 });
-document.addEventListener("click",event=>{if(!$("themePanel").contains(event.target)&&event.target!==$("themeToggle"))$("themePanel").hidden=true;});
+$("closeThemePanel").addEventListener("click",()=>{
+ settingsPanel.hidden=true;settingsToggle.setAttribute("aria-expanded","false");
+});
+settingsPanel.querySelectorAll(".theme-swatch").forEach(button=>{
+ button.addEventListener("click",event=>{
+  event.preventDefault();event.stopPropagation();
+  applyTheme(button.dataset.theme);toast("Color theme saved.");
+ });
+});
+settingsPanel.querySelectorAll(".wallpaper-choice").forEach(button=>{
+ button.addEventListener("click",event=>{
+  event.preventDefault();event.stopPropagation();
+  applyWallpaper(button.dataset.wallpaper);toast("Wallpaper saved.");
+ });
+});
+document.addEventListener("click",event=>{
+ if(!settingsPanel.hidden&&!settingsPanel.contains(event.target)&&!settingsToggle.contains(event.target)){
+  settingsPanel.hidden=true;settingsToggle.setAttribute("aria-expanded","false");
+ }
+});
 $("close").addEventListener("click",closeGame);
 $("restart").addEventListener("click",reloadGame);
 $("fullscreen").addEventListener("click",()=>{
