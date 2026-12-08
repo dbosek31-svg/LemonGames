@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#183023"/><path d="M8 34 C16 25 19 12 32 10 C45 8 49 23 56 31 C48 39 45 54 32 55 C19 56 15 43 8 34 Z" fill="#ffdc43" stroke="#c18b16" stroke-width="2" stroke-linejoin="round"/><path d="M32 12 C37 3 48 3 56 7 C52 15 42 18 34 15" fill="#4d9a55" stroke="#286c3b" stroke-width="1.8" stroke-linejoin="round"/><path d="M34 13 Q44 8 52 8" fill="none" stroke="#b8e5a0" stroke-width="1.5" stroke-linecap="round"/><path d="M17 33 C25 22 34 17 43 19" fill="none" stroke="#fff7b0" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <rect width="64" height="64" rx="16" fill="#183023"/>
+ <path d="M9 32 C17 27 22 15 34 15 C45 15 50 25 55 32 C50 39 45 49 34 49 C22 49 17 37 9 32 Z" fill="#f0cd45" stroke="#b99a35" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M32 16 C37 10 43 9 49 11" fill="none" stroke="#537a49" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M37 11 C41 5 49 5 53 8 C50 14 43 17 37 14 Z" fill="#719367"/>
+ <path d="M18 30 C25 22 34 20 42 23" fill="none" stroke="#fff2a3" stroke-width="2" stroke-linecap="round" opacity=".82"/>
+</svg>
