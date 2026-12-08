@@ -1387,7 +1387,7 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
-<div class="welcome-gate" id="welcomeGate" hidden><form class="welcome-card" id="welcomeForm"><div class="welcome-lemon" aria-hidden="true">LG</div><span class="eyebrow">PLAYER PROFILE</span><h2>Welcome to Lemon Games</h2><p class="welcome-copy" id="welcomeMessage">Choose a display name to join the player list. A nickname is fine.</p><label for="displayName">Display name</label><input id="displayName" name="displayName" maxlength="32" minlength="2" required autocomplete="nickname" placeholder="Your player name"><button class="settings-primary" type="submit">Join Lemon Games</button><small>Your name is visible to the site admin in the visitor list. Do not use private details.</small></form></div>
+<div class="welcome-gate" id="welcomeGate" hidden><form class="welcome-card" id="welcomeForm"><div class="welcome-lemon" aria-hidden="true">LG</div><span class="eyebrow">PLAYER PROFILE</span><h2>Welcome to Lemon Games</h2><p class="welcome-copy" id="welcomeMessage">Enter the name you want shown on Lemon Games.</p><label for="displayName">Your name</label><input id="displayName" name="displayName" maxlength="32" minlength="2" required autocomplete="nickname" placeholder="Enter your name"><button class="settings-primary" type="submit">Join Lemon Games</button><small>Your name is visible to the site admin in the visitor list. Do not use private details.</small></form></div>
 <header class="topbar">
   <nav class="nav" aria-label="Main navigation">
     <a class="brand" href="#home" data-page="home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 26c0-9 8-17 19-17 7 0 12 3 16 8-4 13-14 23-27 23C11 40 9 34 9 26Z" fill="#b9a45e" stroke="#d6c78e" stroke-width="1.5"/><path d="M26 10c4-7 10-8 16-6-3 6-8 9-15 8" fill="#748268" stroke="#9cab85" stroke-width="1.2"/><path d="M16 24c4-5 10-7 17-7" fill="none" stroke="#e7dcae" stroke-width="2" stroke-linecap="round" opacity=".72"/></svg></span><span class="brand-wordmark">Lemon <em>Games</em></span></a>
@@ -1537,10 +1537,10 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
       <button class="settings-secondary" id="clearRecentSettings" type="button">Clear recently played</button>
     </section>
     <section class="settings-card">
-      <div class="settings-card-head"><h3>Player profile</h3><p>Your display name is shown in the admin visitor list. Use a nickname; a legal name is not needed.</p></div>
+      <div class="settings-card-head"><h3>Player profile</h3><p>This name appears in the admin visitor list. Do not use private information.</p></div>
       <form id="profileNameForm" class="settings-form">
-        <label for="settingsDisplayName">Display name</label>
-        <input id="settingsDisplayName" maxlength="32" minlength="2" required autocomplete="nickname" placeholder="Choose a player name">
+        <label for="settingsDisplayName">Your name</label>
+        <input id="settingsDisplayName" maxlength="32" minlength="2" required autocomplete="nickname" placeholder="Enter your name">
         <button class="settings-primary" type="submit">Save display name</button>
         <p class="settings-status" id="profileNameStatus" role="status"></p>
       </form>
@@ -1944,7 +1944,7 @@ if(!/^[a-f0-9-]{36}$/i.test(deviceId)){
 }
 const welcomeGate=$("welcomeGate"),welcomeForm=$("welcomeForm"),welcomeInput=$("displayName");
 function showWelcomeGate(message){
- $("welcomeMessage").textContent=message||"Choose a display name to join the player list. A nickname is fine.";
+ $("welcomeMessage").textContent=message||"Enter the name you want shown on Lemon Games.";
  welcomeInput.value=displayName||"";
  welcomeGate.hidden=false;
  setTimeout(()=>welcomeInput.focus(),30);
