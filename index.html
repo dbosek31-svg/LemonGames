@@ -2009,12 +2009,11 @@ function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/
 function card(g){
  const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image),category=escapeHtml(g.category),description=escapeHtml(g.description);
  const unavailable=!!g.localOnlyUnavailable;
- const sourceLabel=unavailable?"GAME FILE NEEDED":(g.custom?"LEMON LIBRARY":"LOCAL PLAYER PAGE");
  const disabled=unavailable?" disabled aria-disabled=\"true\"":"";
  return '<article class="game-card">'+
   '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"'+disabled+'><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+name+'</h3><span class="pill">'+category+'</span></div>'+
-  '<p>'+description+'</p><div class="card-bottom"><span class="provider-note">● '+sourceLabel+'</span><button class="play-btn" data-play="'+id+'" type="button"'+disabled+'>'+(unavailable?"NOT AVAILABLE":"PLAY ▶")+'</button></div></div></article>';
+  '<p>'+description+'</p><div class="card-bottom"><button class="play-btn" data-play="'+id+'" type="button"'+disabled+'>'+(unavailable?"NOT AVAILABLE":"PLAY ▶")+'</button></div></div></article>';
 }
 
 function renderGrid(target,list,empty,countEl){
@@ -2046,7 +2045,7 @@ function openGame(id){
  const game=games.find(g=>g.id===id);if(!game)return;
  if(game.localOnlyUnavailable){toast("This title needs an authorized local game package before it can run on Lemon Games.");return;}
  if(game.externalLaunch){toast("Outside game tabs are disabled on Lemon Games.");return;}
- recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store("lemon-recent-v3",recent);
+ if(saveRecent){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store("lemon-recent-v3",recent);}else{recent=[];}
  renderRecent();
  activeGame=game;
  setPlayerZoom(1);
@@ -2135,6 +2134,9 @@ $("gameSuggestionForm").addEventListener("submit",async event=>{
  if(!displayName){showWelcomeGate();return;}
  button.disabled=true;statusEl.textContent="Sending suggestion…";statusEl.className="settings-status";
  try{
+  await updatePresence();
+  if(!displayName)throw new Error("Your visitor profile was removed. Rejoin before sending a suggestion.");
+  payload.deviceId=deviceId;
   const response=await fetch(API_BASE+"/api/suggestions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});
   let result={};try{result=await response.json()}catch(_){}
   if(!response.ok)throw new Error(result.error||"Could not send suggestion.");
@@ -2255,12 +2257,12 @@ renderHome();renderGames();renderRecent();
   if(snowEnabled&&document.visibilityState==="visible"){
    const wind=Math.sin(now*.00018)*.24;
    for(const f of flakes){
-    f.phase+=.012;f.x+=f.vx+wind+Math.sin(f.phase)*.13;f.y+=f.vy;
+    if(!reducedMotion){f.phase+=.012;f.x+=f.vx+wind+Math.sin(f.phase)*.13;f.y+=f.vy;}
     if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;
     const index=Math.max(0,Math.min(heights.length-1,Math.floor(f.x/cell)));
     const corner=Math.max(0,1-Math.min(f.x,w-f.x)/155);
     const ground=5+corner*30+(heights[index]||0);
-    if(f.y>=h-ground){
+    if(!reducedMotion&&f.y>=h-ground){
      const add=f.r*.34+.35;
      heights[index]=Math.min(62,(heights[index]||0)+add);
      if(index>0)heights[index-1]=Math.min(62,(heights[index-1]||0)+add*.32);
