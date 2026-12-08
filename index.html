@@ -1391,6 +1391,22 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
 .christmas-tree-wrap svg{filter:drop-shadow(0 12px 19px rgba(0,0,0,.28))!important;animation:treeGlow 5s ease-in-out infinite alternate!important}
 .christmas-tree-wrap::before{background:radial-gradient(ellipse,#e8f5ff10 0%,transparent 72%)!important}
 </style>
+<style id="chromebook-performance-mode">
+body.low-power-mode .xmas-bulb,
+body.low-power-mode .gift-one,
+body.low-power-mode .gift-two,
+body.low-power-mode .christmas-tree-wrap svg { animation: none !important; }
+body.low-power-mode .hero,
+body.low-power-mode .holiday-spot,
+body.low-power-mode .game-card,
+body.low-power-mode .settings-card,
+body.low-power-mode .welcome-card { box-shadow: 0 8px 22px rgba(0,0,0,.2) !important; }
+body.low-power-mode .game-card:hover,
+body.low-power-mode .holiday-spot:hover { transform: none !important; filter: none !important; }
+body.low-power-mode .topbar,
+body.low-power-mode .player,
+body.low-power-mode .welcome-gate { backdrop-filter: none !important; }
+</style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -1588,7 +1604,7 @@ let games = [
     "category": "Runner",
     "emoji": "❄️",
     "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
-    "image": "https://ozogames.com/uploads/2025/11/Snow-Rider-image-2026.webp",
+    "image": "./games/assets/covers/snow-rider.svg",
     "url": "./games/snow-rider-3d/",
     "embedded": true,
     "hosted": true
@@ -1611,7 +1627,7 @@ let games = [
     "category": "Sports",
     "emoji": "🏈",
     "description": "Build a football team, manage the roster, and lead your team to wins.",
-    "image": "https://images.igdb.com/igdb/image/upload/t_1080p_2x/sc8vil.webp",
+    "image": "./games/assets/covers/retro-bowl.svg",
     "url": "./games/retro-bowl/",
     "embedded": true,
     "hosted": false,
@@ -1623,7 +1639,7 @@ let games = [
     "category": "Arcade",
     "emoji": "🐑",
     "description": "Play a chaotic sheep battle game inside the Lemon Games player.",
-    "image": "https://cpsgames.org/thumbs/crazy-cattle-3d_1.webp",
+    "image": "./games/assets/covers/crazy-cattle.svg",
     "url": "https://html-classic.itch.zone/html/13500947/index.html",
     "embedded": true,
     "hosted": false
@@ -1645,7 +1661,7 @@ let games = [
     "category": "Sports",
     "emoji": "🏀",
     "description": "Hit big dunks and three-pointers in fast-paced arcade basketball.",
-    "image": "https://d.pacogames.com/images/fb/basketball-stars-fb.jpg",
+    "image": "./games/assets/covers/basketball-stars.svg",
     "url": "./games/nexus/basketball-stars.html",
     "embedded": true,
     "hosted": false
@@ -1667,7 +1683,7 @@ let games = [
     "category": "Sandbox",
     "emoji": "🧱",
     "description": "Play classic blocky sandbox crafting and survival right in your browser.",
-    "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
+    "image": "./games/assets/covers/eaglecraft.svg",
     "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
     "embedded": true,
     "hosted": true
@@ -1975,7 +1991,7 @@ function card(g){
  const unavailable=!!g.localOnlyUnavailable;
  const disabled=unavailable?" disabled aria-disabled=\"true\"":"";
  return '<article class="game-card">'+
-  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"'+disabled+'><img loading="lazy" decoding="async" src="'+image+'" alt="'+name+' thumbnail"></button>'+
+  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"'+disabled+'><img loading="lazy" decoding="async" fetchpriority="low" width="260" height="146" src="'+image+'" alt="'+name+' thumbnail"></button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+name+'</h3><span class="pill">'+category+'</span></div>'+
   '<p>'+description+'</p><div class="card-bottom"><button class="play-btn" data-play="'+id+'" type="button"'+disabled+'>'+(unavailable?"NOT AVAILABLE":"PLAY ▶")+'</button></div></div></article>';
 }
@@ -2175,11 +2191,15 @@ renderHome();renderGames();renderRecent();
 
 
 (function initSnow(){
- const canvas=$("snowCanvas"),ctx=canvas?.getContext("2d");if(!canvas||!ctx)return;
- let w=0,h=0,dpr=1,last=0,lastScan=0,lastWipe=0,heights=[],flakes=[],cards=[],falling=[];
+ const canvas=$("snowCanvas"),ctx=canvas?.getContext("2d",{alpha:true,desynchronized:true});if(!canvas||!ctx)return;
+ const cores=Number(navigator.hardwareConcurrency)||8,memory=Number(navigator.deviceMemory)||8;
+ const lowPower=cores<=4||memory<=4||(navigator.connection&&navigator.connection.saveData===true);
+ const targetFrameMs=lowPower?65:42,flakeCount=lowPower?34:62,scanInterval=lowPower?1000:650;
+ if(lowPower)document.body.classList.add("low-power-mode");
+ let w=0,h=0,dpr=1,last=0,lastPaint=0,lastScan=0,lastWipe=0,heights=[],flakes=[],cards=[],falling=[];
  const cell=12,rand=(a,b)=>a+Math.random()*(b-a);
  function resize(){
-  const old=heights;dpr=Math.min(1.6,devicePixelRatio||1);w=innerWidth;h=innerHeight;
+  const old=heights;dpr=Math.min(lowPower?1:1.2,devicePixelRatio||1);w=innerWidth;h=innerHeight;
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
   const n=Math.max(1,Math.ceil(w/cell)),next=Array(n).fill(0);
   if(old.length){for(let i=0;i<n;i++)next[i]=old[Math.min(old.length-1,Math.floor(i*old.length/n))]||0;}
@@ -2218,10 +2238,14 @@ renderHome();renderGames();renderRecent();
   }
  }
  function frame(now){
-  const dt=last?Math.min((now-last)/1000,.05):0;last=now;ctx.clearRect(0,0,w,h);
+  if(!snowEnabled||document.visibilityState!=="visible"){
+   ctx.clearRect(0,0,w,h);last=0;lastPaint=0;requestAnimationFrame(frame);return;
+  }
+  if(lastPaint&&now-lastPaint<targetFrameMs){requestAnimationFrame(frame);return;}
+  const dt=last?Math.min((now-last)/1000,.12):0;last=now;lastPaint=now;ctx.clearRect(0,0,w,h);
   if(snowEnabled&&document.visibilityState==="visible"){
    if(!reducedMotion){const growth=h/5400*dt;for(let i=0;i<heights.length;i++)heights[i]+=growth;}
-   if(now-lastScan>450){scanCards();lastScan=now;}
+   if(now-lastScan>scanInterval){scanCards();lastScan=now;}
    const wind=Math.sin(now*.00017)*.18;
    for(const f of flakes){
     if(!reducedMotion){f.phase+=dt*1.4;f.x+=f.vx*dt+wind*24*dt+Math.sin(f.phase)*7*dt;f.y+=f.vy*dt;}
@@ -2239,8 +2263,8 @@ renderHome();renderGames();renderRecent();
   }
   requestAnimationFrame(frame);
  }
- resize();scanCards();flakes=Array.from({length:104},()=>({x:Math.random()*w,y:Math.random()*h,r:rand(.8,2.05),vy:rand(19,48),vx:rand(-7,7),phase:rand(0,6.28),a:rand(.28,.58)}));
- addEventListener("resize",()=>{resize();scanCards();},{passive:true});addEventListener("scroll",scanCards,{passive:true});addEventListener("pointermove",e=>wipe(e.clientX,e.clientY),{passive:true});document.addEventListener("visibilitychange",()=>{last=0;});
+ resize();scanCards();flakes=Array.from({length:flakeCount},()=>({x:Math.random()*w,y:Math.random()*h,r:rand(.8,2.05),vy:rand(19,48),vx:rand(-7,7),phase:rand(0,6.28),a:rand(.28,.58)}));
+ addEventListener("resize",()=>{resize();scanCards();},{passive:true});addEventListener("scroll",()=>{if(!lastScan||performance.now()-lastScan>scanInterval){scanCards();lastScan=performance.now();}},{passive:true});addEventListener("pointermove",e=>wipe(e.clientX,e.clientY),{passive:true});document.addEventListener("visibilitychange",()=>{last=0;lastPaint=0;if(document.visibilityState==="visible")scanCards();});
  requestAnimationFrame(frame);
 })();
 
