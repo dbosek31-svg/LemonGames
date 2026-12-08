@@ -1,10 +1,11 @@
-const CACHE_NAME = "lemon-games-v52";
+const CACHE_NAME = "lemon-games-v53";
 const CORE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.svg",
-  "./games/nexus/infinite-craft.html"
+  "./games/nexus/infinite-craft.html",
+  "./games/snow-rider-3d/"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
