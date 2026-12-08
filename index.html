@@ -1384,6 +1384,13 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
 @media(max-width:480px){.settings-card{padding:17px}.settings-card .theme-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
+<style id="lemon-winter-polish">
+.hero-copy{text-align:center!important;position:relative;z-index:2}
+.holiday-label{display:block!important;width:100%;margin:0 auto 11px!important;text-align:center!important;color:#ffe6a0!important;font-size:11px!important;font-weight:900!important;letter-spacing:.2em!important;text-shadow:0 2px 14px #f3d77b33}
+.hero-copy h1{text-align:center!important}
+.christmas-tree-wrap svg{filter:drop-shadow(0 12px 19px rgba(0,0,0,.28))!important;animation:treeGlow 5s ease-in-out infinite alternate!important}
+.christmas-tree-wrap::before{background:radial-gradient(ellipse,#e8f5ff10 0%,transparent 72%)!important}
+</style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -1425,47 +1432,28 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
         </svg>
       </div>
       <div class="hero-copy">
-        <span class="holiday-label">✦ HAPPY HOLIDAYS ✦</span>
+        <span class="holiday-label">— Happy Holidays —</span>
         <h1>Lemon <span>Games</span></h1>
-        <p>Find something fun to play.</p>
+        
       </div>
       <div class="christmas-tree-wrap" aria-hidden="true">
         <svg viewBox="0 0 260 280" role="presentation">
           <defs>
-            <linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#39a96b"/>
-              <stop offset="1" stop-color="#12613d"/>
-            </linearGradient>
-            <linearGradient id="treeLight" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#8fe6a4"/>
-              <stop offset="1" stop-color="#287c50"/>
-            </linearGradient>
-            <radialGradient id="treeGlow">
-              <stop offset="0" stop-color="#ffe98a" stop-opacity=".28"/>
-              <stop offset="1" stop-color="#ffe98a" stop-opacity="0"/>
-            </radialGradient>
+            <linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b9f70"/><stop offset=".52" stop-color="#20794f"/><stop offset="1" stop-color="#15573d"/></linearGradient>
+            <linearGradient id="treeEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bd9ae" stop-opacity=".7"/><stop offset="1" stop-color="#4b9c70" stop-opacity=".05"/></linearGradient>
+            <radialGradient id="treeGlow"><stop offset="0" stop-color="#ffe98a" stop-opacity=".24"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="trunkWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9764b"/><stop offset="1" stop-color="#65432f"/></linearGradient>
           </defs>
-          <ellipse cx="132" cy="257" rx="104" ry="14" fill="#d9efff" opacity=".18"/>
-          <circle cx="132" cy="133" r="116" fill="url(#treeGlow)"/>
-          <path d="M132 18 118 48 91 82 107 82 71 126 91 126 49 177 111 177 111 220 153 220 153 177 214 177 173 126 193 126 157 82 174 82 146 48Z" fill="url(#treeGreen)" stroke="#7bd69b" stroke-opacity=".48" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M132 28 117 63 139 63 102 108 129 108 82 160 132 160 132 215" fill="none" stroke="url(#treeLight)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
-          <path d="M132 18 137 31 151 32 140 41 144 55 132 47 120 55 124 41 113 32 127 31Z" fill="#ffe27b" stroke="#fff0ae" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M86 110Q131 132 179 110M69 158Q131 185 198 158" fill="none" stroke="#f5d66b" stroke-width="3" stroke-linecap="round" opacity=".88"/>
-          <g stroke="#fff4c2" stroke-width="1.5">
-            <circle cx="111" cy="90" r="7" fill="#e75b5b"/><circle cx="155" cy="106" r="7" fill="#f8d86b"/>
-            <circle cx="91" cy="151" r="8" fill="#f0c65c"/><circle cx="172" cy="151" r="8" fill="#df6262"/>
-            <circle cx="132" cy="175" r="8" fill="#f1d56d"/><circle cx="117" cy="132" r="6" fill="#e66b70"/>
-            <circle cx="155" cy="72" r="5" fill="#d75e66"/><circle cx="106" cy="185" r="6" fill="#74d9a0"/>
-          </g>
-          <path d="M118 219h29v23h-29Z" rx="3" fill="#8a5533"/>
-          <g>
-            <rect x="48" y="218" width="42" height="31" rx="4" fill="#c94e50" stroke="#f3b0a3" stroke-width="2"/>
-            <path d="M67 218v31M48 229h42" stroke="#f8d76c" stroke-width="5"/>
-            <rect x="166" y="211" width="46" height="38" rx="4" fill="#e4b84e" stroke="#ffedaa" stroke-width="2"/>
-            <path d="M189 211v38M166 224h46" stroke="#c84e50" stroke-width="5"/>
-            <path d="M64 219q-14-15-16-3 1 8 16 3 12-14 17-5 2 7-17 5M187 212q-14-14-17-4 1 8 17 4 13-13 18-4 2 7-18 4" fill="none" stroke="#ffdf78" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <g fill="#fff" opacity=".9"><circle cx="39" cy="79" r="2.5"/><circle cx="218" cy="93" r="2"/><circle cx="207" cy="46" r="2.5"/><circle cx="57" cy="202" r="2"/><circle cx="224" cy="190" r="2.5"/></g>
+          <ellipse cx="130" cy="258" rx="91" ry="11" fill="#c5dce7" opacity=".15"/><circle cx="130" cy="137" r="116" fill="url(#treeGlow)"/>
+          <path d="M130 25 C116 42 111 60 93 78 C107 74 120 78 125 91 C102 107 80 129 63 153 C85 145 103 151 112 165 C88 184 67 205 48 226 C80 218 105 225 130 238 C155 225 180 218 212 226 C193 205 172 184 148 165 C157 151 175 145 197 153 C180 129 158 107 135 91 C140 78 153 74 167 78 C149 60 144 42 130 25 Z" fill="url(#treeGreen)" stroke="url(#treeEdge)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M130 51 C121 77 105 94 88 112 C108 104 119 111 130 124 C143 108 157 104 177 112 C159 94 141 77 130 51 Z" fill="#65b887" opacity=".14"/>
+          <path d="M82 151 C101 144 117 151 130 166 C144 151 160 144 179 151 M64 202 C91 191 111 201 130 215 C149 201 169 191 196 202" fill="none" stroke="#a4ddb2" stroke-width="3" stroke-linecap="round" opacity=".32"/>
+          <path d="M130 28 L135 42 L150 43 L138 52 L142 67 L130 58 L118 67 L122 52 L110 43 L125 42 Z" fill="#ffe27b" stroke="#fff0ae" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M91 111 C111 131 149 131 169 111 M70 161 C101 185 159 185 190 161" fill="none" stroke="#f5d66b" stroke-width="2.6" stroke-linecap="round" opacity=".82"/>
+          <g stroke="#fff0c2" stroke-width="1.2"><circle cx="107" cy="94" r="5.5" fill="#e75b5b"/><circle cx="153" cy="103" r="6" fill="#f8d86b"/><circle cx="87" cy="151" r="6" fill="#f0c65c"/><circle cx="173" cy="151" r="6" fill="#df6262"/><circle cx="130" cy="177" r="6.5" fill="#f1d56d"/><circle cx="116" cy="133" r="5" fill="#e66b70"/><circle cx="145" cy="76" r="4.5" fill="#d75e66"/><circle cx="105" cy="191" r="5" fill="#74d9a0"/></g>
+          <path d="M118 218 Q130 215 142 218 L143 245 Q130 249 117 245 Z" fill="url(#trunkWood)"/>
+          <g><rect x="54" y="220" width="37" height="29" rx="5" fill="#c94e50" stroke="#f3b0a3" stroke-width="1.6"/><path d="M72.5 220 V249 M54 231 H91" stroke="#f8d76c" stroke-width="4" stroke-linecap="round"/><path d="M72 220 C61 208 48 213 56 221 C62 226 68 222 72 220 C80 207 94 212 89 220 C85 225 77 222 72 220" fill="none" stroke="#ffdf78" stroke-width="2.4" stroke-linecap="round"/><rect x="169" y="214" width="40" height="35" rx="5" fill="#d9ad4b" stroke="#ffedaa" stroke-width="1.6"/><path d="M189 214 V249 M169 228.5 H209" stroke="#c84e50" stroke-width="4" stroke-linecap="round"/><path d="M189 214 C177 202 164 207 172 215 C178 220 185 216 189 214 C198 201 212 207 206 215 C201 220 194 216 189 214" fill="none" stroke="#ffdf78" stroke-width="2.4" stroke-linecap="round"/></g>
+          <g fill="#d9e8ec" opacity=".64"><circle cx="39" cy="79" r="2.2"/><circle cx="218" cy="93" r="1.8"/><circle cx="207" cy="46" r="2.1"/><circle cx="57" cy="202" r="1.7"/><circle cx="224" cy="190" r="2"/></g>
         </svg>
       </div>
 
@@ -1603,8 +1591,7 @@ let games = [
     "image": "https://ozogames.com/uploads/2025/11/Snow-Rider-image-2026.webp",
     "url": "./games/snow-rider-3d/",
     "embedded": true,
-    "hosted": false,
-    "localOnlyUnavailable": true
+    "hosted": true
   },
   {
     "id": "temple-run-2",
@@ -1684,17 +1671,6 @@ let games = [
     "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
     "embedded": true,
     "hosted": true
-  },
-  {
-    "id": "bloons-td",
-    "name": "Bloons TD",
-    "category": "Strategy",
-    "emoji": "🎈",
-    "description": "Place towers and pop incoming waves of colorful balloons.",
-    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/b/bloons-td-5-switch/hero",
-    "url": "./games/nexus/bloons-td.html",
-    "embedded": true,
-    "hosted": false
   },
   {
     "id": "melon-playground",
@@ -1819,18 +1795,6 @@ let games = [
     "description": "Build your own pizzeria by day and survive salvage shifts by night.",
     "image": "https://nintendoeverything.com/wp-content/uploads/freddy-fazbears-pizza-simulator-1.jpg",
     "url": "./games/nexus/fnaf-ps.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
-  },
-  {
-    "id": "fnaf-world",
-    "name": "Fnaf World",
-    "category": "FNAF",
-    "emoji": "🌍",
-    "description": "Assemble a party of animatronics in a colorful RPG adventure.",
-    "image": "https://imag.malavida.com/mvimgbig/download-fs/fnaf-world-27444-3.jpg",
-    "url": "./games/nexus/fnaf-world.html",
     "embedded": true,
     "hosted": false,
     "bottom": true
@@ -1960,24 +1924,24 @@ function savePlayerName(value){
 }
 welcomeForm.addEventListener("submit",event=>{event.preventDefault();savePlayerName(welcomeInput.value)});
 async function updatePresence(){
- if(!displayName)return;
- const visible=document.visibilityState==="visible";
- const route=visible?"/api/presence/heartbeat":"/api/presence/leave";
- const payload=visible?{sessionId:presenceId,deviceId,displayName,page:(location.hash.slice(1)||"home"),gameId:null}:{sessionId:presenceId};
- try{
-  const response=await fetch(API_BASE+route,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true,cache:"no-store"});
-  if(response.status===410&&visible){
-   deviceId=crypto.randomUUID();
-   try{localStorage.setItem("lemon-player-device",deviceId);localStorage.removeItem("lemon-display-name")}catch(_){}
-   displayName="";
-   showWelcomeGate("Your previous profile was removed from the visitor list. Choose a name again to rejoin.");
-   return;
-  }
-  if(response.status===403)showAccessBlocked("Network address blocked by site admin.");
- }catch(_){}
-}
-if(displayName)updatePresence();else showWelcomeGate();
-setInterval(()=>{if(document.visibilityState==="visible")updatePresence()},25000);
+  if(!displayName)return;
+  const visible=document.visibilityState==="visible";
+  const page=visible?(location.hash.slice(1)||"home"):"Away";
+  const payload={sessionId:presenceId,deviceId,displayName,page,gameId:null};
+  try{
+   const response=await fetch(API_BASE+"/api/presence/heartbeat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true,cache:"no-store"});
+   if(response.status===410){
+    deviceId=crypto.randomUUID();
+    try{localStorage.setItem("lemon-player-device",deviceId);localStorage.removeItem("lemon-display-name")}catch(_){}
+    displayName="";
+    showWelcomeGate("Your previous profile was removed from the visitor list. Choose a name again to rejoin.");
+    return;
+   }
+   if(response.status===403)showAccessBlocked("Network address blocked by site admin.");
+  }catch(error){console.warn("Lemon Games presence heartbeat failed:",error);}
+ }
+ if(displayName)updatePresence();else showWelcomeGate();
+setInterval(()=>updatePresence(),25000);
 document.addEventListener("visibilitychange",updatePresence);
 window.addEventListener("hashchange",updatePresence);
 window.addEventListener("beforeunload",()=>{fetch(API_BASE+"/api/presence/leave",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:presenceId}),keepalive:true}).catch(()=>{});});
@@ -2211,72 +2175,73 @@ renderHome();renderGames();renderRecent();
 
 
 (function initSnow(){
- const canvas=$("snowCanvas"),ctx=canvas?.getContext("2d");
- if(!canvas||!ctx)return;
- let w=0,h=0,dpr=1,heights=[];
- const cell=3;
+ const canvas=$("snowCanvas"),ctx=canvas?.getContext("2d");if(!canvas||!ctx)return;
+ let w=0,h=0,dpr=1,last=0,lastScan=0,lastWipe=0,heights=[],flakes=[],cards=[],falling=[];
+ const cell=12,rand=(a,b)=>a+Math.random()*(b-a);
  function resize(){
-  const old=heights;dpr=Math.min(1.6,window.devicePixelRatio||1);w=window.innerWidth;h=window.innerHeight;
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  const next=Array(Math.ceil(w/cell)).fill(0);
-  if(old.length){for(let i=0;i<next.length;i++)next[i]=old[Math.min(old.length-1,Math.floor(i*old.length/next.length))]||0;}
+  const old=heights;dpr=Math.min(1.6,devicePixelRatio||1);w=innerWidth;h=innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.max(1,Math.ceil(w/cell)),next=Array(n).fill(0);
+  if(old.length){for(let i=0;i<n;i++)next[i]=old[Math.min(old.length-1,Math.floor(i*old.length/n))]||0;}
+  else for(let i=0;i<n;i++){const x=i*cell,edge=Math.max(0,1-Math.min(x,w-x)/180);next[i]=4+edge*13;}
   heights=next;
  }
- resize();window.addEventListener("resize",resize,{passive:true});
- const flakes=Array.from({length:118},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.7,vy:Math.random()*1.15+.48,vx:(Math.random()-.5)*.24,phase:Math.random()*6.28}));
- let wiping=false,lastWipe=0;
+ function scanCards(){
+  const old=new Map(cards.map(c=>[c.el,c]));
+  cards=Array.from(document.querySelectorAll(".game-card")).map(el=>old.get(el)||{el,depths:Array(32).fill(0),rect:null});
+  for(const c of cards){const r=c.el.getBoundingClientRect();c.rect=r.bottom>=-25&&r.top<=h+25&&r.width>0?{left:r.left,right:r.right,top:r.top,width:r.width}:null;}
+ }
+ function segment(c,x){const r=c.rect;if(!r||x<r.left||x>r.right)return -1;return Math.max(0,Math.min(31,Math.floor((x-r.left)/r.width*32)));}
+ function particles(x,y,n){for(let i=0;i<n&&falling.length<260;i++)falling.push({x:x+rand(-8,8),y:y+rand(-3,2),vx:rand(-34,34),vy:rand(30,100),r:rand(1.2,3),life:0,a:rand(.35,.62)});}
  function wipe(x,y){
-  if(y<h-115)return;
-  const center=Math.max(0,Math.min(heights.length-1,Math.floor(x/cell))),radius=10;
-  for(let n=-radius;n<=radius;n++){
-   const i=center+n;if(i<0||i>=heights.length)continue;
-   const falloff=1-Math.abs(n)/(radius+1);
-   heights[i]=Math.max(0,heights[i]-3.2*falloff);
-  }
+  const now=performance.now();if(now-lastWipe<18)return;lastWipe=now;
+  const ix=Math.max(0,Math.min(heights.length-1,Math.floor(x/cell))),surface=h-heights[ix];
+  if(y>=surface-60||y>=h-90){for(let n=-5;n<=5;n++){const i=ix+n;if(i>=0&&i<heights.length)heights[i]=Math.max(0,heights[i]-21*(1-Math.abs(n)/6));}particles(x,surface,5);}
+  for(const c of cards){const s=segment(c,x);if(s<0)continue;const top=c.rect.top-(c.depths[s]||0);if(y>=top-24&&y<=c.rect.top+18){for(let n=-3;n<=3;n++){const i=s+n;if(i>=0&&i<32)c.depths[i]=Math.max(0,c.depths[i]-7*(1-Math.abs(n)/4));}particles(x,top,3);}}
  }
- window.addEventListener("pointerdown",event=>{wiping=true;wipe(event.clientX,event.clientY)},{passive:true});
- window.addEventListener("pointermove",event=>{if(wiping)wipe(event.clientX,event.clientY)},{passive:true});
- window.addEventListener("pointerup",()=>{wiping=false},{passive:true});
- window.addEventListener("pointercancel",()=>{wiping=false},{passive:true});
- function drawSnowBank(){
-  ctx.beginPath();ctx.moveTo(0,h);
-  for(let x=0;x<=w;x+=cell){
-   const i=Math.min(heights.length-1,Math.floor(x/cell));
-   const corner=Math.max(0,1-Math.min(x,w-x)/155);
-   const drift=5+corner*30+(heights[i]||0);
-   ctx.lineTo(x,h-drift);
-  }
+ function drawBank(){
+  ctx.beginPath();ctx.moveTo(0,h);ctx.lineTo(0,h-heights[0]);
+  for(let i=1;i<heights.length;i++){const x=i*cell;ctx.quadraticCurveTo(x-cell*.5,h-heights[i-1],x,h-heights[i]);}
   ctx.lineTo(w,h);ctx.closePath();
-  const gradient=ctx.createLinearGradient(0,h-48,0,h);
-  gradient.addColorStop(0,"#f7fbff");gradient.addColorStop(1,"#ffffff");
-  ctx.fillStyle=gradient;ctx.fill();
-  ctx.strokeStyle="#ffffff";ctx.lineWidth=1.6;ctx.stroke();
+  const max=heights.reduce((m,v)=>Math.max(m,v),0),g=ctx.createLinearGradient(0,h-max,0,h);
+  g.addColorStop(0,"rgba(213,228,235,.94)");g.addColorStop(.45,"rgba(190,211,223,.95)");g.addColorStop(1,"rgba(157,183,199,.97)");
+  ctx.fillStyle=g;ctx.fill();ctx.beginPath();ctx.moveTo(0,h-heights[0]);
+  for(let i=1;i<heights.length;i++){const x=i*cell;ctx.quadraticCurveTo(x-cell*.5,h-heights[i-1],x,h-heights[i]);}
+  ctx.strokeStyle="rgba(235,244,247,.55)";ctx.lineWidth=1.4;ctx.stroke();
  }
- function step(now){
-  ctx.clearRect(0,0,w,h);
-  if(snowEnabled&&document.visibilityState==="visible"){
-   const wind=Math.sin(now*.00018)*.24;
-   for(const f of flakes){
-    if(!reducedMotion){f.phase+=.012;f.x+=f.vx+wind+Math.sin(f.phase)*.13;f.y+=f.vy;}
-    if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;
-    const index=Math.max(0,Math.min(heights.length-1,Math.floor(f.x/cell)));
-    const corner=Math.max(0,1-Math.min(f.x,w-f.x)/155);
-    const ground=5+corner*30+(heights[index]||0);
-    if(!reducedMotion&&f.y>=h-ground){
-     const add=f.r*.34+.35;
-     heights[index]=Math.min(62,(heights[index]||0)+add);
-     if(index>0)heights[index-1]=Math.min(62,(heights[index-1]||0)+add*.32);
-     if(index+1<heights.length)heights[index+1]=Math.min(62,(heights[index+1]||0)+add*.32);
-     f.y=-6-Math.random()*18;f.x=Math.random()*w;
-    }
-    ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
-    if(f.r>2.2){ctx.fillRect(f.x-.45,f.y-f.r-1,.9,f.r*2+2);ctx.fillRect(f.x-f.r-1,f.y-.45,f.r*2+2,.9);}
-   }
-   drawSnowBank();
+ function drawCardCaps(){
+  for(const c of cards){const r=c.rect;if(!r||c.depths.every(v=>v<.35))continue;const step=r.width/32;
+   ctx.beginPath();ctx.moveTo(r.left,r.top);
+   for(let i=0;i<32;i++){const d=c.depths[Math.max(0,i-1)]*.2+c.depths[i]*.6+c.depths[Math.min(31,i+1)]*.2,x=r.left+(i+.5)*step;ctx.quadraticCurveTo(x-step*.25,r.top-d,x,r.top-d);}
+   ctx.lineTo(r.right,r.top);ctx.closePath();const g=ctx.createLinearGradient(0,r.top-14,0,r.top+3);
+   g.addColorStop(0,"rgba(220,233,238,.9)");g.addColorStop(1,"rgba(176,201,214,.76)");ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="rgba(232,242,245,.68)";ctx.lineWidth=1;ctx.stroke();
   }
-  requestAnimationFrame(step);
  }
- requestAnimationFrame(step);
+ function frame(now){
+  const dt=last?Math.min((now-last)/1000,.05):0;last=now;ctx.clearRect(0,0,w,h);
+  if(snowEnabled&&document.visibilityState==="visible"){
+   if(!reducedMotion){const growth=h/5400*dt;for(let i=0;i<heights.length;i++)heights[i]+=growth;}
+   if(now-lastScan>450){scanCards();lastScan=now;}
+   const wind=Math.sin(now*.00017)*.18;
+   for(const f of flakes){
+    if(!reducedMotion){f.phase+=dt*1.4;f.x+=f.vx*dt+wind*24*dt+Math.sin(f.phase)*7*dt;f.y+=f.vy*dt;}
+    if(f.x>w+3)f.x=-3;if(f.x< -3)f.x=w+3;let landed=false;
+    for(const c of cards){const r=c.rect;if(!r||f.x<r.left||f.x>r.right)continue;const s=segment(c,f.x);
+     if(s>=0&&f.y>=r.top-(c.depths[s]||0)&&f.y<=r.top+2){c.depths[s]=Math.min(17,c.depths[s]+f.r*.17+.16);if(s>0)c.depths[s-1]=Math.min(17,c.depths[s-1]+f.r*.055);if(s<31)c.depths[s+1]=Math.min(17,c.depths[s+1]+f.r*.055);landed=true;break;}
+    }
+    if(!landed){const i=Math.max(0,Math.min(heights.length-1,Math.floor(f.x/cell)));if(f.y>=h-heights[i]){heights[i]+=.45+f.r*.24;if(i>0)heights[i-1]+=.12;if(i+1<heights.length)heights[i+1]+=.12;landed=true;}}
+    if(landed){f.y=-rand(4,32);f.x=rand(0,w);}
+    ctx.globalAlpha=f.a;ctx.fillStyle="#d7e5eb";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+   }
+   ctx.globalAlpha=1;
+   for(let i=falling.length-1;i>=0;i--){const p=falling[i];p.life+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=85*dt;ctx.globalAlpha=Math.max(0,p.a*(1-p.life/2.8));ctx.fillStyle="#c8dbe4";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.y>h+8||p.life>2.8)falling.splice(i,1);}
+   ctx.globalAlpha=1;drawCardCaps();drawBank();
+  }
+  requestAnimationFrame(frame);
+ }
+ resize();scanCards();flakes=Array.from({length:104},()=>({x:Math.random()*w,y:Math.random()*h,r:rand(.8,2.05),vy:rand(19,48),vx:rand(-7,7),phase:rand(0,6.28),a:rand(.28,.58)}));
+ addEventListener("resize",()=>{resize();scanCards();},{passive:true});addEventListener("scroll",scanCards,{passive:true});addEventListener("pointermove",e=>wipe(e.clientX,e.clientY),{passive:true});document.addEventListener("visibilitychange",()=>{last=0;});
+ requestAnimationFrame(frame);
 })();
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
