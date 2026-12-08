@@ -1431,13 +1431,26 @@ body.lemon-safe-mode .holiday-spot:hover{
 }
 #snowCanvas{display:none!important;visibility:hidden!important}
 </style>
+<style id="lemon-light-card-snow">
+body.lemon-safe-mode:not(.snow-off) #snowCanvas{
+ display:block!important;visibility:visible!important;position:fixed!important;
+ inset:0 auto auto 0!important;width:100vw!important;height:100vh!important;
+ z-index:35!important;pointer-events:none!important;opacity:1!important;
+}
+body.lemon-safe-mode.snow-off #snowCanvas{display:none!important;visibility:hidden!important}
+.brand-mark{background:#183023!important;border:1px solid rgba(255,230,142,.28)!important;box-shadow:0 3px 10px rgba(0,0,0,.18)!important}
+.brand-mark svg{width:34px!important;height:34px!important;display:block!important}
+.christmas-tree-wrap{filter:drop-shadow(0 8px 14px rgba(0,0,0,.2))}
+.christmas-tree-wrap svg{width:min(100%,258px)!important;filter:none!important;animation:none!important}
+@media(max-width:560px){.christmas-tree-wrap svg{width:190px!important}}
+</style>
 </head>
 <body class="lemon-safe-mode">
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <div class="welcome-gate" id="welcomeGate" hidden><form class="welcome-card" id="welcomeForm"><div class="welcome-lemon" aria-hidden="true">LG</div><span class="eyebrow">PLAYER PROFILE</span><h2>Welcome to Lemon Games</h2><p class="welcome-copy" id="welcomeMessage">Enter the name you want shown on Lemon Games.</p><label for="displayName">Your name</label><input id="displayName" name="displayName" maxlength="32" minlength="2" required autocomplete="nickname" placeholder="Enter your name"><button class="settings-primary" type="submit">Join Lemon Games</button><small>Your name is visible to the site admin in the visitor list. Do not use private details.</small></form></div>
 <header class="topbar">
   <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="#home" data-page="home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 26c0-9 8-17 19-17 7 0 12 3 16 8-4 13-14 23-27 23C11 40 9 34 9 26Z" fill="#b9a45e" stroke="#d6c78e" stroke-width="1.5"/><path d="M26 10c4-7 10-8 16-6-3 6-8 9-15 8" fill="#748268" stroke="#9cab85" stroke-width="1.2"/><path d="M16 24c4-5 10-7 17-7" fill="none" stroke="#e7dcae" stroke-width="2" stroke-linecap="round" opacity=".72"/></svg></span><span class="brand-wordmark">Lemon <em>Games</em></span></a>
+    <a class="brand" href="#home" data-page="home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="presentation"><defs><linearGradient id="lemonFruit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff07b"/><stop offset=".55" stop-color="#ffdc43"/><stop offset="1" stop-color="#efb923"/></linearGradient></defs><path d="M5 25 C11 18 14 8 24 7 C34 6 37 17 43 23 C37 29 34 40 24 41 C14 42 11 32 5 25 Z" fill="url(#lemonFruit)" stroke="#c18b16" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 9 C28 2 37 2 43 5 C40 11 32 14 26 11" fill="#4d9a55" stroke="#286c3b" stroke-width="1.3" stroke-linejoin="round"/><path d="M26 10 Q33 7 40 6" fill="none" stroke="#b8e5a0" stroke-width="1.2" stroke-linecap="round"/><path d="M12 24 C18 16 25 12 32 13" fill="none" stroke="#fff7b0" stroke-width="2" stroke-linecap="round" opacity=".85"/><path d="M9 26 Q12 32 18 34" fill="none" stroke="#e9b52d" stroke-width="1.1" stroke-linecap="round" opacity=".75"/></svg></span><span class="brand-wordmark">Lemon <em>Games</em></span></a>
     <div class="navlinks">
       <button class="nav-tab active" data-page="home" type="button" title="Home" aria-label="Home">Home</button>
       <button class="nav-tab" data-page="games" type="button" title="Catalog" aria-label="Catalog">Catalog</button>
@@ -1478,23 +1491,35 @@ body.lemon-safe-mode .holiday-spot:hover{
       </div>
       <div class="christmas-tree-wrap" aria-hidden="true">
         <svg viewBox="0 0 260 280" role="presentation">
-          <defs>
-            <linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b9f70"/><stop offset=".52" stop-color="#20794f"/><stop offset="1" stop-color="#15573d"/></linearGradient>
-            <linearGradient id="treeEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bd9ae" stop-opacity=".7"/><stop offset="1" stop-color="#4b9c70" stop-opacity=".05"/></linearGradient>
-            <radialGradient id="treeGlow"><stop offset="0" stop-color="#ffe98a" stop-opacity=".24"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient>
-            <linearGradient id="trunkWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9764b"/><stop offset="1" stop-color="#65432f"/></linearGradient>
-          </defs>
-          <ellipse cx="130" cy="258" rx="91" ry="11" fill="#c5dce7" opacity=".15"/><circle cx="130" cy="137" r="116" fill="url(#treeGlow)"/>
-          <path d="M130 25 C116 42 111 60 93 78 C107 74 120 78 125 91 C102 107 80 129 63 153 C85 145 103 151 112 165 C88 184 67 205 48 226 C80 218 105 225 130 238 C155 225 180 218 212 226 C193 205 172 184 148 165 C157 151 175 145 197 153 C180 129 158 107 135 91 C140 78 153 74 167 78 C149 60 144 42 130 25 Z" fill="url(#treeGreen)" stroke="url(#treeEdge)" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M130 51 C121 77 105 94 88 112 C108 104 119 111 130 124 C143 108 157 104 177 112 C159 94 141 77 130 51 Z" fill="#65b887" opacity=".14"/>
-          <path d="M82 151 C101 144 117 151 130 166 C144 151 160 144 179 151 M64 202 C91 191 111 201 130 215 C149 201 169 191 196 202" fill="none" stroke="#a4ddb2" stroke-width="3" stroke-linecap="round" opacity=".32"/>
-          <path d="M130 28 L135 42 L150 43 L138 52 L142 67 L130 58 L118 67 L122 52 L110 43 L125 42 Z" fill="#ffe27b" stroke="#fff0ae" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M91 111 C111 131 149 131 169 111 M70 161 C101 185 159 185 190 161" fill="none" stroke="#f5d66b" stroke-width="2.6" stroke-linecap="round" opacity=".82"/>
-          <g stroke="#fff0c2" stroke-width="1.2"><circle cx="107" cy="94" r="5.5" fill="#e75b5b"/><circle cx="153" cy="103" r="6" fill="#f8d86b"/><circle cx="87" cy="151" r="6" fill="#f0c65c"/><circle cx="173" cy="151" r="6" fill="#df6262"/><circle cx="130" cy="177" r="6.5" fill="#f1d56d"/><circle cx="116" cy="133" r="5" fill="#e66b70"/><circle cx="145" cy="76" r="4.5" fill="#d75e66"/><circle cx="105" cy="191" r="5" fill="#74d9a0"/></g>
-          <path d="M118 218 Q130 215 142 218 L143 245 Q130 249 117 245 Z" fill="url(#trunkWood)"/>
-          <g><rect x="54" y="220" width="37" height="29" rx="5" fill="#c94e50" stroke="#f3b0a3" stroke-width="1.6"/><path d="M72.5 220 V249 M54 231 H91" stroke="#f8d76c" stroke-width="4" stroke-linecap="round"/><path d="M72 220 C61 208 48 213 56 221 C62 226 68 222 72 220 C80 207 94 212 89 220 C85 225 77 222 72 220" fill="none" stroke="#ffdf78" stroke-width="2.4" stroke-linecap="round"/><rect x="169" y="214" width="40" height="35" rx="5" fill="#d9ad4b" stroke="#ffedaa" stroke-width="1.6"/><path d="M189 214 V249 M169 228.5 H209" stroke="#c84e50" stroke-width="4" stroke-linecap="round"/><path d="M189 214 C177 202 164 207 172 215 C178 220 185 216 189 214 C198 201 212 207 206 215 C201 220 194 216 189 214" fill="none" stroke="#ffdf78" stroke-width="2.4" stroke-linecap="round"/></g>
-          <g fill="#d9e8ec" opacity=".64"><circle cx="39" cy="79" r="2.2"/><circle cx="218" cy="93" r="1.8"/><circle cx="207" cy="46" r="2.1"/><circle cx="57" cy="202" r="1.7"/><circle cx="224" cy="190" r="2"/></g>
-        </svg>
+ <defs>
+  <linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54bd83"/><stop offset=".48" stop-color="#218052"/><stop offset="1" stop-color="#104b34"/></linearGradient>
+  <linearGradient id="treeShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b7edbd" stop-opacity=".45"/><stop offset=".55" stop-color="#b7edbd" stop-opacity=".08"/><stop offset="1" stop-color="#082d20" stop-opacity=".2"/></linearGradient>
+  <linearGradient id="goldWire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a4"/><stop offset="1" stop-color="#dcae43"/></linearGradient>
+  <radialGradient id="treeHalo"><stop offset="0" stop-color="#f9df86" stop-opacity=".22"/><stop offset="1" stop-color="#f9df86" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a97850"/><stop offset="1" stop-color="#593c2b"/></linearGradient>
+ </defs>
+ <ellipse cx="130" cy="258" rx="94" ry="12" fill="#c9dfe6" opacity=".16"/>
+ <circle cx="130" cy="133" r="118" fill="url(#treeHalo)"/>
+ <path d="M130 21 C121 39 113 55 96 72 C110 70 120 76 127 88 C108 102 88 122 68 145 C85 138 101 142 113 155 C92 175 71 195 50 218 C81 210 106 217 130 234 C154 217 179 210 210 218 C189 195 168 175 147 155 C159 142 175 138 192 145 C172 122 152 102 133 88 C140 76 150 70 164 72 C147 55 139 39 130 21 Z" fill="url(#treeGreen)" stroke="#a1dfac" stroke-opacity=".48" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M130 39 C119 65 104 82 85 105 C102 97 117 103 130 120 C143 103 158 97 175 105 C156 82 141 65 130 39 Z" fill="url(#treeShade)"/>
+ <path d="M72 145 C91 137 108 145 130 166 C152 145 169 137 188 145" fill="none" stroke="#9bdda9" stroke-width="3" stroke-linecap="round" opacity=".34"/>
+ <path d="M54 214 C82 204 106 215 130 230 C154 215 178 204 206 214" fill="none" stroke="#9bdda9" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+ <path d="M130 23 L135 38 L151 39 L139 49 L143 64 L130 55 L117 64 L121 49 L109 39 L125 38 Z" fill="#ffe27b" stroke="#fff1b5" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M93 109 C108 122 119 126 130 127 C142 126 153 122 167 109 M73 160 C95 175 111 180 130 181 C149 180 165 175 187 160" fill="none" stroke="url(#goldWire)" stroke-width="2.8" stroke-linecap="round"/>
+ <g fill="none" stroke="#fff0b1" stroke-width="1.1" opacity=".9">
+  <circle cx="108" cy="93" r="5.5" fill="#e85a62"/><circle cx="153" cy="96" r="5.5" fill="#f4d76b"/><circle cx="87" cy="151" r="6" fill="#f1c45a"/><circle cx="174" cy="150" r="6" fill="#dd5d68"/><circle cx="130" cy="174" r="6.5" fill="#f4d56b"/><circle cx="116" cy="130" r="4.7" fill="#db6570"/><circle cx="145" cy="72" r="4.5" fill="#75cf9a"/><circle cx="104" cy="191" r="5" fill="#72c991"/><circle cx="158" cy="190" r="4.5" fill="#f4d56b"/>
+ </g>
+ <g fill="#eaf5f2" opacity=".58"><path d="M83 91l3 5 5 2-5 2-3 5-2-5-5-2 5-2z"/><path d="M183 113l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path d="M92 184l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+ <path d="M118 220 Q130 216 142 220 L143 247 Q130 251 117 247 Z" fill="url(#wood)"/>
+ <g>
+  <rect x="53" y="220" width="38" height="30" rx="5" fill="#c94f55" stroke="#f1b4a4" stroke-width="1.6"/>
+  <path d="M72 220v30M53 232h38" stroke="#f6d879" stroke-width="4" stroke-linecap="round"/>
+  <path d="M72 220 C58 205 48 214 57 221 C63 225 68 222 72 220 C82 205 95 214 87 221 C82 225 76 222 72 220" fill="none" stroke="#ffe39a" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="168" y="214" width="42" height="36" rx="5" fill="#d9ad4e" stroke="#ffedaa" stroke-width="1.6"/>
+  <path d="M189 214v36M168 229h42" stroke="#c84e50" stroke-width="4" stroke-linecap="round"/>
+  <path d="M189 214 C175 199 163 208 173 216 C179 220 185 216 189 214 C199 199 214 208 205 216 C199 220 193 216 189 214" fill="none" stroke="#fff0a0" stroke-width="2.5" stroke-linecap="round"/>
+ </g>
+</svg>
       </div>
 
     </div>
@@ -1559,7 +1584,7 @@ body.lemon-safe-mode .holiday-spot:hover{
     </section>
     <section class="settings-card">
       <div class="settings-card-head"><h3>Site preferences</h3><p>Adjust the way the site behaves.</p></div>
-      <label class="setting-row"><span><strong>Snowfall</strong><small>Show winter snow and the snow banks at the bottom of the page.</small></span><input id="snowEnabled" type="checkbox"></label>
+      <label class="setting-row"><span><strong>Snowfall</strong><small>Show a light dusting of snow along the tops of game cards. Move your pointer across it to brush it away.</small></span><input id="snowEnabled" type="checkbox"></label>
       <label class="setting-row"><span><strong>Reduced motion</strong><small>Reduce movement and animated transitions.</small></span><input id="reducedMotion" type="checkbox"></label>
       <label class="setting-row"><span><strong>Save recent games</strong><small>Keep your recent game list on this browser.</small></span><input id="saveRecent" type="checkbox"></label>
       <button class="settings-secondary" id="clearRecentSettings" type="button">Clear recently played</button>
@@ -2110,7 +2135,7 @@ function applySitePreferences(){
  $("snowEnabled").checked=snowEnabled;
  $("reducedMotion").checked=reducedMotion;
  $("saveRecent").checked=saveRecent;
- $("snowCanvas").style.display=snowEnabled?"block":"none";
+ document.body.classList.toggle("snow-off",!snowEnabled);
  document.body.classList.toggle("reduced-motion",reducedMotion);
  if(!saveRecent){recent=[];try{localStorage.removeItem("lemon-recent-v3")}catch(_){}renderRecent();}
 }
@@ -2215,12 +2240,144 @@ renderHome();renderGames();renderRecent();
 
 
 (function initSnow(){
-  // Emergency Chromebook safe mode: stop the full-screen canvas loop entirely.
-  const canvas=$("snowCanvas");
-  if(canvas)canvas.style.display="none";
-  const control=$("snowEnabled");
-  if(control){control.checked=false;control.disabled=true;}
-})();
+ const canvas=$("snowCanvas"),ctx=canvas?.getContext("2d",{alpha:true,desynchronized:true});
+ if(!canvas||!ctx)return;
+ const lowPower=(Number(navigator.hardwareConcurrency)||8)<=4||(Number(navigator.deviceMemory)||8)<=4;
+ const dpr=Math.min(.85,window.devicePixelRatio||1);
+ const cellCount=22,flakeCount=lowPower?8:12,frameDelay=125;
+ let width=0,height=0,lastFrame=0,lastScan=0,lastWipe=0,raf=0,running=false;
+ let cards=[],flakes=[],dust=[];
+ const rand=(min,max)=>min+Math.random()*(max-min);
+ function resize(){
+  width=window.innerWidth;height=window.innerHeight;
+  canvas.width=Math.max(1,Math.floor(width*dpr));canvas.height=Math.max(1,Math.floor(height*dpr));
+  canvas.style.width=width+"px";canvas.style.height=height+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  scanCards();
+ }
+ function scanCards(){
+  const old=new Map(cards.map(c=>[c.el,c]));
+  cards=Array.from(document.querySelectorAll(".game-card")).map(el=>{
+   const rect=el.getBoundingClientRect();
+   if(!rect.width||!rect.height||rect.bottom<0||rect.top>height)return null;
+   return old.get(el)||{el,depth:Array(cellCount).fill(0),rect:null};
+  }).filter(Boolean);
+  for(const card of cards){
+   const r=card.el.getBoundingClientRect();
+   card.rect={left:r.left,right:r.right,top:r.top,width:r.width};
+  }
+ }
+ function segAt(card,x){
+  const r=card.rect;
+  if(!r||x<r.left||x>r.right)return -1;
+  return Math.max(0,Math.min(cellCount-1,Math.floor((x-r.left)/r.width*cellCount)));
+ }
+ function dustPuff(x,y){
+  for(let i=0;i<2&&dust.length<18;i++){
+   dust.push({x:x+rand(-3,3),y:y+rand(-1,2),vx:rand(-5,5),vy:rand(-9,-3),life:0});
+  }
+ }
+ function brush(x,y){
+  const now=performance.now();
+  if(now-lastWipe<45)return;
+  lastWipe=now;
+  for(const card of cards){
+   const r=card.rect,seg=segAt(card,x);
+   if(seg<0)continue;
+   const top=r.top-card.depth[seg];
+   if(y<top-5||y>r.top+8)continue;
+   for(let i=-2;i<=2;i++){
+    const at=seg+i;
+    if(at>=0&&at<cellCount)card.depth[at]=Math.max(0,card.depth[at]-(.85*(1-Math.abs(i)/3)));
+   }
+   dustPuff(x,top);
+  }
+ }
+ function drawCaps(){
+  for(const card of cards){
+   const r=card.rect;
+   if(!r||!card.depth.some(v=>v>.15))continue;
+   const step=r.width/cellCount;
+   ctx.beginPath();
+   ctx.moveTo(r.left,r.top);
+   for(let i=0;i<cellCount;i++){
+    const before=card.depth[Math.max(0,i-1)]||0;
+    const current=card.depth[i]||0;
+    const after=card.depth[Math.min(cellCount-1,i+1)]||0;
+    const d=Math.min(2.5,before*.2+current*.6+after*.2);
+    const x=r.left+(i+.5)*step;
+    ctx.quadraticCurveTo(x-step*.24,r.top-d,x,r.top-d);
+   }
+   ctx.lineTo(r.right,r.top);ctx.closePath();
+   ctx.fillStyle="rgba(205,222,230,.58)";ctx.fill();
+   ctx.strokeStyle="rgba(231,240,244,.62)";ctx.lineWidth=.65;ctx.stroke();
+  }
+ }
+ function frame(now){
+  if(!snowEnabled||document.visibilityState!=="visible"){
+   ctx.clearRect(0,0,width,height);running=false;raf=0;return;
+  }
+  if(now-lastFrame<frameDelay){raf=requestAnimationFrame(frame);return;}
+  const dt=lastFrame?Math.min((now-lastFrame)/1000,.25):.125;
+  lastFrame=now;
+  if(now-lastScan>850){scanCards();lastScan=now;}
+  ctx.clearRect(0,0,width,height);
+  for(const flake of flakes){
+   flake.x+=flake.vx*dt;
+   flake.y+=flake.vy*dt;
+   if(flake.x<0)flake.x=width;
+   if(flake.x>width)flake.x=0;
+   let landed=false;
+   for(const card of cards){
+    const r=card.rect;
+    if(!r||flake.x<r.left||flake.x>r.right||flake.y<r.top-5||flake.y>r.top+2)continue;
+    const seg=segAt(card,flake.x);
+    if(seg>=0){
+     card.depth[seg]=Math.min(2.5,card.depth[seg]+.11);
+     if(seg>0)card.depth[seg-1]=Math.min(2.5,card.depth[seg-1]+.025);
+     if(seg<cellCount-1)card.depth[seg+1]=Math.min(2.5,card.depth[seg+1]+.025);
+     landed=true;break;
+    }
+   }
+   if(landed||flake.y>height+4){
+    flake.x=rand(0,width);flake.y=rand(-90,-8);
+   }
+   ctx.globalAlpha=.4;ctx.fillStyle="#d6e4e9";
+   ctx.beginPath();ctx.arc(flake.x,flake.y,flake.radius,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  drawCaps();
+  for(let i=dust.length-1;i>=0;i--){
+   const p=dust[i];p.life+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+   ctx.globalAlpha=Math.max(0,1-p.life/.34);
+   ctx.fillStyle="#d8e4e8";ctx.beginPath();ctx.arc(p.x,p.y,.7,0,Math.PI*2);ctx.fill();
+   if(p.life>.34)dust.splice(i,1);
+  }
+  ctx.globalAlpha=1;
+  raf=requestAnimationFrame(frame);
+ }
+ function start(){
+  if(running||!snowEnabled||document.visibilityState!=="visible")return;
+  running=true;lastFrame=0;raf=requestAnimationFrame(frame);
+ }
+ function stop(){
+  running=false;lastFrame=0;
+  if(raf)cancelAnimationFrame(raf);
+  raf=0;
+  if(ctx)ctx.clearRect(0,0,width,height);
+ }
+ resize();
+ flakes=Array.from({length:flakeCount},()=>({
+  x:rand(0,width),y:rand(-height,0),vx:rand(-2,2),vy:rand(7,14),radius:rand(.65,1.15)
+ }));
+ window.addEventListener("resize",resize,{passive:true});
+ window.addEventListener("scroll",()=>{scanCards();},{passive:true});
+ window.addEventListener("pointermove",e=>brush(e.clientX,e.clientY),{passive:true});
+ $("snowEnabled")?.addEventListener("change",()=>snowEnabled?start():stop());
+ document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"?start():stop());
+ if(!snowEnabled)document.body.classList.add("snow-off");
+ start();
+})();;
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 const first=location.hash.slice(1);if(first&&$("page-"+first))setPageNoHash(first);
