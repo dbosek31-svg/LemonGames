@@ -2303,16 +2303,25 @@ renderHome();renderGames();renderRecent();
  const dpr=Math.min(.8,window.devicePixelRatio||1);
  const flakeCount=64,frameDelay=32;
  let width=0,height=0,lastFrame=0,raf=0,running=false,flakes=[];
+ let cards=[],lastCardScan=0;
  const rand=(min,max)=>min+Math.random()*(max-min);
  function makeFlake(initial){
   return {
    x:rand(0,Math.max(1,width)),
    y:initial?rand(0,Math.max(1,height)):rand(-100,-8),
    vx:rand(-10,10),
-   vy:rand(82,148),
+   vy:rand(74,134),
    radius:rand(1.0,2.15),
    alpha:rand(.58,.88)
   };
+ }
+ function scanCards(now){
+  if(now-lastCardScan<500)return;
+  lastCardScan=now;
+  cards=[...document.querySelectorAll(".game-card")].map(el=>{
+   const r=el.getBoundingClientRect();
+   return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,snow:Number(el.dataset.snowCap||0),el};
+  }).filter(card=>card.bottom>0&&card.top<height&&card.right>0&&card.left<width);
  }
  function resize(){
   width=window.innerWidth;height=window.innerHeight;
@@ -2321,6 +2330,25 @@ renderHome();renderGames();renderRecent();
   canvas.style.width=width+"px";canvas.style.height=height+"px";
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if(!flakes.length)flakes=Array.from({length:flakeCount},()=>makeFlake(true));
+  scanCards(performance.now());
+ }
+ function drawCardSnow(){
+  for(const card of cards){
+   if(card.snow<=0)continue;
+   const depth=Math.min(4.5,card.snow);
+   ctx.globalAlpha=.94;
+   ctx.fillStyle="#edf7f1";
+   ctx.beginPath();
+   ctx.moveTo(card.left,card.top+1);
+   ctx.quadraticCurveTo(card.left+18,card.top-depth*.85,card.left+38,card.top-depth*.55);
+   ctx.quadraticCurveTo((card.left+card.right)/2,card.top-depth*1.08,card.right-34,card.top-depth*.55);
+   ctx.quadraticCurveTo(card.right-14,card.top-depth*.9,card.right,card.top+1);
+   ctx.lineTo(card.right,card.top+2);
+   ctx.lineTo(card.left,card.top+2);
+   ctx.closePath();
+   ctx.fill();
+  }
+  ctx.globalAlpha=1;
  }
  function frame(now){
   if(!snowEnabled||document.visibilityState!=="visible"){
@@ -2329,14 +2357,24 @@ renderHome();renderGames();renderRecent();
   if(now-lastFrame<frameDelay){raf=requestAnimationFrame(frame);return;}
   const dt=lastFrame?Math.min((now-lastFrame)/1000,.075):frameDelay/1000;
   lastFrame=now;
+  scanCards(now);
   ctx.clearRect(0,0,width,height);
   for(let i=0;i<flakes.length;i++){
-   const flake=flakes[i];
+   const flake=flakes[i],previousY=flake.y;
    flake.x+=flake.vx*dt;
    flake.y+=flake.vy*dt;
    if(flake.x<-8)flake.x=width+8;
    else if(flake.x>width+8)flake.x=-8;
-   if(flake.y>height+8)flakes[i]=makeFlake(false);
+   let landed=false;
+   for(const card of cards){
+    if(flake.x>=card.left&&flake.x<=card.right&&previousY<=card.top+2&&flake.y>=card.top&&flake.y<=card.top+10){
+     card.snow=Math.min(4.5,card.snow+.2);
+     card.el.dataset.snowCap=String(card.snow);
+     landed=true;
+     break;
+    }
+   }
+   if(landed||flake.y>height+8)flakes[i]=makeFlake(false);
    const f=flakes[i];
    ctx.globalAlpha=f.alpha;
    ctx.fillStyle="#edf7f1";
@@ -2344,6 +2382,7 @@ renderHome();renderGames();renderRecent();
    ctx.arc(f.x,f.y,f.radius,0,Math.PI*2);
    ctx.fill();
   }
+  drawCardSnow();
   ctx.globalAlpha=1;
   raf=requestAnimationFrame(frame);
  }
