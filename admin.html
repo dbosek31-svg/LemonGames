@@ -154,6 +154,25 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
   *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
+
+<style id="admin-presence-refresh">
+.presence-dot.online{background:#68d994;box-shadow:0 0 10px #68d99466}
+.presence-dot.offline{background:#de8f87;box-shadow:0 0 8px #de8f8733}
+.visitor-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.visitor-item{align-items:center}
+.visitor-state{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 8px;font-size:10px;font-weight:900}
+.visitor-state.online{color:#89dfa5;border-color:#3b6b4d;background:#16271c}
+.visitor-state.offline{color:#e3a19a;border-color:#68433f;background:#2b1918}
+.item .danger[data-remove-device]{min-width:74px}
+.suggestion-item{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.suggestion-item:last-child{border-bottom:0}
+.suggestion-thumb{width:90px;height:62px;border:1px solid var(--line);border-radius:10px;background:#1b1b1b;object-fit:cover}
+.suggestion-copy{min-width:0}
+.suggestion-copy strong{display:block;font-size:13px}
+.suggestion-copy p{margin:5px 0;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.suggestion-copy small{color:#85857d;font-size:10px}
+@media(max-width:560px){.suggestion-item{grid-template-columns:66px minmax(0,1fr)}.suggestion-thumb{width:66px;height:54px}.suggestion-item>.danger{grid-column:2;justify-self:start}.visitor-actions{width:100%;justify-content:space-between}}
+</style>
 </head>
 <body>
 <header><div class="brand">🍋 Lemon <b>Games</b> Admin</div><a href="./index.html">← Back to games</a></header>
@@ -167,7 +186,18 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 <div class="topline"><div><h1>Admin dashboard</h1><p class="sub">Manage the shared game library and visitors across the live site.</p></div><button id="logout" class="secondary" type="button">Log out</button></div>
 <div class="stats"><div class="stat"><span>Built-in games</span><strong id="builtinCount">68</strong></div><div class="stat"><span>Published custom games</span><strong id="customCount">0</strong></div><div class="stat"><span>Visitors online site-wide</span><strong id="onlineCount">0</strong></div></div>
 
-<div class="columns">
+<section class="panel"><div class="topline"><div><h2>Player list</h2><p class="note">Online players appear first. Offline profiles stay listed until an admin removes them.</p></div><div class="visitor-actions"><span class="badge" id="presenceBadge">0 online · 0 offline</span><button id="refreshPresence" class="secondary" type="button">Refresh</button></div></div>
+<div id="sessionList" class="note">Checking activity…</div><div class="warning">Visitor profiles use a random browser ID, not a device serial number or MAC address. Removing a profile hides it from the list; the person can rejoin with a fresh profile.</div><div class="topline" style="margin-top:18px"><h2>Blocked browser profiles</h2><span class="badge" id="banBadge">0 blocked</span></div><div id="banList" class="note">Loading blocked networks…</div></section>
+<section class="panel" id="suggestionsPanel">
+<div class="topline"><div><h2>Game suggestions</h2><p class="note">Ideas sent from the settings page.</p></div><span class="badge" id="suggestionBadge">0 suggestions</span></div>
+<div id="suggestionList" class="note">Loading suggestions…</div>
+</section>
+
+
+
+<section class="panel"><div class="topline"><div><h2>Published custom games</h2><p class="note">These uploads are visible to every visitor.</p></div><span class="badge" id="customBadge">0 saved</span></div><div class="field"><label for="customSearch">Find a custom game</label><input id="customSearch" type="search" placeholder="Search published uploads…" autocomplete="off"></div><div id="customList" class="note">Loading…</div></section>
+
+</section><section class="panel" id="builtinPanel"><div class="topline"><div><h2>Built-in library</h2><p class="note">Search the games available in the public catalog.</p></div><span class="badge" id="builtinShown">68 shown</span></div><div class="field"><label for="builtinSearch">Find a built-in game</label><input id="builtinSearch" type="search" placeholder="Search titles and categories…" autocomplete="off"></div><div id="builtinList"></div></section>
 <section class="panel"><h2>Publish a game for everyone</h2><form id="gameForm">
 <div class="field"><label for="gameName">Game name</label><input id="gameName" maxlength="60" required placeholder="My Arcade Game"></div>
 <div class="two"><div class="field"><label for="gameCategory">Category</label><select id="gameCategory"><option>Arcade</option><option>Runner</option><option>Puzzle</option><option>Sports</option><option>Rhythm</option><option>Casual</option><option>Quiz</option><option>Creative</option><option>Skill</option><option>Strategy</option></select></div><div class="field"><label for="gameThumbnail">Thumbnail image</label><input id="gameThumbnail" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required></div></div>
@@ -176,12 +206,7 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 <div class="preview"><img id="thumbnailPreview" alt="Thumbnail preview" hidden><span id="thumbnailHint">Choose the thumbnail visitors will see in the public game library.</span></div>
 <p class="note">Upload one self-contained HTML file (up to 40 MiB; compressed before storage) and a thumbnail (up to 2 MiB). Compressed HTML must fit the 24 MiB storage limit. It is stored online for everyone.</p><button id="addGameButton" type="submit">Publish game</button><p id="formMessage" class="status" role="status"></p>
 </form></section>
-<section class="panel" id="builtinPanel"><div class="topline"><div><h2>Built-in library</h2><p class="note">Search the games available in the public catalog.</p></div><span class="badge" id="builtinShown">68 shown</span></div><div class="field"><label for="builtinSearch">Find a built-in game</label><input id="builtinSearch" type="search" placeholder="Search titles and categories…" autocomplete="off"></div><div id="builtinList"></div></section>
-</div>
-<section class="panel"><div class="topline"><div><h2>Published custom games</h2><p class="note">These uploads are visible to every visitor.</p></div><span class="badge" id="customBadge">0 saved</span></div><div class="field"><label for="customSearch">Find a custom game</label><input id="customSearch" type="search" placeholder="Search published uploads…" autocomplete="off"></div><div id="customList" class="note">Loading…</div></section>
-<section class="panel"><div class="topline"><div><h2>Live visitor activity</h2><p class="note">Named browser profiles currently online across the public website.</p></div><button id="refreshPresence" class="secondary" type="button">Refresh</button></div>
-<div id="sessionList" class="note">Checking activity…</div><div class="warning">Moderation targets this browser profile using a random ID stored in the browser. Websites cannot read a Chromebook MAC address or hardware ID. Clearing browser data or switching browsers can create a new ID.</div><div class="topline" style="margin-top:18px"><h2>Blocked browser profiles</h2><span class="badge" id="banBadge">0 blocked</span></div><div id="banList" class="note">Loading blocked networks…</div></section>
-</section><footer>🍋 Lemon Games · GitHub Pages</footer></main>
+<footer>🍋 Lemon Games · GitHub Pages</footer></main>
 <script>
 (()=>{
 "use strict";
@@ -217,19 +242,34 @@ function renderGames(games){
 }
 function ago(seconds){const n=Math.max(0,Number(seconds)||0);return n<60?Math.floor(n)+" sec ago":n<3600?Math.floor(n/60)+" min ago":Math.floor(n/3600)+" hr ago";}
 function renderPresence(data){
- const guests=Array.isArray(data.visitors)?data.visitors:[];
- $("onlineCount").textContent=Number(data.online||guests.length);
+ const guests=(Array.isArray(data.visitors)?data.visitors:[]).slice().sort((a,b)=>Number(!!b.online)-Number(!!a.online)||(Number(a.secondsAgo)||0)-(Number(b.secondsAgo)||0));
+ const online=guests.filter(visitor=>visitor.online).length,offline=guests.length-online;
+ $("onlineCount").textContent=online;
+ $("presenceBadge").textContent=online+" online · "+offline+" offline";
  if(!guests.length){
-  $("sessionList").innerHTML='<div class="empty">No visitors are currently online. The count updates as people use the site.</div>';
+  $("sessionList").innerHTML='<div class="empty">No player profiles yet. Visitors will appear here after joining.</div>';
   return;
  }
  $("sessionList").innerHTML=guests.map(guest=>{
-  const online=!!guest.online;
+  const isOnline=!!guest.online;
   const network=guest.networkId?("Network "+guest.networkId):"Network unavailable";
-  const action=guest.ipHash
-   ?'<button class="danger" type="button" data-ban-ip="'+esc(guest.ipHash)+'" data-network="'+esc(guest.networkId)+'">Block network</button>'
-   :'<span class="badge">No network ID</span>';
-  return '<div class="item"><div class="item-main"><strong><span class="presence-dot '+(online?"online":"")+'"></span>'+esc(guest.guest||"Visitor")+'</strong><small>'+esc(network)+" · "+esc(guest.page||"Games")+" · last seen "+esc(ago(guest.secondsAgo))+'</small></div><span class="badge">'+(online?"ONLINE":"OFFLINE")+'</span>'+action+'</div>';
+  const joined=guest.firstSeen?(" · joined "+esc(new Date(guest.firstSeen*1000).toLocaleDateString())):"";
+  const action=guest.deviceId
+   ?'<button class="danger" type="button" data-remove-device="'+esc(guest.deviceId)+'">Remove</button>'
+   :'<span class="badge">Profile ID unavailable</span>';
+  return '<div class="item visitor-item"><div class="item-main"><strong><span class="presence-dot '+(isOnline?"online":"offline")+'"></span>'+esc(guest.guest||"Player")+'</strong><small>'+esc(isOnline?(guest.page||"Home"):"Last seen "+ago(guest.secondsAgo))+" · "+esc(network)+joined+'</small></div><span class="visitor-state '+(isOnline?"online":"offline")+'">'+(isOnline?"ONLINE":"OFFLINE")+'</span>'+action+'</div>';
+ }).join("");
+}
+function renderSuggestions(data){
+ const suggestions=Array.isArray(data.suggestions)?data.suggestions:[];
+ $("suggestionBadge").textContent=suggestions.length+" suggestions";
+ if(!suggestions.length){
+  $("suggestionList").innerHTML='<div class="empty">No game suggestions have been submitted yet.</div>';
+  return;
+ }
+ $("suggestionList").innerHTML=suggestions.map(item=>{
+  const date=item.createdAt?new Date(item.createdAt*1000).toLocaleString():"";
+  return '<div class="suggestion-item"><img class="suggestion-thumb" src="'+esc(item.thumbnailUrl)+'" alt=""><div class="suggestion-copy"><strong>'+esc(item.gameName)+'</strong><p>'+esc(item.description)+'</p><small>Suggested by '+esc(item.displayName||"Player")+(date?" · "+esc(date):"")+' · <a href="'+esc(item.thumbnailUrl)+'" target="_blank" rel="noopener noreferrer">Thumbnail</a></small></div><button class="danger" type="button" data-delete-suggestion="'+esc(item.id)+'">Remove</button></div>';
  }).join("");
 }
 function renderBans(data){
@@ -247,13 +287,13 @@ function renderBans(data){
 }
 async function refresh(){
  renderBuiltins();
- const [gameData,presenceData,banData]=await Promise.all([api("/api/admin/games"),api("/api/admin/presence"),api("/api/admin/bans")]);
- renderGames(gameData.games||[]);renderPresence(presenceData);renderBans(banData);
+ const [gameData,presenceData,banData,suggestionData]=await Promise.all([api("/api/admin/games"),api("/api/admin/presence"),api("/api/admin/bans"),api("/api/admin/suggestions")]);
+ renderGames(gameData.games||[]);renderPresence(presenceData);renderBans(banData);renderSuggestions(suggestionData);
 }
 async function refreshVisitors(){
  try{
-  const [presenceData,banData]=await Promise.all([api("/api/admin/presence"),api("/api/admin/bans")]);
-  renderPresence(presenceData);renderBans(banData);
+  const [presenceData,banData,suggestionData]=await Promise.all([api("/api/admin/presence"),api("/api/admin/bans"),api("/api/admin/suggestions")]);
+  renderPresence(presenceData);renderBans(banData);renderSuggestions(suggestionData);
  }catch(error){status("formMessage",error.message,"error");}
 }
 function showDashboard(){
@@ -331,6 +371,22 @@ $("customList").addEventListener("click",async event=>{
 });
 $("builtinSearch").addEventListener("input",renderBuiltins);
 $("customSearch").addEventListener("input",()=>renderGames(currentCustomGames));
+$("sessionList").addEventListener("click",async event=>{
+ const button=event.target.closest("[data-remove-device]");
+ if(!button)return;
+ if(!confirm("Remove "+(button.closest(".item")?.querySelector("strong")?.textContent||"this player")+" from the player list? They can rejoin later."))return;
+ button.disabled=true;
+ try{await api("/api/admin/presence/"+encodeURIComponent(button.dataset.removeDevice),{method:"DELETE"});await refreshVisitors();}
+ catch(error){alert(error.message||"Could not remove this player.");button.disabled=false;}
+});
+$("suggestionList").addEventListener("click",async event=>{
+ const button=event.target.closest("[data-delete-suggestion]");
+ if(!button)return;
+ if(!confirm("Remove this game suggestion?"))return;
+ button.disabled=true;
+ try{await api("/api/admin/suggestions/"+encodeURIComponent(button.dataset.deleteSuggestion),{method:"DELETE"});await refreshVisitors();}
+ catch(error){alert(error.message||"Could not remove this suggestion.");button.disabled=false;}
+});
 $("refreshPresence").addEventListener("click",refreshVisitors);
 // Always show the code form first; visitor details remain hidden until backend authentication succeeds.
 clearLogin();
