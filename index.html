@@ -1699,7 +1699,7 @@ let games = [
     "emoji": "❄️",
     "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
     "image": "https://gamebiz.com/img/snow-rider-3d-poster.jpg",
-    "url": "https://html5.gamedistribution.com/3b79a8537ebc414fb4f9672a9b8c68c8/?gd_sdk_referrer_url=https://snowrider3d.com/snow-rider-3d",
+    "url": "./games/snow-rider-3d/",
     "embedded": true,
     "hosted": true
   },
@@ -1848,54 +1848,28 @@ let games = [
     "embedded": true,
     "hosted": false,
     "bottom": true
+  },,
+  {
+    "id": "cookie-clicker",
+    "name": "Cookie Clicker",
+    "category": "Clicker",
+    "emoji": "🍪",
+    "description": "Click cookies, buy buildings, and grow your cookie production.",
+    "image": "./games/assets/covers/cookie-clicker.svg",
+    "url": "./games/cookie-clicker/",
+    "embedded": true,
+    "hosted": true
   },
   {
-    "id": "fnaf1",
-    "name": "Five Nights at Freddy's 1",
-    "category": "FNAF",
-    "emoji": "🐻",
-    "description": "Watch the security cameras and survive the night shift at Freddy's.",
-    "image": "https://image.api.playstation.com/vulcan/img/cfn/11307DoSLwchucsk9cIFbYAUkuJPuQv-VO-yZnBwENvMx2LIl8KhWu89t3V7zhDTFfE55wbSW5908XNkd_RJeNid8t4tbScw.png",
-    "url": "./games/nexus/fnaf1.html",
+    "id": "doge-miner",
+    "name": "Doge Miner",
+    "category": "Clicker",
+    "emoji": "🐕",
+    "description": "Mine coins, upgrade your gear, and build your Doge mining crew.",
+    "image": "./games/assets/covers/doge-miner.svg",
+    "url": "./games/doge-miner/",
     "embedded": true,
-    "hosted": false,
-    "bottom": true
-  },
-  {
-    "id": "fnaf2",
-    "name": "Five Nights at Freddy's 2",
-    "category": "FNAF",
-    "emoji": "🦊",
-    "description": "Check the vents, wind the music box, and survive Freddy Fazbear's Pizza.",
-    "image": "https://tse1.mm.bing.net/th/id/OIP.WbMxAHSM184KwBFjFxyg8wHaEK?pid=Api&h=220&P=0",
-    "url": "./games/nexus/fnaf2.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
-  },
-  {
-    "id": "fnaf3",
-    "name": "Five Nights at Freddy's 3",
-    "category": "FNAF",
-    "emoji": "🐰",
-    "description": "Manage failing systems and stay ahead of Springtrap at Fazbear's Fright.",
-    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/software/switch/70010000024638/08708de0a6534fc7ace6a3a76fa4a0a2294c27484a20d93146f66d392699ee5f",
-    "url": "./games/nexus/fnaf3.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
-  },
-  {
-    "id": "fnaf4",
-    "name": "Five Nights at Freddy's 4",
-    "category": "FNAF",
-    "emoji": "😈",
-    "description": "Listen closely in the dark and guard the doors until 6 AM.",
-    "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/ncom/en_US/games/switch/f/five-nights-at-freddys-4-switch/hero",
-    "url": "./games/nexus/fnaf4.html",
-    "embedded": true,
-    "hosted": false,
-    "bottom": true
+    "hosted": true
   }
 ];
 // No generated emoji/shape thumbnail placeholders are used.
@@ -2072,7 +2046,9 @@ const LOCAL_GAME_COVERS={
  "snow-rider-3d":"./games/assets/covers/snow-rider.svg",
  "retro-bowl":"./games/assets/covers/retro-bowl.svg",
  "eaglecraft":"./games/assets/covers/eaglecraft.svg",
- "crazy-cattle":"./games/assets/covers/crazy-cattle.svg"
+ "crazy-cattle":"./games/assets/covers/crazy-cattle.svg",
+ "cookie-clicker":"./games/assets/covers/cookie-clicker.svg",
+ "doge-miner":"./games/assets/covers/doge-miner.svg"
 };
 function card(g){
  const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image||LOCAL_GAME_COVERS[g.id]),fallback=escapeHtml(LOCAL_GAME_COVERS[g.id]||""),category=escapeHtml(g.category),description=escapeHtml(g.description);
