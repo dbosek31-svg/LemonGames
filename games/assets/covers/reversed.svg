@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24271f"/><stop offset=".56" stop-color="#111a20"/><stop offset="1" stop-color="#080d11"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#e5cd73" stop-opacity=".2"/><stop offset="1" stop-color="#e5cd73" stop-opacity="0"/></radialGradient>
+ <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22L22 0" stroke="#fff" stroke-opacity=".025"/></pattern>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/><ellipse cx="420" cy="178" rx="245" ry="200" fill="url(#glow)"/><rect width="640" height="360" fill="url(#grain)"/>
+<path d="M0 294Q180 250 340 301T640 280V360H0Z" fill="#05090c" opacity=".6"/>
+
+<g transform="translate(260 55)"><rect width="226" height="218" rx="18" fill="#111b25" stroke="#ffffff" stroke-opacity=".15"/><path d="M22 174h182M22 44h182" stroke="#e4d078" stroke-width="7" stroke-linecap="round"/><path d="M111 67v84m-20-18 20 20 20-20M111 151V67m-20 18 20-20 20 20" fill="none" stroke="#80bcb0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="150" r="12" fill="#d3a36e"/><path d="M64 162v24m0-14-13 12m13-12 13 12" stroke="#d3a36e" stroke-width="7" stroke-linecap="round"/><circle cx="163" cy="68" r="12" fill="#d3a36e"/><path d="M163 80V56m0 14-13-12m13 12 13-12" stroke="#d3a36e" stroke-width="7" stroke-linecap="round"/></g>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f4eed9">
+ <text x="34" y="61" font-size="14" font-weight="700" letter-spacing="4" opacity=".7">LEMON GAMES · CLASSICS</text>
+ <text x="34" y="319" font-size="34" font-weight="800" letter-spacing="2">REVERSED</text>
+ <path d="M35 336h74" stroke="#e6cf72" stroke-width="4" stroke-linecap="round"/>
+</g>
+</svg>
