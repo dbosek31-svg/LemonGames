@@ -1998,6 +1998,11 @@ const THEME_PRESETS={
  emerald:{bg:"#0c2119",panel:"#173426",panel2:"#204635",line:"#3f7052",lemon:"#70d88b",lemon2:"#b7f2c4",mint:"#a9e7b6",blue:"#8fd7d6"},
  sunset:{bg:"#27190f",panel:"#3c2719",panel2:"#523520",line:"#805434",lemon:"#ffad62",lemon2:"#ffddb0",mint:"#f5c879",blue:"#b3c9ed"},
  ice:{bg:"#132433",panel:"#1c3548",panel2:"#27475e",line:"#426e88",lemon:"#a2d8ff",lemon2:"#d5f0ff",mint:"#a7f0e8",blue:"#b4c5ff"},
+ graphite:{bg:"#111318",panel:"#1b2029",panel2:"#252c38",line:"#414b5d",lemon:"#d7dee8",lemon2:"#ffffff",mint:"#b6c5d8",blue:"#8aa7c2"},
+ lavender:{bg:"#1a1730",panel:"#292442",panel2:"#383056",line:"#5c4e87",lemon:"#c6b6ff",lemon2:"#e9e0ff",mint:"#c1e0dc",blue:"#a5baff"},
+ cobalt:{bg:"#0c1830",panel:"#142648",panel2:"#1c345d",line:"#35558a",lemon:"#74a8ff",lemon2:"#c2dcff",mint:"#8bd9db",blue:"#a7c5ff"},
+ coral:{bg:"#281816",panel:"#3a2422",panel2:"#50302b",line:"#764b43",lemon:"#ff977d",lemon2:"#ffd0bd",mint:"#f4be9e",blue:"#e6b0c6"},
+ ruby:{bg:"#260f1b",panel:"#3b1929",panel2:"#512438",line:"#80415d",lemon:"#ff6b8a",lemon2:"#ffc2d0",mint:"#f2adba",blue:"#b9a7f4"}
  christmas:{bg:"#101c13",panel:"#18291c",panel2:"#243b29",line:"#456b4a",lemon:"#f3d36b",lemon2:"#ffedab",mint:"#9fddb0",blue:"#e27b83"}
 };
 const WALLPAPER_BACKGROUNDS={
@@ -2007,7 +2012,11 @@ const WALLPAPER_BACKGROUNDS={
  ocean:"radial-gradient(ellipse at 15% 5%,#087f9b55,transparent 32rem),radial-gradient(ellipse at 88% 60%,#168ba455,transparent 34rem),linear-gradient(145deg,#06232d,#0b3d50 65%,#071c29)",
  sunset:"radial-gradient(ellipse at 20% 0%,#f0844a50,transparent 32rem),radial-gradient(ellipse at 90% 40%,#a33c6650,transparent 32rem),linear-gradient(145deg,#21152b,#291729 60%,#10131c)",
  midnight:"radial-gradient(circle at 14% 22%,#b0c5ff 0 1px,transparent 2px),radial-gradient(circle at 74% 64%,#8da2df 0 1px,transparent 2px),radial-gradient(ellipse at 50% 0%,#22294b,transparent 45rem),#070914",
- christmas:"radial-gradient(circle at 10% 16%,#ffffff75 0 1px,transparent 2px),radial-gradient(circle at 35% 34%,#ffffff55 0 1px,transparent 2px),radial-gradient(circle at 67% 22%,#ffffff65 0 1px,transparent 2px),radial-gradient(circle at 88% 65%,#ffffff55 0 1px,transparent 2px),radial-gradient(ellipse at 15% 0%,#1a704545,transparent 30rem),radial-gradient(ellipse at 88% 30%,#9c273b38,transparent 28rem),linear-gradient(145deg,#071a11 0%,#102b1c 52%,#24151a 100%)"
+christmas:"radial-gradient(circle at 10% 16%,#ffffff75 0 1px,transparent 2px),radial-gradient(circle at 35% 34%,#ffffff55 0 1px,transparent 2px),radial-gradient(circle at 67% 22%,#ffffff65 0 1px,transparent 2px),radial-gradient(circle at 88% 65%,#ffffff55 0 1px,transparent 2px),radial-gradient(ellipse at 15% 0%,#1a704545,transparent 30rem),radial-gradient(ellipse at 88% 30%,#9c273b38,transparent 28rem),linear-gradient(145deg,#071a11 0%,#102b1c 52%,#24151a 100%)",
+  desert:"radial-gradient(ellipse at 20% 0%,#db9a5b55,transparent 34rem),linear-gradient(155deg,#35241f 0%,#6b4432 58%,#171717 100%)",
+  forest:"radial-gradient(ellipse at 24% 12%,#4c9a7050,transparent 34rem),radial-gradient(ellipse at 85% 70%,#a1a75b20,transparent 30rem),linear-gradient(145deg,#081b15,#153b29 62%,#09120e)",
+  grid:"linear-gradient(#72849a22 1px,transparent 1px),linear-gradient(90deg,#72849a22 1px,transparent 1px),linear-gradient(145deg,#101827,#182c40)",
+  nightdrive:"radial-gradient(ellipse at 75% 0%,#bb6c6a50,transparent 32rem),linear-gradient(145deg,#16152f,#392443 52%,#17131b)"
 };
 function syncSettingButtons(){
  document.querySelectorAll(".theme-swatch").forEach(button=>{
@@ -2032,15 +2041,74 @@ function applyWallpaper(name,save=true){
  document.body.dataset.wallpaper=selected;
  document.body.style.setProperty("background",WALLPAPER_BACKGROUNDS[selected],"important");
  document.body.style.setProperty("background-attachment","fixed","important");
+ if(save){
+  try{localStorage.setItem("lemon-wallpaper",selected);localStorage.removeItem("lemon-custom-background-url")}catch(_){}
+  if($("backgroundImageUrl"))$("backgroundImageUrl").value="";
+  if($("backgroundStatus")){$("backgroundStatus").textContent="Using a built-in wallpaper.";$("backgroundStatus").className="settings-status";}
+ }
  syncSettingButtons();
- if(save){try{localStorage.setItem("lemon-wallpaper",selected)}catch(_){}}
+}
+function readStoredValue(key,fallback){
+ try{const value=localStorage.getItem(key);return value===null?fallback:value}catch(_){return fallback}
+}
+function setCustomBackgroundStyle(url,dim){
+ const alpha=Math.max(0,Math.min(85,Number(dim)||0))/100;
+ const bg='linear-gradient(rgba(5,6,9,'+alpha+'),rgba(5,6,9,'+alpha+')),url('+JSON.stringify(url)+') center / cover no-repeat fixed';
+ document.body.dataset.wallpaper="custom";
+ document.body.style.setProperty("background",bg,"important");
+ document.body.style.setProperty("background-attachment","fixed","important");
+ syncSettingButtons();
+}
+function applyCustomBackground(raw,save=true){
+ let url;
+ try{
+  url=new URL(String(raw||"").trim());
+  if(url.protocol!=="https:"||url.username||url.password)throw new Error("Use a direct HTTPS image URL.");
+ }catch(_){
+  if($("backgroundStatus")){$("backgroundStatus").textContent="Enter a valid direct HTTPS image URL.";$("backgroundStatus").className="settings-status error";}
+  return false;
+ }
+ if($("backgroundStatus")){$("backgroundStatus").textContent="Checking image…";$("backgroundStatus").className="settings-status";}
+ const probe=new Image();
+ probe.referrerPolicy="no-referrer";
+ probe.onload=()=>{
+  const dim=Number($("backgroundDimmer")?.value||readStoredValue("lemon-background-dim","42"));
+  setCustomBackgroundStyle(url.href,dim);
+  if(save){try{localStorage.setItem("lemon-custom-background-url",url.href);localStorage.setItem("lemon-wallpaper","custom")}catch(_){}}
+  if($("backgroundImageUrl"))$("backgroundImageUrl").value=url.href;
+  if($("backgroundStatus")){$("backgroundStatus").textContent="Custom background applied and saved on this device.";$("backgroundStatus").className="settings-status good";}
+ };
+ probe.onerror=()=>{
+  if($("backgroundStatus")){$("backgroundStatus").textContent="That image could not be loaded. Use a direct image URL and try again.";$("backgroundStatus").className="settings-status error";}
+ };
+ probe.src=url.href;
+ return true;
+}
+function applyBackgroundDim(value,save=true){
+ const dim=Math.max(0,Math.min(85,Number(value)||0));
+ if($("backgroundDimmer"))$("backgroundDimmer").value=String(dim);
+ if($("backgroundDimValue"))$("backgroundDimValue").textContent=dim+"%";
+ if(save){try{localStorage.setItem("lemon-background-dim",String(dim))}catch(_){}}
+ const savedUrl=readStoredValue("lemon-custom-background-url","");
+ if(document.body.dataset.wallpaper==="custom"&&savedUrl)setCustomBackgroundStyle(savedUrl,dim);
 }
 try{
- applyTheme("lemon",false);
- applyWallpaper("classic",false);
- localStorage.setItem("lemon-color-theme","lemon");
- localStorage.setItem("lemon-wallpaper","classic");
-}catch(_){applyTheme("lemon",false);applyWallpaper("classic",false)}
+ const savedTheme=readStoredValue("lemon-color-theme","lemon");
+ applyTheme(savedTheme,false);
+ const savedDim=Number(readStoredValue("lemon-background-dim","42"));
+ const savedWallpaper=readStoredValue("lemon-wallpaper","classic");
+ const savedCustomUrl=readStoredValue("lemon-custom-background-url","");
+ if($("backgroundDimmer"))$("backgroundDimmer").value=String(savedDim);
+ if($("backgroundDimValue"))$("backgroundDimValue").textContent=savedDim+"%";
+ if(savedWallpaper==="custom"&&savedCustomUrl){
+  if($("backgroundImageUrl"))$("backgroundImageUrl").value=savedCustomUrl;
+  applyCustomBackground(savedCustomUrl,false);
+ }else{
+  applyWallpaper(savedWallpaper,false);
+ }
+}catch(_){
+ applyTheme("lemon",false);applyWallpaper("classic",false);
+}
 
 let activeGame=null,toastTimer=null,loadTimer=null;
 let accessBlocked=false;
@@ -2283,26 +2351,43 @@ $("globalSearch").addEventListener("input",()=>{
 const settingsToggle=$("themeToggle");
 settingsToggle.addEventListener("click",()=>setPage("settings"));
 $("settingsBack").addEventListener("click",()=>setPage("home"));
+$("customBackgroundForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ applyCustomBackground($("backgroundImageUrl").value,true);
+});
+$("clearCustomBackground").addEventListener("click",()=>{
+ try{localStorage.removeItem("lemon-custom-background-url")}catch(_){}
+ applyWallpaper("classic",true);
+});
+$("backgroundDimmer").addEventListener("input",event=>applyBackgroundDim(event.target.value,true));
 document.querySelectorAll(".theme-swatch").forEach(button=>{
  button.addEventListener("click",event=>{event.preventDefault();applyTheme(button.dataset.theme);toast("Color theme saved.");});
 });
 document.querySelectorAll(".wallpaper-choice").forEach(button=>{
  button.addEventListener("click",event=>{event.preventDefault();applyWallpaper(button.dataset.wallpaper);toast("Wallpaper saved.");});
 });
-let reducedMotion=false,saveRecent=true;
+let reducedMotion=false,saveRecent=true,compactCards=false,hideGameDescriptions=false;
 function readPref(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:value==="true"}catch(_){return fallback}}
 function writePref(key,value){try{localStorage.setItem(key,String(value))}catch(_){}}
 function applySitePreferences(){
  $("reducedMotion").checked=reducedMotion;
  $("saveRecent").checked=saveRecent;
+ $("compactCards").checked=compactCards;
+ $("hideGameDescriptions").checked=hideGameDescriptions;
  document.body.classList.toggle("reduced-motion",reducedMotion);
+ document.body.classList.toggle("compact-cards",compactCards);
+ document.body.classList.toggle("hide-game-descriptions",hideGameDescriptions);
  if(!saveRecent){recent=[];try{localStorage.removeItem("lemon-recent-v3")}catch(_){}renderRecent();}
 }
 reducedMotion=readPref("lemon-reduced-motion",false);
 saveRecent=readPref("lemon-save-recent",true);
+compactCards=readPref("lemon-compact-cards",false);
+hideGameDescriptions=readPref("lemon-hide-descriptions",false);
 applySitePreferences();
 $("reducedMotion").addEventListener("change",event=>{reducedMotion=event.target.checked;writePref("lemon-reduced-motion",reducedMotion);applySitePreferences();});
 $("saveRecent").addEventListener("change",event=>{saveRecent=event.target.checked;writePref("lemon-save-recent",saveRecent);applySitePreferences();toast("Recent games preference saved.");});
+$("compactCards").addEventListener("change",event=>{compactCards=event.target.checked;writePref("lemon-compact-cards",compactCards);applySitePreferences();});
+$("hideGameDescriptions").addEventListener("change",event=>{hideGameDescriptions=event.target.checked;writePref("lemon-hide-descriptions",hideGameDescriptions);applySitePreferences();});
 $("clearRecentSettings").addEventListener("click",()=>{recent=[];store("lemon-recent-v3",recent);renderRecent();toast("Recently played cleared.");});
 $("profileNameForm").addEventListener("submit",event=>{
  event.preventDefault();
