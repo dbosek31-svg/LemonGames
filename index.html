@@ -1452,9 +1452,24 @@ body.lemon-safe-mode:not(.snow-off) #snowCanvas{
 .christmas-tree-wrap svg{width:min(100%,258px)!important;filter:none!important;animation:none!important}
 @media(max-width:560px){.christmas-tree-wrap svg{width:190px!important}}
 </style>
+
+<style id="lemon-normal-site-style">
+body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transparent 34rem),radial-gradient(ellipse at 90% 30%,rgba(71,135,178,.12),transparent 36rem),linear-gradient(145deg,#0a111a,#101d2b 58%,#0c1520)!important;background-attachment:fixed!important}
+.hero{grid-template-columns:1fr!important;min-height:238px!important;padding:38px 28px!important;border:1px solid #34465a!important;background:radial-gradient(ellipse at 78% 38%,rgba(247,220,91,.07),transparent 34%),linear-gradient(115deg,#172637 0%,#162332 65%,#182b3d 100%)!important;box-shadow:0 18px 48px rgba(0,0,0,.24)!important}
+.hero-copy{grid-column:1/-1!important;justify-self:center!important;width:100%!important;max-width:800px!important;text-align:center!important}
+.hero h1,.hero-copy h1{text-align:center!important}
+.game-card{background:linear-gradient(180deg,#182534,#111b27)!important;border:1px solid #2b3d50!important;box-shadow:0 10px 28px rgba(0,0,0,.25)!important}
+.game-card:nth-child(4n+2),.game-card:nth-child(4n+3){border-color:#2b3d50!important}
+.game-card:hover{border-color:#8e9eac!important}
+.section-head h2{text-shadow:none!important}
+.footer{border-image:none!important}
+.xmas-garland,.xmas-bulb,.christmas-tree-wrap,.holiday-label,.holiday-banner,.gift-one,.gift-two,#snowCanvas{display:none!important}
+.brand-mark{position:relative!important;overflow:visible!important}
+.brand-mark::after{content:"🎅"!important;display:block!important;position:absolute!important;top:-13px!important;right:-8px!important;z-index:4!important;font-size:18px!important;line-height:1!important;transform:rotate(14deg)!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.75))!important;pointer-events:none!important}
+@media(max-width:600px){.hero{min-height:0!important;padding:28px 18px!important}}
+</style>
 </head>
 <body class="lemon-safe-mode">
-<canvas id="snowCanvas" aria-hidden="true"></canvas>
 <div class="welcome-gate" id="welcomeGate" hidden><form class="welcome-card" id="welcomeForm"><div class="welcome-lemon" aria-hidden="true">LG</div><span class="eyebrow">PLAYER PROFILE</span><h2>Welcome to Lemon Games</h2><p class="welcome-copy" id="welcomeMessage">Enter the name you want shown on Lemon Games.</p><label for="displayName">Your name</label><input id="displayName" name="displayName" maxlength="32" minlength="2" required autocomplete="nickname" placeholder="Enter your name"><button class="settings-primary" type="submit">Join Lemon Games</button><small>Your name is visible to the site admin in the visitor list. Do not use private details.</small></form></div>
 <header class="topbar">
   <nav class="nav" aria-label="Main navigation">
@@ -1481,91 +1496,12 @@ body.lemon-safe-mode:not(.snow-off) #snowCanvas{
 <main>
   <section class="page active" id="page-home">
     <div class="hero">
-      <div class="xmas-garland" aria-hidden="true">
-        <svg viewBox="0 0 1000 46" preserveAspectRatio="none" role="presentation">
-          <path d="M-12 2 C145 42 265 43 405 21 S650 -3 790 22 S925 43 1012 16" fill="none" stroke="#4b895b" stroke-width="5" stroke-linecap="round"/>
-          <g stroke="#183a27" stroke-width="3">
-            <path d="M95 24v8M230 35v8M365 29v8M500 13v8M635 10v8M770 18v8M905 31v8"/>
-          </g>
-          <g stroke="#fff0c2" stroke-width="2">
-            <circle class="xmas-bulb" cx="95" cy="33" r="7" fill="#e4525b"/>
-            <circle class="xmas-bulb" cx="230" cy="44" r="7" fill="#ffdf65"/>
-            <circle class="xmas-bulb" cx="365" cy="37" r="7" fill="#8fdbb2"/>
-            <circle class="xmas-bulb" cx="500" cy="21" r="7" fill="#e4525b"/>
-            <circle class="xmas-bulb" cx="635" cy="18" r="7" fill="#ffdf65"/>
-            <circle class="xmas-bulb" cx="770" cy="26" r="7" fill="#8fdbb2"/>
-            <circle class="xmas-bulb" cx="905" cy="39" r="7" fill="#e4525b"/>
-          </g>
-        </svg>
-      </div>
       <div class="hero-copy">
         
         <h1>Lemon <span>Games</span></h1>
         
       </div>
-      <div class="christmas-tree-wrap" aria-hidden="true">
-        <svg viewBox="0 0 260 280" role="presentation">
- <defs>
-  <linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1">
-   <stop offset="0" stop-color="#4baf78"/><stop offset=".48" stop-color="#247c50"/><stop offset="1" stop-color="#125238"/>
-  </linearGradient>
-  <linearGradient id="treeShade" x1="0" y1="0" x2="1" y2="0">
-   <stop offset="0" stop-color="#b8e9b8" stop-opacity=".24"/><stop offset=".56" stop-color="#d2f0c7" stop-opacity=".04"/><stop offset="1" stop-color="#062d1d" stop-opacity=".2"/>
-  </linearGradient>
-  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset="1" stop-color="#d7ad48"/></linearGradient>
-  <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6764c"/><stop offset="1" stop-color="#60432e"/></linearGradient>
-  <radialGradient id="treeGlow"><stop offset="0" stop-color="#ffe39a" stop-opacity=".15"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/></radialGradient>
- </defs>
- <ellipse cx="130" cy="256" rx="83" ry="10" fill="#d6e6e7" opacity=".12"/>
- <ellipse cx="130" cy="139" rx="112" ry="118" fill="url(#treeGlow)"/>
- <!-- Continuous soft evergreen silhouette -->
- <path d="M130 24
-  C120 42 107 56 91 72
-  C105 69 118 73 130 88
-  C142 73 155 69 169 72
-  C153 56 140 42 130 24 Z" fill="url(#treeGreen)"/>
- <path d="M130 66
-  C113 88 94 105 75 127
-  C96 119 113 125 130 145
-  C147 125 164 119 185 127
-  C166 105 147 88 130 66 Z" fill="url(#treeGreen)"/>
- <path d="M130 112
-  C106 141 82 162 57 190
-  C85 181 109 190 130 215
-  C151 190 175 181 203 190
-  C178 162 154 141 130 112 Z" fill="url(#treeGreen)"/>
- <path d="M130 28
-  C120 58 108 91 89 119
-  C104 111 117 118 130 137
-  C143 118 156 111 171 119
-  C152 91 140 58 130 28 Z" fill="url(#treeShade)"/>
- <!-- Subtle snow-tinted highlights on the soft branch edges -->
- <path d="M95 73 C106 69 119 75 130 88 C141 75 154 69 165 73
-  M79 128 C98 120 115 128 130 145 C145 128 162 120 181 128
-  M62 190 C88 181 111 193 130 215 C149 193 172 181 198 190"
-  fill="none" stroke="#a6d9af" stroke-width="2.2" stroke-linecap="round" opacity=".36"/>
- <path d="M130 22 L134 34 L147 35 L137 43 L140 56 L130 49 L120 56 L123 43 L113 35 L126 34 Z"
-  fill="#ffe27b" stroke="#fff1b5" stroke-width="1.5" stroke-linejoin="round"/>
- <!-- A single loose string of warm lights -->
- <path d="M104 98 C119 111 141 111 157 98 M83 157 C109 174 151 174 177 157"
-  fill="none" stroke="url(#gold)" stroke-width="2.3" stroke-linecap="round"/>
- <g stroke="#fff3c4" stroke-width="1">
-  <circle cx="110" cy="104" r="4.5" fill="#e85a62"/><circle cx="130" cy="110" r="4.5" fill="#f2d46d"/><circle cx="151" cy="104" r="4.5" fill="#e85a62"/>
-  <circle cx="91" cy="161" r="5" fill="#f0cb61"/><circle cx="113" cy="172" r="5" fill="#e85a62"/><circle cx="148" cy="172" r="5" fill="#f0cb61"/><circle cx="169" cy="161" r="5" fill="#e85a62"/>
- </g>
- <g fill="#f6d66b">
-  <circle cx="130" cy="83" r="4.4"/><circle cx="75" cy="184" r="3.3"/><circle cx="185" cy="184" r="3.3"/>
- </g>
- <path d="M117 211 Q130 207 143 211 L144 242 Q130 247 116 242 Z" fill="url(#trunk)"/>
- <!-- Neat, small gifts at the foot of the tree -->
- <g stroke-linejoin="round">
-  <rect x="77" y="224" width="32" height="25" rx="4" fill="#b94e52" stroke="#e4a3a0" stroke-width="1.3"/>
-  <path d="M93 224 V249 M77 236.5 H109" stroke="#f3d36b" stroke-width="3.3"/>
-  <rect x="151" y="220" width="35" height="29" rx="4" fill="#d5ae53" stroke="#f0d995" stroke-width="1.3"/>
-  <path d="M168.5 220 V249 M151 234.5 H186" stroke="#b94e52" stroke-width="3.3"/>
- </g>
-</svg>
-      </div>
+
 
     </div>
 
@@ -1612,24 +1548,20 @@ body.lemon-safe-mode:not(.snow-off) #snowCanvas{
       <button type="button" class="theme-swatch" data-theme="emerald" aria-pressed="false"><i style="--swatch:#70d88b"></i><span>Forest</span></button>
       <button type="button" class="theme-swatch" data-theme="sunset" aria-pressed="false"><i style="--swatch:#ffad62"></i><span>Ember</span></button>
       <button type="button" class="theme-swatch" data-theme="ice" aria-pressed="false"><i style="--swatch:#a2d8ff"></i><span>Glacier</span></button>
-      <button type="button" class="theme-swatch" data-theme="christmas" aria-pressed="false"><i style="--swatch:#f3d36b"></i><span>Christmas</span></button>
     </div>
   </section>
       <section class="settings-section" aria-label="Wallpapers"><h3>Wallpaper</h3>
     <div class="wallpaper-grid">
       <button type="button" class="wallpaper-choice" data-wallpaper="classic" aria-pressed="false"><span class="wallpaper-preview wallpaper-classic"></span><span>Classic</span></button>
       <button type="button" class="wallpaper-choice" data-wallpaper="aurora" aria-pressed="false"><span class="wallpaper-preview wallpaper-aurora"></span><span>Aurora</span></button>
-      <button type="button" class="wallpaper-choice" data-wallpaper="snowfield" aria-pressed="false"><span class="wallpaper-preview wallpaper-snowfield"></span><span>Snowfall</span></button>
       <button type="button" class="wallpaper-choice" data-wallpaper="ocean" aria-pressed="false"><span class="wallpaper-preview wallpaper-ocean"></span><span>Ocean</span></button>
       <button type="button" class="wallpaper-choice" data-wallpaper="sunset" aria-pressed="false"><span class="wallpaper-preview wallpaper-sunset"></span><span>Ember</span></button>
       <button type="button" class="wallpaper-choice" data-wallpaper="midnight" aria-pressed="false"><span class="wallpaper-preview wallpaper-midnight"></span><span>Starlight</span></button>
-      <button type="button" class="wallpaper-choice" data-wallpaper="christmas" aria-pressed="false"><span class="wallpaper-preview wallpaper-christmas"></span><span>Christmas</span></button>
     </div>
   </section>
     </section>
     <section class="settings-card">
       <div class="settings-card-head"><h3>Site preferences</h3><p>Adjust the way the site behaves.</p></div>
-      <label class="setting-row"><span><strong>Snowfall</strong><small>Show a light dusting of snow along the tops of game cards. Move your pointer across it to brush it away.</small></span><input id="snowEnabled" type="checkbox"></label>
       <label class="setting-row"><span><strong>Reduced motion</strong><small>Reduce movement and animated transitions.</small></span><input id="reducedMotion" type="checkbox"></label>
       <label class="setting-row"><span><strong>Save recent games</strong><small>Keep your recent game list on this browser.</small></span><input id="saveRecent" type="checkbox"></label>
       <button class="settings-secondary" id="clearRecentSettings" type="button">Clear recently played</button>
@@ -1755,7 +1687,7 @@ let games = [
     "category": "Sports",
     "emoji": "🏀",
     "description": "Hit big dunks and three-pointers in fast-paced arcade basketball.",
-    "image": "./games/assets/covers/basketball-stars.svg",
+    "image": "./games/assets/covers/basketball-stars.png",
     "url": "./games/nexus/basketball-stars.html",
     "embedded": true,
     "hosted": false
@@ -1770,6 +1702,17 @@ let games = [
     "url": "./games/nexus/ragdoll-hit.html",
     "embedded": true,
     "hosted": false
+  },
+  {
+    "id": "ragdoll-archers",
+    "name": "Ragdoll Archers",
+    "category": "Action",
+    "emoji": "🏹",
+    "description": "Play the original Unity archery game with ragdoll physics.",
+    "image": "./games/ragdoll-archers/favicon.jpeg",
+    "url": "./games/ragdoll-archers/",
+    "embedded": true,
+    "hosted": true
   },
   {
     "id": "eaglecraft",
@@ -1805,23 +1748,12 @@ let games = [
     "hosted": false
   },
   {
-    "id": "baldis-basics",
-    "name": "Baldi's Basics Plus",
-    "category": "Horror",
-    "emoji": "🍎",
-    "description": "Explore randomized school floors, dodge Baldi, and gather notebooks.",
-    "image": "https://i.ytimg.com/vi/7SKjBg1eslk/maxresdefault.jpg",
-    "url": "./games/nexus/baldis-basics.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
     "id": "baldis-basics-classic",
-    "name": "Baldi's Basics Classic",
+    "name": "Baldi's Basics Classic Remastered",
     "category": "Horror",
     "emoji": "📏",
     "description": "Collect seven notebooks and escape the schoolhouse without getting caught.",
-    "image": "https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/baldi'sbasicsplus.webp?raw=true",
+    "image": "https://raw.githubusercontent.com/2048unblocked/2048unblocked.github.io/main/games/baldis-basics/thumb_2.jpg",
     "url": "./games/nexus/baldis-basics.html",
     "embedded": true,
     "hosted": false
@@ -1886,7 +1818,7 @@ const THEME_PRESETS={
  christmas:{bg:"#101c13",panel:"#18291c",panel2:"#243b29",line:"#456b4a",lemon:"#f3d36b",lemon2:"#ffedab",mint:"#9fddb0",blue:"#e27b83"}
 };
 const WALLPAPER_BACKGROUNDS={
- classic:"radial-gradient(ellipse at 82% -15%,color-mix(in srgb,var(--lemon) 12%,transparent),transparent 42%),radial-gradient(ellipse at 4% 36%,color-mix(in srgb,var(--mint) 10%,transparent),transparent 36%),var(--bg)",
+ classic:"radial-gradient(ellipse at 14% 0%,#f7dc5b20,transparent 32rem),radial-gradient(ellipse at 90% 30%,#4787b230,transparent 36rem),linear-gradient(145deg,#0a111a,#101d2b 58%,#0c1520)",
  aurora:"radial-gradient(ellipse at 18% 0%,#1b8e7850,transparent 34rem),radial-gradient(ellipse at 82% 18%,#6550ad42,transparent 34rem),linear-gradient(145deg,#08131d,#0b1324 60%,#101425)",
  snowfield:"radial-gradient(ellipse at 52% -15%,#d5edf655,transparent 35rem),linear-gradient(160deg,#15293a 0%,#243e56 54%,#101b2b 100%)",
  ocean:"radial-gradient(ellipse at 15% 5%,#087f9b55,transparent 32rem),radial-gradient(ellipse at 88% 60%,#168ba455,transparent 34rem),linear-gradient(145deg,#06232d,#0b3d50 65%,#071c29)",
@@ -1921,8 +1853,10 @@ function applyWallpaper(name,save=true){
  if(save){try{localStorage.setItem("lemon-wallpaper",selected)}catch(_){}}
 }
 try{
- applyTheme(localStorage.getItem("lemon-color-theme")||"lemon",false);
- applyWallpaper(localStorage.getItem("lemon-wallpaper")||"classic",false);
+ applyTheme("lemon",false);
+ applyWallpaper("classic",false);
+ localStorage.setItem("lemon-color-theme","lemon");
+ localStorage.setItem("lemon-wallpaper","classic");
 }catch(_){applyTheme("lemon",false);applyWallpaper("classic",false)}
 
 let activeGame=null,toastTimer=null,loadTimer=null;
@@ -2047,6 +1981,8 @@ const LOCAL_GAME_COVERS={
  "retro-bowl":"./games/assets/covers/retro-bowl.svg",
  "eaglecraft":"./games/assets/covers/eaglecraft.svg",
  "crazy-cattle":"./games/assets/covers/crazy-cattle.svg",
+ "basketball-stars":"./games/assets/covers/basketball-stars.png",
+ "ragdoll-archers":"./games/ragdoll-archers/favicon.jpeg",
  "cookie-clicker":"./games/assets/covers/cookie-clicker.svg",
  "doge-miner":"./games/assets/covers/doge-miner.svg"
 };
@@ -2166,22 +2102,18 @@ document.querySelectorAll(".theme-swatch").forEach(button=>{
 document.querySelectorAll(".wallpaper-choice").forEach(button=>{
  button.addEventListener("click",event=>{event.preventDefault();applyWallpaper(button.dataset.wallpaper);toast("Wallpaper saved.");});
 });
-let snowEnabled=true,reducedMotion=false,saveRecent=true;
+let reducedMotion=false,saveRecent=true;
 function readPref(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:value==="true"}catch(_){return fallback}}
 function writePref(key,value){try{localStorage.setItem(key,String(value))}catch(_){}}
 function applySitePreferences(){
- $("snowEnabled").checked=snowEnabled;
  $("reducedMotion").checked=reducedMotion;
  $("saveRecent").checked=saveRecent;
- document.body.classList.toggle("snow-off",!snowEnabled);
  document.body.classList.toggle("reduced-motion",reducedMotion);
  if(!saveRecent){recent=[];try{localStorage.removeItem("lemon-recent-v3")}catch(_){}renderRecent();}
 }
-snowEnabled=true;writePref("lemon-snow-enabled",true);
 reducedMotion=readPref("lemon-reduced-motion",false);
 saveRecent=readPref("lemon-save-recent",true);
 applySitePreferences();
-$("snowEnabled").addEventListener("change",event=>{snowEnabled=event.target.checked;writePref("lemon-snow-enabled",snowEnabled);applySitePreferences();});
 $("reducedMotion").addEventListener("change",event=>{reducedMotion=event.target.checked;writePref("lemon-reduced-motion",reducedMotion);applySitePreferences();});
 $("saveRecent").addEventListener("change",event=>{saveRecent=event.target.checked;writePref("lemon-save-recent",saveRecent);applySitePreferences();toast("Recent games preference saved.");});
 $("clearRecentSettings").addEventListener("click",()=>{recent=[];store("lemon-recent-v3",recent);renderRecent();toast("Recently played cleared.");});
@@ -2248,12 +2180,16 @@ function shuffleGames(items){
  return shuffled;
 }
 function orderGamesTiered(items){
- // Keep the four first-row games fixed, put Crazy Cattle at the start of row two, then shuffle the rest.
+ // First row stays stable; pin Ragdoll Archers in row two and Basketball Stars at row three.
  const firstIds=["snow-rider-3d","retro-bowl","ragdoll-hit","eaglecraft"];
+ const secondIds=["crazy-cattle","ragdoll-archers"];
  const first=firstIds.map(id=>items.find(game=>game.id===id)).filter(Boolean);
- const secondRow=items.find(game=>game.id==="crazy-cattle");
- const pinned=new Set([...firstIds,"crazy-cattle"]);
- return [...first,...(secondRow?[secondRow]:[]),...shuffleGames(items.filter(game=>!pinned.has(game.id)))];
+ const second=secondIds.map(id=>items.find(game=>game.id===id)).filter(Boolean);
+ const basketball=items.find(game=>game.id==="basketball-stars");
+ const pinned=new Set([...firstIds,...secondIds,"basketball-stars"]);
+ const ordered=[...first,...second,...shuffleGames(items.filter(game=>!pinned.has(game.id)))];
+ if(basketball)ordered.splice(Math.min(8,ordered.length),0,basketball);
+ return ordered;
 }
 async function loadPublishedGames(){
  try{
@@ -2278,72 +2214,7 @@ loadPublishedGames();
 renderHome();renderGames();renderRecent();
 
 
-(function initSnow(){
- const canvas=$("snowCanvas"),ctx=canvas?.getContext("2d",{alpha:true,desynchronized:true});
- if(!canvas||!ctx)return;
- const dpr=Math.min(.8,window.devicePixelRatio||1);
- const flakeCount=64,frameDelay=32;
- let width=0,height=0,lastFrame=0,raf=0,running=false,flakes=[];
- const rand=(min,max)=>min+Math.random()*(max-min);
- function makeFlake(initial){
-  return {
-   x:rand(0,Math.max(1,width)),
-   y:initial?rand(0,Math.max(1,height)):rand(-100,-8),
-   vx:rand(-10,10),
-   vy:rand(55,100),
-   radius:rand(1.0,2.15),
-   alpha:rand(.58,.88)
-  };
- }
- function resize(){
-  width=window.innerWidth;height=window.innerHeight;
-  canvas.width=Math.max(1,Math.floor(width*dpr));
-  canvas.height=Math.max(1,Math.floor(height*dpr));
-  canvas.style.width=width+"px";canvas.style.height=height+"px";
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  if(!flakes.length)flakes=Array.from({length:flakeCount},()=>makeFlake(true));
- }
- function frame(now){
-  if(!snowEnabled||document.visibilityState!=="visible"){
-   ctx.clearRect(0,0,width,height);running=false;raf=0;return;
-  }
-  if(now-lastFrame<frameDelay){raf=requestAnimationFrame(frame);return;}
-  const dt=lastFrame?Math.min((now-lastFrame)/1000,.075):frameDelay/1000;
-  lastFrame=now;
-  ctx.clearRect(0,0,width,height);
-  for(let i=0;i<flakes.length;i++){
-   const flake=flakes[i];
-   flake.x+=flake.vx*dt;
-   flake.y+=flake.vy*dt;
-   if(flake.x<-8)flake.x=width+8;
-   else if(flake.x>width+8)flake.x=-8;
-   if(flake.y>height+8)flakes[i]=makeFlake(false);
-   const f=flakes[i];
-   ctx.globalAlpha=f.alpha;
-   ctx.fillStyle="#edf7f1";
-   ctx.beginPath();
-   ctx.arc(f.x,f.y,f.radius,0,Math.PI*2);
-   ctx.fill();
-  }
-  ctx.globalAlpha=1;
-  raf=requestAnimationFrame(frame);
- }
- function start(){
-  if(running||!snowEnabled||document.visibilityState!=="visible")return;
-  running=true;lastFrame=0;raf=requestAnimationFrame(frame);
- }
- function stop(){
-  running=false;lastFrame=0;
-  if(raf)cancelAnimationFrame(raf);
-  raf=0;
-  ctx.clearRect(0,0,width,height);
- }
- resize();
- window.addEventListener("resize",resize,{passive:true});
- document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"?start():stop());
- $("snowEnabled")?.addEventListener("change",()=>snowEnabled?start():stop());
- start();
-})();
+
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 const first=location.hash.slice(1);if(first&&$("page-"+first))setPageNoHash(first);
