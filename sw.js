@@ -1,4 +1,4 @@
-const CACHE_NAME = "lemon-games-v68";
+const CACHE_NAME = "lemon-games-v69";
 const CORE = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const CORE = [
   "./favicon.svg",
   "./games/nexus/infinite-craft.html",
   "./games/snow-rider-3d/",
+  "./games/crazy-cattle/",
   "./games/retro-bowl/",
   "./games/temple-run-2/",
   "./games/ragdoll-archers/index.html",
