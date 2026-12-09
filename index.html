@@ -1698,7 +1698,7 @@ let games = [
     "category": "Runner",
     "emoji": "❄️",
     "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
-    "image": "./games/assets/covers/snow-rider.svg",
+    "image": "https://gamebiz.com/img/snow-rider-3d-poster.jpg",
     "url": "./games/snow-rider-3d/",
     "embedded": true,
     "hosted": true
@@ -1721,7 +1721,7 @@ let games = [
     "category": "Sports",
     "emoji": "🏈",
     "description": "Build a football team, manage the roster, and lead your team to wins.",
-    "image": "./games/assets/covers/retro-bowl.svg",
+    "image": "https://images.igdb.com/igdb/image/upload/t_1080p_2x/sc8vil.webp",
     "url": "./games/retro-bowl/",
     "embedded": true,
     "hosted": false,
@@ -1733,7 +1733,7 @@ let games = [
     "category": "Arcade",
     "emoji": "🐑",
     "description": "Play a chaotic sheep battle game inside the Lemon Games player.",
-    "image": "./games/assets/covers/crazy-cattle.svg",
+    "image": "https://cpsgames.org/thumbs/crazy-cattle-3d_1.webp",
     "url": "https://html-classic.itch.zone/html/13500947/index.html",
     "embedded": true,
     "hosted": false
@@ -1777,7 +1777,7 @@ let games = [
     "category": "Sandbox",
     "emoji": "🧱",
     "description": "Play classic blocky sandbox crafting and survival right in your browser.",
-    "image": "./games/assets/covers/eaglecraft.svg",
+    "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
     "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
     "embedded": true,
     "hosted": true
@@ -2075,12 +2075,12 @@ const LOCAL_GAME_COVERS={
  "crazy-cattle":"./games/assets/covers/crazy-cattle.svg"
 };
 function card(g){
- const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(LOCAL_GAME_COVERS[g.id]||g.image),category=escapeHtml(g.category),description=escapeHtml(g.description);
+ const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image||LOCAL_GAME_COVERS[g.id]),fallback=escapeHtml(LOCAL_GAME_COVERS[g.id]||""),category=escapeHtml(g.category),description=escapeHtml(g.description);
  const unavailable=!!g.localOnlyUnavailable;
  const disabled=unavailable?" disabled aria-disabled=\"true\"":"";
  const priority=LOCAL_GAME_COVERS[g.id]?'high':'low';
  return '<article class="game-card">'+
-  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"'+disabled+'><img loading="'+(LOCAL_GAME_COVERS[g.id]?'eager':'lazy')+'" decoding="async" fetchpriority="'+priority+'" width="260" height="146" src="'+image+'" alt="'+name+' thumbnail"></button>'+
+  '<button class="cover" data-play="'+id+'" aria-label="Play '+name+'"'+disabled+'><img loading="'+(LOCAL_GAME_COVERS[g.id]?'eager':'lazy')+'" decoding="async" fetchpriority="'+priority+'" width="260" height="146" data-fallback="'+fallback+'" src="'+image+'" alt="'+name+' thumbnail"></button>'+
   '<div class="game-card-body"><div class="card-title-row"><h3>'+name+'</h3><span class="pill">'+category+'</span></div>'+
   '<p>'+description+'</p><div class="card-bottom"><button class="play-btn" data-play="'+id+'" type="button"'+disabled+'>'+(unavailable?"NOT AVAILABLE":"PLAY ▶")+'</button></div></div></article>';
 }
@@ -2108,6 +2108,11 @@ document.addEventListener("error",e=>{
  if(!img||img.tagName!=="IMG")return;
  const cover=img.closest(".cover");
  if(cover){
+  if(img.dataset.fallback&&!img.dataset.fallbackUsed){
+   img.dataset.fallbackUsed="1";
+   img.src=img.dataset.fallback;
+   return;
+  }
   const fallback=document.createElement("div");
   fallback.className="cover-fallback cover-fallback-text";
   fallback.textContent=(img.alt||"Game thumbnail").replace(/ thumbnail$/i,"");
