@@ -1472,6 +1472,23 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
 .player-back{flex:none;border-color:#f5d54775;background:#f5d54712;color:var(--lemon)}
 .player-back:hover{background:var(--lemon);color:#090909;border-color:var(--lemon)}
 @media(max-width:640px){.player-head{flex-wrap:wrap}.player-head strong{flex:1;min-width:90px}.player-actions{margin-left:auto}}
+
+/* Extra themes, custom image wallpaper and layout settings. */
+.wallpaper-desert{background:linear-gradient(155deg,#d9a66c 0%,#8c5b41 46%,#2b1d1a 100%)!important}
+.wallpaper-forest{background:radial-gradient(ellipse at 24% 18%,#4c9a70 0,transparent 44%),linear-gradient(145deg,#091d17,#173d2b 65%,#0b1713)!important}
+.wallpaper-grid{background-image:linear-gradient(#5b7085 1px,transparent 1px),linear-gradient(90deg,#5b7085 1px,transparent 1px),linear-gradient(145deg,#111a2b,#172d42)!important;background-size:18px 18px,18px 18px,auto!important}
+.wallpaper-nightdrive{background:linear-gradient(135deg,#17132f 0%,#442348 44%,#b16a57 100%)!important}
+.custom-bg-tools{gap:9px!important}
+.custom-bg-tools .settings-form-actions{display:flex;gap:8px;flex-wrap:wrap}
+.custom-bg-tools .settings-form-actions button{flex:1;min-width:130px;margin:0}
+.custom-bg-tools input[type="range"]{width:100%;height:22px;padding:0;border:0;background:transparent;accent-color:var(--lemon);box-shadow:none}
+.background-dim-label{display:flex;align-items:center;justify-content:space-between}
+.background-dim-label span{color:var(--lemon);font-weight:900}
+.compact-cards .game-card-body{padding:9px 11px 10px!important}
+.compact-cards .cover{aspect-ratio:16/8!important}
+.compact-cards .game-card p{min-height:0;margin:5px 0 8px!important}
+.hide-game-descriptions .game-card p{display:none!important}
+
 </style>
 </head>
 <body class="lemon-safe-mode">
@@ -1553,6 +1570,11 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
       <button type="button" class="theme-swatch" data-theme="emerald" aria-pressed="false"><i style="--swatch:#70d88b"></i><span>Forest</span></button>
       <button type="button" class="theme-swatch" data-theme="sunset" aria-pressed="false"><i style="--swatch:#ffad62"></i><span>Ember</span></button>
       <button type="button" class="theme-swatch" data-theme="ice" aria-pressed="false"><i style="--swatch:#a2d8ff"></i><span>Glacier</span></button>
+      <button type="button" class="theme-swatch" data-theme="graphite" aria-pressed="false"><i style="--swatch:#d7dee8"></i><span>Graphite</span></button>
+      <button type="button" class="theme-swatch" data-theme="lavender" aria-pressed="false"><i style="--swatch:#c6b6ff"></i><span>Lavender</span></button>
+      <button type="button" class="theme-swatch" data-theme="cobalt" aria-pressed="false"><i style="--swatch:#74a8ff"></i><span>Cobalt</span></button>
+      <button type="button" class="theme-swatch" data-theme="coral" aria-pressed="false"><i style="--swatch:#ff977d"></i><span>Coral</span></button>
+      <button type="button" class="theme-swatch" data-theme="ruby" aria-pressed="false"><i style="--swatch:#ff6b8a"></i><span>Ruby</span></button>
     </div>
   </section>
       <section class="settings-section" aria-label="Wallpapers"><h3>Wallpaper</h3>
@@ -1562,13 +1584,35 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
       <button type="button" class="wallpaper-choice" data-wallpaper="ocean" aria-pressed="false"><span class="wallpaper-preview wallpaper-ocean"></span><span>Ocean</span></button>
       <button type="button" class="wallpaper-choice" data-wallpaper="sunset" aria-pressed="false"><span class="wallpaper-preview wallpaper-sunset"></span><span>Ember</span></button>
       <button type="button" class="wallpaper-choice" data-wallpaper="midnight" aria-pressed="false"><span class="wallpaper-preview wallpaper-midnight"></span><span>Starlight</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="snowfield" aria-pressed="false"><span class="wallpaper-preview wallpaper-snowfield"></span><span>Snowfield</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="desert" aria-pressed="false"><span class="wallpaper-preview wallpaper-desert"></span><span>Desert</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="forest" aria-pressed="false"><span class="wallpaper-preview wallpaper-forest"></span><span>Forest</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="grid" aria-pressed="false"><span class="wallpaper-preview wallpaper-grid"></span><span>Grid</span></button>
+      <button type="button" class="wallpaper-choice" data-wallpaper="nightdrive" aria-pressed="false"><span class="wallpaper-preview wallpaper-nightdrive"></span><span>Night Drive</span></button>
     </div>
   </section>
+      <section class="settings-section custom-bg-section" aria-label="Custom background image">
+        <h3>Your own background</h3>
+        <form id="customBackgroundForm" class="settings-form custom-bg-tools">
+          <label for="backgroundImageUrl">Direct image URL (HTTPS)</label>
+          <input id="backgroundImageUrl" type="url" maxlength="2048" autocomplete="off" placeholder="https://example.com/background.jpg">
+          <div class="settings-form-actions">
+            <button class="settings-primary" type="submit">Apply background</button>
+            <button class="settings-secondary" id="clearCustomBackground" type="button">Remove image</button>
+          </div>
+          <label for="backgroundDimmer" class="background-dim-label">Dark overlay <span id="backgroundDimValue">42%</span></label>
+          <input id="backgroundDimmer" type="range" min="0" max="85" step="5" value="42">
+          <p class="settings-status" id="backgroundStatus" role="status">Paste a direct image link. It is saved on this device.</p>
+          <small class="settings-help">Use a direct HTTPS image URL, not a webpage link.</small>
+        </form>
+      </section>
     </section>
     <section class="settings-card">
       <div class="settings-card-head"><h3>Site preferences</h3><p>Adjust the way the site behaves.</p></div>
       <label class="setting-row"><span><strong>Reduced motion</strong><small>Reduce movement and animated transitions.</small></span><input id="reducedMotion" type="checkbox"></label>
       <label class="setting-row"><span><strong>Save recent games</strong><small>Keep your recent game list on this browser.</small></span><input id="saveRecent" type="checkbox"></label>
+      <label class="setting-row"><span><strong>Compact game cards</strong><small>Use smaller covers and tighter spacing.</small></span><input id="compactCards" type="checkbox"></label>
+      <label class="setting-row"><span><strong>Hide game descriptions</strong><small>Show more titles in the same amount of space.</small></span><input id="hideGameDescriptions" type="checkbox"></label>
       <button class="settings-secondary" id="clearRecentSettings" type="button">Clear recently played</button>
     </section>
     <section class="settings-card">
