@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#071c49"/><stop offset="1" stop-color="#140c36"/></linearGradient><pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#2459a8" stroke-width="2" opacity=".55"/></pattern><linearGradient id="cube" x2="1" y2="1"><stop stop-color="#d6ff53"/><stop offset="1" stop-color="#22d46d"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#bg)"/><rect width="800" height="500" fill="url(#grid)"/>
+<path d="M0 358H800V500H0Z" fill="#111a42"/><path d="M0 358H800" stroke="#25e4f5" stroke-width="8"/>
+<g fill="#fa3ca6" stroke="#ffd6f0" stroke-width="5"><path d="M500 358 540 260 580 358Z"/><path d="M590 358 630 260 670 358Z"/><path d="M685 358 725 260 765 358Z"/></g>
+<g transform="translate(260 225) rotate(-9)"><rect width="112" height="112" rx="12" fill="url(#cube)" stroke="#f7ffbd" stroke-width="8"/><rect x="22" y="28" width="19" height="21" rx="3" fill="#0e2352"/><rect x="70" y="28" width="19" height="21" rx="3" fill="#0e2352"/><path d="M30 77h54" stroke="#0e2352" stroke-width="10" stroke-linecap="round"/></g>
+<circle cx="690" cy="150" r="56" fill="none" stroke="#23dcff" stroke-width="14"/><circle cx="690" cy="150" r="33" fill="none" stroke="#a66bff" stroke-width="8"/>
+<text x="38" y="455" fill="#f8fff4" font-family="Arial,sans-serif" font-weight="900" font-size="52" letter-spacing="2">GEOMETRY DASH</text></svg>
