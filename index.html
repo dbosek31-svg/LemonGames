@@ -2066,18 +2066,6 @@ let games = [
     "hosted": false
   },
   {
-    "id": "temple-run-2",
-    "name": "Temple Run 2",
-    "category": "Runner",
-    "emoji": "🏃",
-    "description": "Run through ancient paths, leap over obstacles, and collect treasure.",
-    "image": "https://ua.egamersworld.com/uploads/blog/1/17/1716478832886_1716478832887.jpg",
-    "url": "https://poki.com/en/g/temple-run-2",
-    "embedded": false,
-    "hosted": false,
-    "externalLaunch": true
-  },
-  {
     "id": "retro-bowl",
     "name": "Retro Bowl",
     "category": "Sports",
@@ -2377,8 +2365,7 @@ function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/
 const LOCAL_GAME_COVERS={
  "snow-rider-3d":"./games/assets/covers/snow-rider-user.webp",
  "drive-mad":"./games/assets/covers/drive-mad.svg",
- "temple-run-2":"./games/assets/covers/temple-run.svg",
- "retro-bowl":"./games/assets/covers/retro-bowl.svg",
+  "retro-bowl":"./games/assets/covers/retro-bowl.svg",
  "geometry-dash":"./games/assets/covers/geometry-dash.svg",
  "basketball-stars":"./games/assets/covers/basketball-stars.png",
  "ragdoll-hit":"https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/thumbnail.png",
@@ -2623,8 +2610,8 @@ function orderGamesTiered(items){
  if(basketball)ordered.splice(Math.min(8,ordered.length),0,basketball);
  return ordered;
 }
-const REMOVED_GAME_IDS=new Set(["ragdoll-archers","libre-jigsaw","game-of-the-goose","cookie-clicker","bubble-train","hextris","hexgl","netris","html5-snake","doge-miner","klondike-solitaire","wok","briscola","the-lost-path","reversed","same-game-gravity","html5-breakout","5ud0ku","crazy-cattle","spacebar-clicker","melon-playground","eaglecraft","granny","baldis-basics-classic","baldis-basics"]);
-const REMOVED_GAME_NAMES=new Set(["ragdoll archers","libre jigsaw","game of the goose","cookie clicker","bubble train","hextris","hexgl","netris","html5 snake","doge miner","klondike solitaire","wok","briscola","the lost path","reversed","same game gravity","html5 breakout","5ud0ku","sudoku","crazy cattle 3d","spacebar clicker","melon playground","eaglercraft","eaglercraftx","granny","baldi's basics","baldi's basics classic remastered"]);
+const REMOVED_GAME_IDS=new Set(["ragdoll-archers","libre-jigsaw","game-of-the-goose","cookie-clicker","bubble-train","hextris","hexgl","netris","html5-snake","doge-miner","klondike-solitaire","wok","briscola","the-lost-path","reversed","same-game-gravity","html5-breakout","5ud0ku","crazy-cattle","spacebar-clicker","melon-playground","eaglecraft","temple-run-2","granny","baldis-basics-classic","baldis-basics"]);
+const REMOVED_GAME_NAMES=new Set(["ragdoll archers","libre jigsaw","game of the goose","cookie clicker","bubble train","hextris","hexgl","netris","html5 snake","doge miner","klondike solitaire","wok","briscola","the lost path","reversed","same game gravity","html5 breakout","5ud0ku","sudoku","crazy cattle 3d","spacebar clicker","melon playground","eaglercraft","eaglercraftx","temple run 2","granny","baldi's basics","baldi's basics classic remastered"]);
 async function loadPublishedGames(){
  try{
   const response=await fetch(API_BASE+"/api/games",{cache:"no-store"});
