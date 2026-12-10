@@ -1749,6 +1749,113 @@ html{scroll-behavior:smooth}
   }
 }
 
+
+/* Friendlier Lemon Games interface polish — UI only, no game-player styles. */
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(106,151,220,.14),transparent 34rem),
+    radial-gradient(ellipse at 92% 12%,rgba(255,212,94,.10),transparent 31rem),
+    radial-gradient(ellipse at 50% 100%,rgba(139,187,244,.07),transparent 42rem),
+    var(--bg)!important;
+  background-attachment:fixed!important;
+}
+.topbar{
+  background:color-mix(in srgb,var(--panel) 92%,transparent)!important;
+  border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.16)!important;
+  backdrop-filter:blur(16px)!important;
+}
+.nav{min-height:74px!important}
+.brand{font-weight:900!important;letter-spacing:-.045em!important}
+.brand-mark{
+  border-radius:16px!important;
+  box-shadow:0 5px 15px color-mix(in srgb,var(--lemon) 18%,transparent)!important;
+}
+.navlinks{gap:7px!important}
+.nav-tab{
+  border-radius:999px!important;
+  padding:10px 15px!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease!important;
+}
+.nav-tab:hover{transform:translateY(-1px)!important}
+.nav-tab.active{
+  color:#202944!important;
+  background:linear-gradient(135deg,var(--lemon2),var(--lemon))!important;
+  border-color:transparent!important;
+  box-shadow:0 4px 13px color-mix(in srgb,var(--lemon) 18%,transparent)!important;
+}
+.searchbox{
+  border-radius:999px!important;
+  background:color-mix(in srgb,var(--panel2) 85%,var(--bg))!important;
+  border-color:var(--line)!important;
+}
+.nav-icon{
+  border-radius:15px!important;
+  background:var(--panel2)!important;
+  border-color:var(--line)!important;
+}
+main{max-width:1400px!important;margin:0 auto!important;padding:24px clamp(14px,2.5vw,34px) 48px!important}
+#page-home > .hero{
+  border-radius:24px!important;
+  border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line))!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--lemon) 16%,transparent),transparent 58%),
+    radial-gradient(ellipse at 7% 100%,color-mix(in srgb,var(--blue) 15%,transparent),transparent 48%),
+    linear-gradient(135deg,color-mix(in srgb,var(--panel2) 94%,#526e96),var(--panel) 62%,color-mix(in srgb,var(--panel2) 82%,var(--bg)))!important;
+  box-shadow:0 15px 36px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+#page-home > .hero::before{opacity:.8!important}
+#page-home > .hero::after{opacity:.72!important}
+#page-home > .hero .hero-copy h1{
+  letter-spacing:-.055em!important;
+  text-shadow:0 3px 16px rgba(0,0,0,.16)!important;
+}
+.section-head{margin-top:30px!important;margin-bottom:15px!important}
+.section-head h2{
+  font-size:clamp(20px,2vw,25px)!important;
+  font-weight:900!important;
+  letter-spacing:-.045em!important;
+}
+.section-head p{font-size:12px!important}
+.game-card{
+  border-radius:18px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.15)!important;
+}
+.game-card:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 13px 28px rgba(0,0,0,.20)!important;
+}
+.quick-cat,.category-card,.more-card,.recent-item{
+  border-radius:16px!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.11)!important;
+}
+.btn-primary,.btn-secondary,.play-btn,.settings-primary,.settings-secondary,.filter{
+  border-radius:999px!important;
+  font-weight:900!important;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+}
+.btn-primary:hover,.settings-primary:hover,.btn-secondary:hover,.settings-secondary:hover{
+  transform:translateY(-1px)!important;
+  filter:brightness(1.04)!important;
+}
+.settings-card,.settings-section,.welcome-card,.theme-panel{
+  border-radius:20px!important;
+  box-shadow:0 9px 25px rgba(0,0,0,.13)!important;
+}
+.theme-swatch,.wallpaper-choice{border-radius:14px!important}
+.footer{opacity:.88}
+@media(max-width:800px){
+  main{padding:18px 13px 36px!important}
+  .nav-tab{padding:9px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-tab,.btn-primary,.btn-secondary,.play-btn,.settings-primary,.settings-secondary,.game-card{
+    transition:none!important;
+  }
+}
+
 </style>
 
 
@@ -1838,7 +1945,7 @@ html{scroll-behavior:smooth}
     <section class="settings-card">
       <section class="settings-section" aria-label="Color themes"><h3>Color theme</h3>
     <div class="theme-swatches">
-      <button type="button" class="theme-swatch" data-theme="lemon" aria-pressed="false"><i style="--swatch:#f5c95d"></i><span>Lemon</span></button>
+      <button type="button" class="theme-swatch" data-theme="lemon" aria-pressed="false"><i style="--swatch:#ffd45e"></i><span>Lemon</span></button>
       <button type="button" class="theme-swatch" data-theme="ocean" aria-pressed="false"><i style="--swatch:#65d1de"></i><span>Ocean</span></button>
       <button type="button" class="theme-swatch" data-theme="violet" aria-pressed="false"><i style="--swatch:#bea2ff"></i><span>Plum</span></button>
       <button type="button" class="theme-swatch" data-theme="rose" aria-pressed="false"><i style="--swatch:#ff8fab"></i><span>Rose</span></button>
@@ -2015,39 +2122,6 @@ let games = [
     "hosted": false
   },
   {
-    "id": "eaglecraft",
-    "name": "EaglercraftX",
-    "category": "Sandbox",
-    "emoji": "🧱",
-    "description": "Play classic blocky sandbox crafting and survival right in your browser.",
-    "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
-    "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
-    "embedded": true,
-    "hosted": true
-  },
-  {
-    "id": "granny",
-    "name": "Granny",
-    "category": "Horror",
-    "emoji": "👵",
-    "description": "Search the house for keys and escape quietly before Granny hears you.",
-    "image": "https://newsboilerstorage.blob.core.windows.net/news/2242415_1_lg.jpg",
-    "url": "./games/nexus/granny.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
-    "id": "baldis-basics-classic",
-    "name": "Baldi's Basics Classic Remastered",
-    "category": "Horror",
-    "emoji": "📏",
-    "description": "Collect seven notebooks and escape the schoolhouse without getting caught.",
-    "image": "https://ozgames.io/data/image/game/Baldis-Basics-2.JPG",
-    "url": "./games/nexus/baldis-basics.html",
-    "embedded": true,
-    "hosted": false
-  },
-  {
     "id": "pvz",
     "name": "Plants Vs Zombies",
     "category": "Strategy",
@@ -2064,7 +2138,7 @@ let games = [
 const $=id=>document.getElementById(id);
 const API_BASE="https://lemon-games-api.danielbosek31.workers.dev";
 const THEME_PRESETS={
- lemon:{bg:"#0a1220",panel:"#121e31",panel2:"#1a2b43",line:"#314761",lemon:"#f5c95d",lemon2:"#ffe6a1",mint:"#9fb9db",blue:"#86a9d8"},
+ lemon:{bg:"#111a2c",panel:"#1b2a43",panel2:"#263954",line:"#405878",lemon:"#ffd45e",lemon2:"#fff0ad",mint:"#98dcd6",blue:"#9bc8f4"},
  ocean:{bg:"#081827",panel:"#10263b",panel2:"#183750",line:"#315c76",lemon:"#65d1de",lemon2:"#c2f1f3",mint:"#9dd9e4",blue:"#83b9de"},
  violet:{bg:"#171328",panel:"#211b35",panel2:"#302647",line:"#51406d",lemon:"#bea2ff",lemon2:"#e7dbff",mint:"#c2b5ed",blue:"#9eb4ed"},
  rose:{bg:"#21131e",panel:"#321e2d",panel2:"#43283a",line:"#68445b",lemon:"#ff8fab",lemon2:"#ffd0dc",mint:"#e9b6c9",blue:"#b7a9df"},
@@ -2539,7 +2613,7 @@ function shuffleGames(items){
 }
 function orderGamesTiered(items){
  // Keep the primary row stable and Basketball Stars near the front.
- const firstIds=["snow-rider-3d","retro-bowl","ragdoll-hit","eaglecraft"];
+ const firstIds=["snow-rider-3d","retro-bowl","ragdoll-hit"];
  const secondIds=[];
  const first=firstIds.map(id=>items.find(game=>game.id===id)).filter(Boolean);
  const second=secondIds.map(id=>items.find(game=>game.id===id)).filter(Boolean);
@@ -2549,8 +2623,8 @@ function orderGamesTiered(items){
  if(basketball)ordered.splice(Math.min(8,ordered.length),0,basketball);
  return ordered;
 }
-const REMOVED_GAME_IDS=new Set(["ragdoll-archers","libre-jigsaw","game-of-the-goose","cookie-clicker","bubble-train","hextris","hexgl","netris","html5-snake","doge-miner","klondike-solitaire","wok","briscola","the-lost-path","reversed","same-game-gravity","html5-breakout","5ud0ku","crazy-cattle","spacebar-clicker","melon-playground"]);
-const REMOVED_GAME_NAMES=new Set(["ragdoll archers","libre jigsaw","game of the goose","cookie clicker","bubble train","hextris","hexgl","netris","html5 snake","doge miner","klondike solitaire","wok","briscola","the lost path","reversed","same game gravity","html5 breakout","5ud0ku","sudoku","crazy cattle 3d","spacebar clicker","melon playground"]);
+const REMOVED_GAME_IDS=new Set(["ragdoll-archers","libre-jigsaw","game-of-the-goose","cookie-clicker","bubble-train","hextris","hexgl","netris","html5-snake","doge-miner","klondike-solitaire","wok","briscola","the-lost-path","reversed","same-game-gravity","html5-breakout","5ud0ku","crazy-cattle","spacebar-clicker","melon-playground","eaglecraft","granny","baldis-basics-classic","baldis-basics"]);
+const REMOVED_GAME_NAMES=new Set(["ragdoll archers","libre jigsaw","game of the goose","cookie clicker","bubble train","hextris","hexgl","netris","html5 snake","doge miner","klondike solitaire","wok","briscola","the lost path","reversed","same game gravity","html5 breakout","5ud0ku","sudoku","crazy cattle 3d","spacebar clicker","melon playground","eaglercraft","eaglercraftx","granny","baldi's basics","baldi's basics classic remastered"]);
 async function loadPublishedGames(){
  try{
   const response=await fetch(API_BASE+"/api/games",{cache:"no-store"});
