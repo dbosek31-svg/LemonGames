@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#263e68"/><stop offset="1" stop-color="#111b32"/></linearGradient></defs><rect width="800" height="500" fill="url(#bg)"/><path d="M0 345 140 290 285 342 450 270 620 325 800 280V500H0Z" fill="#344d6d"/><path d="M0 385H800" stroke="#d8ecff" stroke-width="7" opacity=".6"/>
+<g transform="translate(275 230) rotate(-18)" stroke="#07182c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-48" r="42" fill="#34a9ff"/><path d="M0 0 14 100M7 38-75 88M7 38 89 10M14 100-45 175M14 100 84 150" fill="none" stroke="#34a9ff"/></g>
+<g transform="translate(525 230) rotate(18)" stroke="#07182c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-48" r="42" fill="#ff5a62"/><path d="M0 0-14 100M-7 38 75 88M-7 38-89 10M-14 100 45 175M-14 100-84 150" fill="none" stroke="#ff5a62"/></g>
+<path d="m400 85 20 42 46 6-33 32 8 46-41-22-41 22 8-46-33-32 46-6Z" fill="#ffd95a" stroke="#fff4c8" stroke-width="5"/><g fill="#eaf5ff"><circle cx="116" cy="128" r="8"/><circle cx="675" cy="110" r="7"/><circle cx="650" cy="220" r="5"/></g>
+<text x="38" y="455" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="900" letter-spacing="3">RAGDOLL HIT</text></svg>
