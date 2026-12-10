@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f2eddc"/><stop offset="1" stop-color="#cbbf9e"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#wall)"/><path d="M0 360 800 360V500H0Z" fill="#b6a985"/><path d="M90 70H710V335H90Z" fill="#244f3f" stroke="#6b6049" stroke-width="15"/><g fill="#f7f2d8" font-family="Arial,sans-serif" font-size="45" font-weight="bold"><text x="160" y="160">2 + 2 = 4</text><text x="160" y="235">3 × 3 = 9</text><text x="160" y="300">LEARN!</text></g>
+<g transform="translate(490 140)"><circle cx="0" cy="0" r="48" fill="#eac19d"/><path d="M-47-10q15-68 78-42l19 40Z" fill="#8c5438"/><path d="M-35 50q38-30 72 0l34 160h-140Z" fill="#38a653"/><circle cx="-16" cy="-3" r="6" fill="#242424"/><circle cx="16" cy="-3" r="6" fill="#242424"/><path d="M-11 22q12 8 24 0" stroke="#995e48" stroke-width="5" fill="none"/></g>
+<path d="M0 390H800" stroke="#8b7c56" stroke-width="9"/><text x="35" y="465" fill="#fff" stroke="#183821" stroke-width="8" paint-order="stroke" font-family="Arial,sans-serif" font-size="52" font-weight="900">BALDI'S BASICS</text></svg>
