@@ -7,83 +7,55 @@
   <title>Retro Bowl</title>
   <style>
     * { box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-      background: #000;
-    }
-    body { min-height: 100vh; min-height: 100dvh; }
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#000; }
+    body { min-height:100vh; min-height:100dvh; }
+    #gameStage { position:fixed; inset:0; overflow:hidden; background:#000; }
     #retroGame {
-      display: block;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      border: 0;
-      margin: 0;
-      background: #000;
+      position:absolute; inset:0; display:block;
+      width:100%; height:100%; border:0; margin:0; background:#000;
     }
     #fullscreenToggle {
-      position: fixed;
-      z-index: 20;
-      top: max(10px, env(safe-area-inset-top));
-      right: max(10px, env(safe-area-inset-right));
-      width: 42px;
-      height: 42px;
-      border: 1px solid #ffffff55;
-      border-radius: 10px;
-      background: #101010b8;
-      color: #fff;
-      font: 700 22px/1 system-ui, sans-serif;
-      cursor: pointer;
-      opacity: .3;
-      transition: opacity .15s, background .15s;
+      position:fixed; z-index:20;
+      top:max(10px,env(safe-area-inset-top));
+      right:max(10px,env(safe-area-inset-right));
+      width:42px; height:42px; border:1px solid #ffffff55;
+      border-radius:10px; background:#101010b8; color:#fff;
+      font:700 22px/1 system-ui,sans-serif; cursor:pointer;
+      opacity:.62; transition:opacity .15s,background .15s;
     }
-    #fullscreenToggle:hover,
-    #fullscreenToggle:focus-visible {
-      opacity: 1;
-      background: #101010ed;
-      outline: 2px solid #fff;
-      outline-offset: 2px;
+    #fullscreenToggle:hover, #fullscreenToggle:focus-visible {
+      opacity:1; background:#101010ed; outline:2px solid #fff; outline-offset:2px;
     }
-    :fullscreen #fullscreenToggle { opacity: .22; }
-    :fullscreen #fullscreenToggle:hover { opacity: 1; }
+    #gameStage:fullscreen #fullscreenToggle { opacity:.62; }
+    #gameStage:fullscreen #fullscreenToggle:hover { opacity:1; }
   </style>
 </head>
 <body>
-  <iframe
-    id="retroGame"
-    title="Retro Bowl"
-    src="https://game316009.konggames.com/gamez/0031/6009/live/index.html"
-    allow="fullscreen; autoplay; gamepad"
-    allowfullscreen
-    scrolling="no">
-  </iframe>
-  <button id="fullscreenToggle" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>
+  <main id="gameStage">
+    <iframe
+      id="retroGame"
+      title="Retro Bowl"
+      src="https://game316009.konggames.com/gamez/0031/6009/live/index.html"
+      allow="fullscreen; autoplay; gamepad"
+      allowfullscreen
+      scrolling="no"></iframe>
+    <button id="fullscreenToggle" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>
+  </main>
   <script>
-    const gameFrame = document.getElementById("retroGame");
+    const gameStage = document.getElementById("gameStage");
     const fullscreenButton = document.getElementById("fullscreenToggle");
 
-    async function toggleFullscreen() {
+    fullscreenButton.addEventListener("click", async () => {
       try {
-        if (document.fullscreenElement) {
-          await document.exitFullscreen();
-        } else if (gameFrame.requestFullscreen) {
-          await gameFrame.requestFullscreen();
-        } else {
-          await document.documentElement.requestFullscreen();
-        }
-      } catch (error) {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await gameStage.requestFullscreen();
+      } catch (_) {
         fullscreenButton.title = "Fullscreen is unavailable in this browser.";
       }
-    }
+    });
 
-    fullscreenButton.addEventListener("click", toggleFullscreen);
     document.addEventListener("fullscreenchange", () => {
-      const active = !!document.fullscreenElement;
+      const active = document.fullscreenElement === gameStage;
       fullscreenButton.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
       fullscreenButton.title = active ? "Exit fullscreen" : "Fullscreen";
       fullscreenButton.textContent = active ? "×" : "⛶";
