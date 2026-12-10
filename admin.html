@@ -186,7 +186,7 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 <div class="topline"><div><h1>Admin dashboard</h1><p class="sub">Manage the shared game library and visitors across the live site.</p></div><button id="logout" class="secondary" type="button">Log out</button></div>
 <div class="stats"><div class="stat"><span>Built-in games</span><strong id="builtinCount">61</strong></div><div class="stat"><span>Published custom games</span><strong id="customCount">0</strong></div><div class="stat"><span>Visitors online site-wide</span><strong id="onlineCount">0</strong></div></div>
 
-<section class="panel"><div class="topline"><div><h2>Player list</h2><p class="note">Online players appear first. Offline profiles stay listed until an admin removes them.</p></div><div class="visitor-actions"><span class="badge" id="presenceBadge">0 online · 0 offline</span><button id="refreshPresence" class="secondary" type="button">Refresh</button></div></div>
+<section class="panel"><div class="topline"><div><h2>Player list</h2><p class="note">Each username appears once, even across multiple browsers or devices. Online players appear first.</p></div><div class="visitor-actions"><span class="badge" id="presenceBadge">0 online · 0 offline</span><button id="refreshPresence" class="secondary" type="button">Refresh</button></div></div>
 <div id="sessionList" class="note">Checking activity…</div><div class="warning">Visitor profiles use a random browser ID, not a device serial number or MAC address. Removing a profile hides it from the list; the person can rejoin with a fresh profile.</div><div class="topline" style="margin-top:18px"><h2>Blocked browser profiles</h2><span class="badge" id="banBadge">0 blocked</span></div><div id="banList" class="note">Loading blocked networks…</div></section>
 <section class="panel" id="suggestionsPanel">
 <div class="topline"><div><h2>Game suggestions</h2><p class="note">Ideas sent from the settings page.</p></div><span class="badge" id="suggestionBadge">0 suggestions</span></div>
@@ -255,10 +255,13 @@ function renderPresence(data){
   const isOnline=!!guest.online;
   const network=guest.networkId?("Network "+guest.networkId):"Network unavailable";
   const joined=guest.firstSeen?(" · joined "+esc(new Date(guest.firstSeen*1000).toLocaleDateString())):"";
-  const action=guest.deviceId
-   ?'<button class="danger" type="button" data-remove-device="'+esc(guest.deviceId)+'">Remove</button>'
+  const deviceIds=Array.isArray(guest.deviceIds)?guest.deviceIds.filter(id=>typeof id==="string"):(guest.deviceId?[guest.deviceId]:[]);
+  const deviceCount=Number(guest.deviceCount)||deviceIds.length||1;
+  const deviceNote=deviceCount>1?(" · "+deviceCount+" devices"):"";
+  const action=deviceIds.length
+   ?'<button class="danger" type="button" data-remove-devices="'+esc(JSON.stringify(deviceIds))+'">Remove</button>'
    :'<span class="badge">Profile ID unavailable</span>';
-  return '<div class="item visitor-item"><div class="item-main"><strong><span class="presence-dot '+(isOnline?"online":"offline")+'"></span>'+esc(guest.guest||"Player")+'</strong><small>'+esc(isOnline?(guest.page||"Home"):"Last seen "+ago(guest.secondsAgo))+" · "+esc(network)+joined+'</small></div><span class="visitor-state '+(isOnline?"online":"offline")+'">'+(isOnline?"ONLINE":"OFFLINE")+'</span>'+action+'</div>';
+  return '<div class="item visitor-item"><div class="item-main"><strong><span class="presence-dot '+(isOnline?"online":"offline")+'"></span>'+esc(guest.guest||"Player")+'</strong><small>'+esc(isOnline?(guest.page||"Home"):"Last seen "+ago(guest.secondsAgo))+" · "+esc(network)+joined+esc(deviceNote)+'</small></div><span class="visitor-state '+(isOnline?"online":"offline")+'">'+(isOnline?"ONLINE":"OFFLINE")+'</span>'+action+'</div>';
  }).join("");
 }
 function renderSuggestions(data){
@@ -373,12 +376,20 @@ $("customList").addEventListener("click",async event=>{
 $("builtinSearch").addEventListener("input",renderBuiltins);
 $("customSearch").addEventListener("input",()=>renderGames(currentCustomGames));
 $("sessionList").addEventListener("click",async event=>{
- const button=event.target.closest("[data-remove-device]");
+ const button=event.target.closest("[data-remove-devices], [data-remove-device]");
  if(!button)return;
- if(!confirm("Remove "+(button.closest(".item")?.querySelector("strong")?.textContent||"this player")+" from the player list? They can rejoin later."))return;
+ let deviceIds=[];
+ try{deviceIds=button.dataset.removeDevices?JSON.parse(button.dataset.removeDevices):[button.dataset.removeDevice];}catch(_){}
+ deviceIds=deviceIds.filter(id=>typeof id==="string"&&/^[a-f0-9-]{36}$/i.test(id));
+ if(!deviceIds.length){alert("Could not identify this player's browser profile.");return;}
+ const playerName=button.closest(".item")?.querySelector("strong")?.textContent||"this player";
+ const deviceText=deviceIds.length>1?" and "+deviceIds.length+" browser/device profiles":"";
+ if(!confirm("Remove "+playerName+deviceText+" from the player list? They can rejoin later."))return;
  button.disabled=true;
- try{await api("/api/admin/presence/"+encodeURIComponent(button.dataset.removeDevice),{method:"DELETE"});await refreshVisitors();}
- catch(error){alert(error.message||"Could not remove this player.");button.disabled=false;}
+ try{
+  for(const deviceId of deviceIds)await api("/api/admin/presence/"+encodeURIComponent(deviceId),{method:"DELETE"});
+  await refreshVisitors();
+ }catch(error){alert(error.message||"Could not remove this player.");button.disabled=false;}
 });
 $("suggestionList").addEventListener("click",async event=>{
  const button=event.target.closest("[data-delete-suggestion]");
