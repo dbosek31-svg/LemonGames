@@ -173,6 +173,68 @@ footer{padding:24px 0 8px!important;color:#8da490!important;border-top:1px solid
 .suggestion-copy small{color:#85857d;font-size:10px}
 @media(max-width:560px){.suggestion-item{grid-template-columns:66px minmax(0,1fr)}.suggestion-thumb{width:66px;height:54px}.suggestion-item>.danger{grid-column:2;justify-self:start}.visitor-actions{width:100%;justify-content:space-between}}
 </style>
+
+<style id="lemon-midnight-smooth-admin">
+:root{
+  color-scheme:dark;
+  --bg:#0b1322;--panel:#121e32;--line:#344765;
+  --text:#f7f8fc;--muted:#aab7ce;--lemon:#ffd65a;
+  --green:#8fb5ed;--red:#ffaaa2;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(55,91,148,.2),transparent 36rem),
+    radial-gradient(ellipse at 92% 18%,rgba(255,214,90,.06),transparent 32rem),
+    linear-gradient(145deg,#0a1220,#101d31 58%,#0b1425)!important;
+  color:var(--text)!important;
+}
+header{
+  background:rgba(7,13,25,.95)!important;
+  border-color:#344765!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.22);
+}
+.panel,.stat{
+  background:linear-gradient(145deg,#172944,#111e32)!important;
+  border-color:#344765!important;
+}
+.panel{box-shadow:0 16px 38px rgba(0,0,0,.25)!important}
+.stat{box-shadow:0 10px 24px rgba(0,0,0,.2)!important}
+h1,h2,.brand{color:#fff4d5!important}
+.stat strong{color:#ffd65a!important}
+a{color:#ffdf7a!important}
+input,select,textarea{
+  background:#0b172b!important;color:#f7f8fc!important;border-color:#405678!important;
+}
+button{background:linear-gradient(135deg,#ffe99c,#ffd45a)!important;color:#172033!important}
+button.secondary,.badge{
+  background:#192a43!important;color:#eef3fb!important;border-color:#405678!important;
+}
+button.danger{background:#3a2027!important;color:#ffd0ca!important;border-color:#79434a!important}
+.item:hover{background:#ffffff08!important}
+.presence-dot.online{background:#8fb5ed!important;box-shadow:0 0 10px #8fb5ed66!important}
+.visitor-state.online{color:#b8d5ff!important;border-color:#45658f!important;background:#182b49!important}
+.visitor-state.offline{color:#e3a19a!important}
+.good{color:#a9caff!important}
+.empty{
+  background:#101d31!important;color:#bdc9dc!important;border-color:#405678!important;
+}
+.warning{
+  border-color:#806b37!important;background:#2b2618!important;color:#f1dfa0!important;
+}
+#builtinList::-webkit-scrollbar-thumb,#customList::-webkit-scrollbar-thumb,
+#sessionList::-webkit-scrollbar-thumb,#banList::-webkit-scrollbar-thumb{
+  background:#536b8e!important;
+}
+.item,button,input,select,textarea,a{
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,
+    box-shadow .2s ease,filter .2s ease!important;
+}
+button:hover:not(:disabled){filter:brightness(1.06)}
+@media(prefers-reduced-motion:reduce){
+  *,button,input,select,textarea,a{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="brand">🍋 Lemon <b>Games</b> Admin</div><a href="./index.html">← Back to games</a></header>

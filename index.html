@@ -1486,6 +1486,135 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
 .hide-game-descriptions .game-card p{display:none!important}
 
 </style>
+
+<style id="lemon-midnight-smooth-theme">
+:root{
+  color-scheme:dark;
+  --bg:#0b1322!important;
+  --panel:#121e32!important;
+  --panel2:#1b2b45!important;
+  --line:#344765!important;
+  --text:#f7f8fc!important;
+  --muted:#aab7ce!important;
+  --lemon:#ffd65a!important;
+  --lemon2:#ffebaa!important;
+  --mint:#a9c7ef!important;
+  --blue:#8fb5ed!important;
+  --pine:#101a2e!important;
+  --cranberry:#d77b86!important;
+  --shadow:0 22px 58px rgba(0,0,0,.34)!important;
+}
+body{
+  color:var(--text)!important;
+  background:
+    radial-gradient(ellipse at 13% 0%,rgba(55,91,148,.19),transparent 34rem),
+    radial-gradient(ellipse at 90% 34%,rgba(255,214,90,.055),transparent 31rem),
+    linear-gradient(145deg,#0a1220 0%,#101d31 58%,#0b1425 100%)!important;
+  background-attachment:fixed!important;
+}
+.topbar{
+  background:rgba(7,13,25,.95)!important;
+  border-color:#2a3b57!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.28)!important;
+}
+.nav-tab,.nav-icon,.searchbox,.theme-panel,.settings-card,.settings-section,
+.player-panel,.player-head,.player-foot,.welcome-card,.info-panel,.recent-item{
+  border-color:#344765!important;
+}
+.nav-tab.active,.nav-tab[aria-current="page"]{
+  background:linear-gradient(135deg,#263957,#1a2a43)!important;
+  color:#ffe28a!important;
+  border-color:#866f39!important;
+}
+.searchbox,.theme-panel,.settings-card,.settings-section,.player-panel,.welcome-card{
+  background:linear-gradient(145deg,rgba(20,34,56,.98),rgba(13,24,42,.98))!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.24)!important;
+}
+.brand-mark{
+  background:linear-gradient(145deg,#263957,#14243d)!important;
+  border-color:#526687!important;
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 76% 36%,rgba(255,214,90,.10),transparent 34%),
+    linear-gradient(115deg,#192b45 0%,#15243b 66%,#1a2d49 100%)!important;
+  border-color:#354b6c!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.24)!important;
+}
+.section-head h2,.settings-section h3,.settings-card h2{color:#fff4d5!important}
+.game-card,.quick-cat,.category-card,.more-card{
+  background:linear-gradient(180deg,#1a2b45,#111e32)!important;
+  border-color:#344765!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.24)!important;
+}
+.game-card:hover,.quick-cat:hover,.category-card:hover,.more-card:hover{
+  border-color:#b99a48!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.32)!important;
+}
+.quick-cat .cat-icon,.pill,.hero-game-tag,.hero-stats .stat{
+  background-color:#263957!important;
+  border-color:#536987!important;
+}
+.btn-primary,.play-btn,.settings-primary,.welcome-card button{
+  background:linear-gradient(135deg,#ffe99c,#ffd45a)!important;
+  color:#172033!important;
+  border-color:#ffe9a2!important;
+}
+.btn-secondary,.settings-secondary,.player-action,.player-back,.filter,.theme-swatch,.wallpaper-choice{
+  background:#192a43!important;
+  color:#eef3fb!important;
+  border-color:#3a506f!important;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #ffdc72!important;
+  outline-offset:3px!important;
+}
+input,select,textarea{
+  background:#0b172b!important;
+  color:#f7f8fc!important;
+  border-color:#405678!important;
+}
+.empty,.toast,.loading{
+  background:rgba(16,29,49,.94)!important;
+  border-color:#344765!important;
+  color:#bdc9dc!important;
+}
+.footer{border-color:#344765!important;color:#9eacc2!important}
+.wallpaper-classic{background:radial-gradient(ellipse at 70% 20%,#3b5c8c,#0c1728 72%)!important}
+.wallpaper-aurora{background:radial-gradient(ellipse at 25% 20%,#315fa8 0,transparent 42%),radial-gradient(ellipse at 75% 40%,#5649a9 0,transparent 45%),#09111e!important}
+.wallpaper-ocean{background:radial-gradient(ellipse at 50% 100%,#276bc6 0,transparent 58%),linear-gradient(135deg,#07182c,#102e52)!important}
+.wallpaper-forest{background:radial-gradient(ellipse at 24% 18%,#4775bd 0,transparent 44%),linear-gradient(145deg,#09172b,#1b3558 65%,#0b1424)!important}
+.wallpaper-choice.selected,.theme-swatch.selected{
+  border-color:#ffd65a!important;
+  box-shadow:0 0 0 2px rgba(255,214,90,.18)!important;
+}
+/* Gentle transitions stay limited to website UI; reduced-motion preference is respected. */
+body.lemon-safe-mode button,body.lemon-safe-mode a,body.lemon-safe-mode input,
+body.lemon-safe-mode select,body.lemon-safe-mode textarea,
+body.lemon-safe-mode .nav-tab,body.lemon-safe-mode .searchbox,
+body.lemon-safe-mode .theme-panel,body.lemon-safe-mode .settings-card,
+body.lemon-safe-mode .settings-section,body.lemon-safe-mode .game-card,
+body.lemon-safe-mode .quick-cat,body.lemon-safe-mode .category-card,
+body.lemon-safe-mode .recent-item,body.lemon-safe-mode .player-panel{
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,
+    box-shadow .2s ease,filter .2s ease!important;
+}
+body.lemon-safe-mode .game-card:hover,body.lemon-safe-mode .quick-cat:hover,
+body.lemon-safe-mode .category-card:hover{
+  border-color:#b99a48!important;
+}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  body.lemon-safe-mode button,body.lemon-safe-mode a,
+  body.lemon-safe-mode input,body.lemon-safe-mode select,
+  body.lemon-safe-mode textarea,body.lemon-safe-mode .nav-tab,
+  body.lemon-safe-mode .game-card,body.lemon-safe-mode .quick-cat{
+    transition:none!important;
+  }
+}
+</style>
+
 </head>
 <body class="lemon-safe-mode">
 <div class="welcome-gate" id="welcomeGate" hidden><form class="welcome-card" id="welcomeForm"><div class="welcome-lemon" aria-hidden="true">LG</div><span class="eyebrow">PLAYER PROFILE</span><h2>Welcome to Lemon Games</h2><p class="welcome-copy" id="welcomeMessage">Enter the name you want shown on Lemon Games.</p><label for="displayName">Your name</label><input id="displayName" name="displayName" maxlength="32" minlength="2" required autocomplete="nickname" placeholder="Enter your name"><button class="settings-primary" type="submit">Join Lemon Games</button><small>Your name is visible to the site admin in the visitor list. Do not use private details.</small></form></div>
@@ -1526,7 +1655,7 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
 
     
 
-    <div class="section-head"><div><h2>Full game collection</h2><p>Every available LemonGames title is shown below. Search or use categories to narrow it down.</p></div><span class="result-count" id="homeGameCount">26 games</span></div>
+    <div class="section-head"><div><h2>Full game collection</h2></div></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
 
   </section>
@@ -1555,7 +1684,7 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
       <button type="button" class="theme-swatch" data-theme="ocean" aria-pressed="false"><i style="--swatch:#55d9de"></i><span>Ocean</span></button>
       <button type="button" class="theme-swatch" data-theme="violet" aria-pressed="false"><i style="--swatch:#bb9aff"></i><span>Plum</span></button>
       <button type="button" class="theme-swatch" data-theme="rose" aria-pressed="false"><i style="--swatch:#ff829b"></i><span>Rose</span></button>
-      <button type="button" class="theme-swatch" data-theme="emerald" aria-pressed="false"><i style="--swatch:#70d88b"></i><span>Forest</span></button>
+      <button type="button" class="theme-swatch" data-theme="emerald" aria-pressed="false"><i style="--swatch:#86aaff"></i><span>Slate</span></button>
       <button type="button" class="theme-swatch" data-theme="sunset" aria-pressed="false"><i style="--swatch:#ffad62"></i><span>Ember</span></button>
       <button type="button" class="theme-swatch" data-theme="ice" aria-pressed="false"><i style="--swatch:#a2d8ff"></i><span>Glacier</span></button>
       <button type="button" class="theme-swatch" data-theme="graphite" aria-pressed="false"><i style="--swatch:#d7dee8"></i><span>Graphite</span></button>
@@ -1790,11 +1919,11 @@ let games = [
 const $=id=>document.getElementById(id);
 const API_BASE="https://lemon-games-api.danielbosek31.workers.dev";
 const THEME_PRESETS={
- lemon:{bg:"#15170d",panel:"#202416",panel2:"#2a321b",line:"#4b5730",lemon:"#f7dc5b",lemon2:"#fff0a8",mint:"#b5d88a",blue:"#9ccebd"},
- ocean:{bg:"#08212b",panel:"#0d3440",panel2:"#14505b",line:"#297685",lemon:"#55d9de",lemon2:"#a8ffff",mint:"#74e3ca",blue:"#83c7ff"},
+ lemon:{bg:"#0b1322",panel:"#121e32",panel2:"#1b2b45",line:"#344765",lemon:"#ffd65a",lemon2:"#ffebaa",mint:"#a9c7ef",blue:"#8fb5ed"},
+ ocean:{bg:"#0a1c34",panel:"#112c4a",panel2:"#1a3d63",line:"#315d87",lemon:"#75c9ff",lemon2:"#c7eaff",mint:"#a3d8f6",blue:"#83baff"},
  violet:{bg:"#1b1428",panel:"#2b1e3c",panel2:"#3b2a50",line:"#634675",lemon:"#bb9aff",lemon2:"#e0ceff",mint:"#d1b5ff",blue:"#a8b9ff"},
  rose:{bg:"#28151d",panel:"#3a202b",panel2:"#4a2937",line:"#754354",lemon:"#ff829b",lemon2:"#ffc0ce",mint:"#f4a9c7",blue:"#e5b6ef"},
- emerald:{bg:"#0c2119",panel:"#173426",panel2:"#204635",line:"#3f7052",lemon:"#70d88b",lemon2:"#b7f2c4",mint:"#a9e7b6",blue:"#8fd7d6"},
+ emerald:{bg:"#0b1528",panel:"#142541",panel2:"#1d3457",line:"#36557e",lemon:"#86aaff",lemon2:"#d0ddff",mint:"#abc8f4",blue:"#8db9f5"},
  sunset:{bg:"#27190f",panel:"#3c2719",panel2:"#523520",line:"#805434",lemon:"#ffad62",lemon2:"#ffddb0",mint:"#f5c879",blue:"#b3c9ed"},
  ice:{bg:"#132433",panel:"#1c3548",panel2:"#27475e",line:"#426e88",lemon:"#a2d8ff",lemon2:"#d5f0ff",mint:"#a7f0e8",blue:"#b4c5ff"},
  graphite:{bg:"#111318",panel:"#1b2029",panel2:"#252c38",line:"#414b5d",lemon:"#d7dee8",lemon2:"#ffffff",mint:"#b6c5d8",blue:"#8aa7c2"},
@@ -1802,18 +1931,18 @@ const THEME_PRESETS={
  cobalt:{bg:"#0c1830",panel:"#142648",panel2:"#1c345d",line:"#35558a",lemon:"#74a8ff",lemon2:"#c2dcff",mint:"#8bd9db",blue:"#a7c5ff"},
  coral:{bg:"#281816",panel:"#3a2422",panel2:"#50302b",line:"#764b43",lemon:"#ff977d",lemon2:"#ffd0bd",mint:"#f4be9e",blue:"#e6b0c6"},
  ruby:{bg:"#260f1b",panel:"#3b1929",panel2:"#512438",line:"#80415d",lemon:"#ff6b8a",lemon2:"#ffc2d0",mint:"#f2adba",blue:"#b9a7f4"},
- christmas:{bg:"#101c13",panel:"#18291c",panel2:"#243b29",line:"#456b4a",lemon:"#f3d36b",lemon2:"#ffedab",mint:"#9fddb0",blue:"#e27b83"}
+ christmas:{bg:"#10182a",panel:"#1a2942",panel2:"#243754",line:"#445d82",lemon:"#f3d36b",lemon2:"#ffedab",mint:"#afc7ee",blue:"#e27b83"}
 };
 const WALLPAPER_BACKGROUNDS={
  classic:"radial-gradient(ellipse at 14% 0%,#f7dc5b20,transparent 32rem),radial-gradient(ellipse at 90% 30%,#4787b230,transparent 36rem),linear-gradient(145deg,#0a111a,#101d2b 58%,#0c1520)",
- aurora:"radial-gradient(ellipse at 18% 0%,#1b8e7850,transparent 34rem),radial-gradient(ellipse at 82% 18%,#6550ad42,transparent 34rem),linear-gradient(145deg,#08131d,#0b1324 60%,#101425)",
+ aurora:"radial-gradient(ellipse at 18% 0%,#4168bb55,transparent 34rem),radial-gradient(ellipse at 82% 18%,#6550ad42,transparent 34rem),linear-gradient(145deg,#08131d,#0b1324 60%,#101425)",
  snowfield:"radial-gradient(ellipse at 52% -15%,#d5edf655,transparent 35rem),linear-gradient(160deg,#15293a 0%,#243e56 54%,#101b2b 100%)",
- ocean:"radial-gradient(ellipse at 15% 5%,#087f9b55,transparent 32rem),radial-gradient(ellipse at 88% 60%,#168ba455,transparent 34rem),linear-gradient(145deg,#06232d,#0b3d50 65%,#071c29)",
+ ocean:"radial-gradient(ellipse at 15% 5%,#276bc655,transparent 32rem),radial-gradient(ellipse at 88% 60%,#347fc255,transparent 34rem),linear-gradient(145deg,#07172f,#123b68 65%,#07172b)",
  sunset:"radial-gradient(ellipse at 20% 0%,#f0844a50,transparent 32rem),radial-gradient(ellipse at 90% 40%,#a33c6650,transparent 32rem),linear-gradient(145deg,#21152b,#291729 60%,#10131c)",
  midnight:"radial-gradient(circle at 14% 22%,#b0c5ff 0 1px,transparent 2px),radial-gradient(circle at 74% 64%,#8da2df 0 1px,transparent 2px),radial-gradient(ellipse at 50% 0%,#22294b,transparent 45rem),#070914",
-christmas:"radial-gradient(circle at 10% 16%,#ffffff75 0 1px,transparent 2px),radial-gradient(circle at 35% 34%,#ffffff55 0 1px,transparent 2px),radial-gradient(circle at 67% 22%,#ffffff65 0 1px,transparent 2px),radial-gradient(circle at 88% 65%,#ffffff55 0 1px,transparent 2px),radial-gradient(ellipse at 15% 0%,#1a704545,transparent 30rem),radial-gradient(ellipse at 88% 30%,#9c273b38,transparent 28rem),linear-gradient(145deg,#071a11 0%,#102b1c 52%,#24151a 100%)",
+christmas:"radial-gradient(circle at 10% 16%,#ffffff75 0 1px,transparent 2px),radial-gradient(circle at 35% 34%,#ffffff55 0 1px,transparent 2px),radial-gradient(circle at 67% 22%,#ffffff65 0 1px,transparent 2px),radial-gradient(circle at 88% 65%,#ffffff55 0 1px,transparent 2px),radial-gradient(ellipse at 15% 0%,#345b9a45,transparent 30rem),radial-gradient(ellipse at 88% 30%,#9c273b38,transparent 28rem),linear-gradient(145deg,#09172b 0%,#142641 52%,#24151a 100%)",
   desert:"radial-gradient(ellipse at 20% 0%,#db9a5b55,transparent 34rem),linear-gradient(155deg,#35241f 0%,#6b4432 58%,#171717 100%)",
-  forest:"radial-gradient(ellipse at 24% 12%,#4c9a7050,transparent 34rem),radial-gradient(ellipse at 85% 70%,#a1a75b20,transparent 30rem),linear-gradient(145deg,#081b15,#153b29 62%,#09120e)",
+  forest:"radial-gradient(ellipse at 24% 12%,#4775bd55,transparent 34rem),radial-gradient(ellipse at 85% 70%,#a1a75b12,transparent 30rem),linear-gradient(145deg,#09172b,#1b3558 62%,#091326)",
   grid:"linear-gradient(#72849a22 1px,transparent 1px),linear-gradient(90deg,#72849a22 1px,transparent 1px),linear-gradient(145deg,#101827,#182c40)",
   nightdrive:"radial-gradient(ellipse at 75% 0%,#bb6c6a50,transparent 32rem),linear-gradient(145deg,#16152f,#392443 52%,#17131b)"
 };
@@ -2053,7 +2182,7 @@ function card(g){
 function renderGrid(target,list,empty,countEl){
  $(target).innerHTML=list.map(card).join("");
  if(empty)$(empty).style.display=list.length?"none":"block";
- if(countEl)$(countEl).textContent=list.length+" games";
+ if(countEl){const countNode=$(countEl);if(countNode)countNode.textContent=list.length+" games";}
 }
 function renderHome(){
  renderGrid("homeFeatured",games,"homeEmpty","homeGameCount");
