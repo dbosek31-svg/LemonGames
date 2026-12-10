@@ -117,6 +117,9 @@ main{max-width:1440px;margin:auto;padding:28px 28px 66px}
 .recent-item{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#151f2c;color:var(--text);text-align:left}
 .recent-item:hover{border-color:var(--lemon)}
 .recent-item span:first-child{font-size:20px}.recent-item strong{font-size:11px}
+.recent-thumb{display:block;flex:none;width:56px;height:36px;overflow:hidden;border-radius:8px;background:#101820}
+.recent-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.recent-thumb-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:9px;font-weight:900;color:#dce8c5;background:#18270d}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:45px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
 .footer strong{color:var(--text)}
 .player{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:14px;background:#050a10f5}
@@ -1699,7 +1702,7 @@ let games = [
     "category": "Sports",
     "emoji": "🏈",
     "description": "Build a football team, manage the roster, and lead your team to wins.",
-    "image": "./games/assets/covers/retro-bowl.svg",
+    "image": "https://images.igdb.com/igdb/image/upload/t_1080p_2x/sc8vil.webp",
     "url": "./games/retro-bowl/",
     "embedded": true,
     "hosted": false
@@ -1721,7 +1724,7 @@ let games = [
     "category": "Action",
     "emoji": "🔷",
     "description": "Jump and fly through rhythm-based obstacle courses.",
-    "image": "https://cdn.mos.cms.futurecdn.net/JiMb2xKg5T7jUJJam4HLGF-970-80.jpg",
+    "image": "https://shared.steamstatic.com/store_item_assets/steam/apps/322170/library_600x900_2x.jpg?t=1703005777",
     "url": "./games/nexus/geometry-dash.html",
     "embedded": true,
     "hosted": false
@@ -1743,7 +1746,7 @@ let games = [
     "category": "Action",
     "emoji": "🥊",
     "description": "Battle physics-driven stickman fighters across chaotic arenas.",
-    "image": "https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/thumbnail.png",
+    "image": "https://sprunkigames.io/data/image/game/banner/ragdoll-hit.png",
     "url": "./games/nexus/ragdoll-hit.html",
     "embedded": true,
     "hosted": false
@@ -1754,7 +1757,7 @@ let games = [
     "category": "Sandbox",
     "emoji": "🧱",
     "description": "Play classic blocky sandbox crafting and survival right in your browser.",
-    "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
+    "image": "https://eaglercraftgame.org/data/image/game/eaglercraft-x.jpg",
     "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
     "embedded": true,
     "hosted": true
@@ -1765,7 +1768,7 @@ let games = [
     "category": "Sandbox",
     "emoji": "🍉",
     "description": "Experiment with physics, tools, and ragdoll contraptions.",
-    "image": "https://i.pinimg.com/736x/bd/e7/f5/bde7f58165f0359b49ba628f16727db5.jpg",
+    "image": "https://ozogames.com/uploads/2025/09/Melon-playground-unblocked-image.webp",
     "url": "./games/nexus/melon-playground.html",
     "embedded": true,
     "hosted": false
@@ -1776,7 +1779,7 @@ let games = [
     "category": "Horror",
     "emoji": "👵",
     "description": "Search the house for keys and escape quietly before Granny hears you.",
-    "image": "https://github.com/WanoCapy/ChickenKingsVault/blob/main/gameimages/granny.png?raw=true",
+    "image": "https://newsboilerstorage.blob.core.windows.net/news/2242415_1_lg.jpg",
     "url": "./games/nexus/granny.html",
     "embedded": true,
     "hosted": false
@@ -1787,7 +1790,7 @@ let games = [
     "category": "Horror",
     "emoji": "📏",
     "description": "Collect seven notebooks and escape the schoolhouse without getting caught.",
-    "image": "https://raw.githubusercontent.com/2048unblocked/2048unblocked.github.io/main/games/baldis-basics/thumb_2.jpg",
+    "image": "https://ozgames.io/data/image/game/Baldis-Basics-2.JPG",
     "url": "./games/nexus/baldis-basics.html",
     "embedded": true,
     "hosted": false
@@ -1798,7 +1801,7 @@ let games = [
     "category": "Action",
     "emoji": "⌨️",
     "description": "Mash the spacebar, buy upgrades, and rack up massive scores.",
-    "image": "https://tse2.mm.bing.net/th/id/OIP.BaaQE0h22Ri8w4h2MAOZwgHaHa?pid=Api&h=220&P=0",
+    "image": "https://www.hoodamath.com/large/1024/spacebarclicker_1024.png",
     "url": "./games/nexus/spacebar-clicker.html",
     "embedded": true,
     "hosted": true
@@ -1809,7 +1812,7 @@ let games = [
     "category": "Strategy",
     "emoji": "🌻",
     "description": "Plant defenders across your lawn to stop waves of quirky zombies.",
-    "image": "https://vignette.wikia.nocookie.net/logopedia/images/0/01/Pvz_logo_stacked_rgb.png/revision/latest?cb=20120408101754",
+    "image": "https://media.hitekno.com/thumbs/2021/08/26/69110-plants-vs-zombies/730x480-img-69110-plants-vs-zombies.jpg",
     "url": "./games/nexus/pvz.html",
     "embedded": true,
     "hosted": false,
@@ -2059,10 +2062,18 @@ function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/
 const LOCAL_GAME_COVERS={
  "snow-rider-3d":"./games/assets/covers/snow-rider.svg",
  "drive-mad":"./games/assets/covers/drive-mad.svg",
+ "temple-run-2":"./games/assets/covers/temple-run.svg",
  "retro-bowl":"./games/assets/covers/retro-bowl.svg",
- "eaglecraft":"./games/assets/covers/eaglecraft.svg",
  "crazy-cattle":"./games/assets/covers/crazy-cattle.svg",
+ "geometry-dash":"./games/assets/covers/geometry-dash.svg",
  "basketball-stars":"./games/assets/covers/basketball-stars.png",
+ "ragdoll-hit":"./games/assets/covers/ragdoll-hit.svg",
+ "eaglecraft":"./games/assets/covers/eaglecraft.svg",
+ "melon-playground":"./games/assets/covers/melon-playground.svg",
+ "granny":"./games/assets/covers/granny.svg",
+ "baldis-basics-classic":"./games/assets/covers/baldis-basics.svg",
+ "spacebar-clicker":"./games/assets/covers/spacebar-clicker.svg",
+ "pvz":"./games/assets/covers/plants-vs-zombies.svg"
 };
 function card(g){
  const id=escapeHtml(g.id),name=escapeHtml(g.name),image=escapeHtml(g.image||LOCAL_GAME_COVERS[g.id]),fallback=escapeHtml(LOCAL_GAME_COVERS[g.id]||""),category=escapeHtml(g.category),description=escapeHtml(g.description);
@@ -2090,7 +2101,7 @@ function renderGames(){
 }
 function renderRecent(){
  const list=recent.map(id=>games.find(g=>g.id===id)).filter(Boolean);
- $("recentList").innerHTML=list.map(g=>'<button class="recent-item" data-play="'+escapeHtml(g.id)+'"><span class="recent-thumb"><img src="'+escapeHtml(g.image)+'" alt=""></span><strong>'+escapeHtml(g.name)+'</strong></button>').join("");
+ $("recentList").innerHTML=list.map(g=>'<button class="recent-item" data-play="'+escapeHtml(g.id)+'"><span class="recent-thumb"><img loading="lazy" src="'+escapeHtml(g.image||LOCAL_GAME_COVERS[g.id]||"")+'" data-fallback="'+escapeHtml(LOCAL_GAME_COVERS[g.id]||"")+'" alt=""></span><strong>'+escapeHtml(g.name)+'</strong></button>').join("");
  $("recentEmpty").style.display=list.length?"none":"block";
 }
 document.addEventListener("error",e=>{
@@ -2112,6 +2123,11 @@ document.addEventListener("error",e=>{
  }
  const recentThumb=img.closest(".recent-thumb");
  if(recentThumb){
+  if(img.dataset.fallback&&!img.dataset.fallbackUsed){
+   img.dataset.fallbackUsed="1";
+   img.src=img.dataset.fallback;
+   return;
+  }
   img.remove();
   const fallback=document.createElement("span");
   fallback.className="recent-thumb-fallback";
