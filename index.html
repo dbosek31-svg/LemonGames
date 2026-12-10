@@ -1665,12 +1665,23 @@ let games = [
     "category": "Runner",
     "emoji": "❄️",
     "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
-    "image": "./games/assets/covers/snow-rider.svg",
-    "url": "https://snowrider.com/game-classic/",
-    "embedded": false,
-    "hosted": false,
-    "externalLaunch": true
+    "image": "https://cdn.jsdelivr.net/gh/era6yera6y/00@main/snow-rider-3d.png",
+    "url": "./games/snow-rider-3d/",
+    "embedded": true,
+    "hosted": false
   },
+  {
+    "id": "drive-mad",
+    "name": "Drive Mad",
+    "category": "Racing",
+    "emoji": "🚙",
+    "description": "Drive across obstacle-filled tracks and keep your vehicle balanced.",
+    "image": "https://abinbins.github.io/thumb/drive-mad.png",
+    "url": "./games/drive-mad/",
+    "embedded": true,
+    "hosted": false
+  },
+
   {
     "id": "temple-run-2",
     "name": "Temple Run 2",
@@ -2291,6 +2302,7 @@ function setPageNoHash(name){
 function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const LOCAL_GAME_COVERS={
  "snow-rider-3d":"./games/assets/covers/snow-rider.svg",
+ "drive-mad":"./games/assets/covers/drive-mad.svg",
  "retro-bowl":"./games/assets/covers/retro-bowl.svg",
  "eaglecraft":"./games/assets/covers/eaglecraft.svg",
  "crazy-cattle":"./games/assets/covers/crazy-cattle.svg",
