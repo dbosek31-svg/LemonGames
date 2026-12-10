@@ -2295,6 +2295,8 @@ function orderGamesTiered(items){
  if(basketball)ordered.splice(Math.min(8,ordered.length),0,basketball);
  return ordered;
 }
+const REMOVED_GAME_IDS=new Set(["ragdoll-archers","libre-jigsaw","game-of-the-goose","cookie-clicker","bubble-train","hextris","hexgl","netris","html5-snake","doge-miner","klondike-solitaire","wok","briscola","the-lost-path","reversed","same-game-gravity","html5-breakout","5ud0ku"]);
+const REMOVED_GAME_NAMES=new Set(["ragdoll archers","libre jigsaw","game of the goose","cookie clicker","bubble train","hextris","hexgl","netris","html5 snake","doge miner","klondike solitaire","wok","briscola","the lost path","reversed","same game gravity","html5 breakout","5ud0ku","sudoku"]);
 async function loadPublishedGames(){
  try{
   const response=await fetch(API_BASE+"/api/games",{cache:"no-store"});
@@ -2302,7 +2304,7 @@ async function loadPublishedGames(){
   const result=await response.json();
   const apiOrigin=new URL(API_BASE).origin;
   (Array.isArray(result.games)?result.games:[]).forEach(item=>{
-   if(!item||typeof item.id!=="string"||games.some(existing=>existing.id===item.id))return;
+   if(!item||typeof item.id!=="string"||REMOVED_GAME_IDS.has(item.id)||REMOVED_GAME_NAMES.has(String(item.name||"").trim().toLowerCase())||games.some(existing=>existing.id===item.id))return;
    let gameUrl,imageUrl;
    try{gameUrl=new URL(item.url);imageUrl=new URL(item.image);}catch(_){return;}
    if(gameUrl.origin!==apiOrigin||!gameUrl.pathname.startsWith("/play/")||imageUrl.origin!==apiOrigin||!imageUrl.pathname.startsWith("/api/thumb/"))return;
