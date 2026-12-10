@@ -296,14 +296,7 @@ body{background:radial-gradient(ellipse at 82% -15%,color-mix(in srgb,var(--lemo
 .blosl-app-icon{display:grid!important;place-items:center!important;background:transparent!important;border:1px solid var(--line)!important;color:var(--muted)!important;box-shadow:none!important}
 .blosl-app-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<style id="blosl-app-tile">
-.blosl-app-tile{display:flex;align-items:center;gap:14px;max-width:580px;padding:15px 17px;border:1px solid #ffe2344d;border-radius:18px;background:linear-gradient(120deg,#ffe23414,#13231d 70%);color:var(--text);transition:transform .16s,border-color .16s,box-shadow .16s}
-.blosl-app-tile:hover{transform:translateY(-2px);border-color:var(--lemon);box-shadow:0 12px 28px #0004}
-.blosl-app-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:transparent;color:#f8faff}.blosl-app-icon svg{display:block;width:46px;height:46px;overflow:visible;filter:drop-shadow(0 0 8px #dbe7ff25)}
-.blosl-app-copy{display:grid;gap:4px;min-width:0}.blosl-app-copy strong{font-size:13px}.blosl-app-copy small{font-size:10px;color:var(--muted);line-height:1.5}
-.blosl-app-action{margin-left:auto;white-space:nowrap;color:var(--lemon);font-size:10px;font-weight:950}
-@media(max-width:520px){.blosl-app-tile{align-items:flex-start}.blosl-app-action{font-size:9px}.blosl-app-copy small{max-width:210px}}
-</style>
+
 
 <style id="lemon-rounded-refresh">
 :root{
@@ -1506,8 +1499,7 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
       <button class="nav-tab active" data-page="home" type="button" title="Home" aria-label="Home">Home</button>
       <button class="nav-tab" data-page="games" type="button" title="Catalog" aria-label="Catalog">Catalog</button>
       <button class="nav-tab" data-page="recent" type="button" title="Recent" aria-label="Recent">Recent</button>
-      <a class="nav-tab blosl-link" href="https://www.google.com/ai" target="_blank" rel="noopener noreferrer" title="Open Google AI Mode" aria-label="Google AI Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5M6 6l3.2 3.2M14.8 14.8L18 18M18 6l-3.2 3.2M9.2 14.8L6 18"/></svg><span>AI</span></a>
-      <a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16"/><circle cx="8" cy="7.5" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="10" cy="16.5" r="1.2"/></svg><span>Admin</span></a>
+<a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16"/><circle cx="8" cy="7.5" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="10" cy="16.5" r="1.2"/></svg><span>Admin</span></a>
     </div>
     <div class="nav-right">
       <label class="searchbox" aria-label="Search games"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games…" autocomplete="off"></label>
@@ -1529,14 +1521,7 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
 
 
 
-    <section class="app-section" aria-labelledby="appsTitle">
-      <div class="section-head"><div><h2 id="appsTitle">Apps &amp; tools</h2><p>Useful tools alongside your games.</p></div></div>
-      <a class="blosl-app-tile" href="https://www.google.com/ai" target="_blank" rel="noopener noreferrer" aria-label="Open Google AI Mode">
-        <span class="blosl-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5M6 6l3.2 3.2M14.8 14.8L18 18M18 6l-3.2 3.2M9.2 14.8L6 18"/></svg></span>
-        <span class="blosl-app-copy"><strong>Google AI Mode</strong><small>Ask questions, explore topics, upload images and files, and continue conversations.</small></span>
-        <span class="blosl-app-action">Open AI ↗</span>
-      </a>
-    </section>
+    
 
     <div class="section-head"><div><h2>Full game collection</h2><p>Every available LemonGames title is shown below. Search or use categories to narrow it down.</p></div><span class="result-count" id="homeGameCount">26 games</span></div>
     <div class="grid" id="homeFeatured"></div><div class="empty" id="homeEmpty" style="display:block">No games are in your collection yet.</div>
@@ -1641,7 +1626,7 @@ body{background:radial-gradient(ellipse at 14% 0%,rgba(247,220,91,.10),transpare
   </div>
 </section>
 
-<footer class="footer"><span><strong>🍋 Lemon Games</strong> · Free games. No installs. Just play.</span><span>Made for the fun of playing · <a class="text-link" href="./admin.html">Admin</a> · <a class="text-link" href="https://www.google.com/ai" target="_blank" rel="noopener noreferrer">Google AI Mode</a></span></footer>
+<footer class="footer"><span><strong>🍋 Lemon Games</strong> · Free games. No installs. Just play.</span><span>Made for the fun of playing · <a class="text-link" href="./admin.html">Admin</a></span></footer>
 </main>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -2079,7 +2064,7 @@ const THEME_PRESETS={
  lavender:{bg:"#1a1730",panel:"#292442",panel2:"#383056",line:"#5c4e87",lemon:"#c6b6ff",lemon2:"#e9e0ff",mint:"#c1e0dc",blue:"#a5baff"},
  cobalt:{bg:"#0c1830",panel:"#142648",panel2:"#1c345d",line:"#35558a",lemon:"#74a8ff",lemon2:"#c2dcff",mint:"#8bd9db",blue:"#a7c5ff"},
  coral:{bg:"#281816",panel:"#3a2422",panel2:"#50302b",line:"#764b43",lemon:"#ff977d",lemon2:"#ffd0bd",mint:"#f4be9e",blue:"#e6b0c6"},
- ruby:{bg:"#260f1b",panel:"#3b1929",panel2:"#512438",line:"#80415d",lemon:"#ff6b8a",lemon2:"#ffc2d0",mint:"#f2adba",blue:"#b9a7f4"}
+ ruby:{bg:"#260f1b",panel:"#3b1929",panel2:"#512438",line:"#80415d",lemon:"#ff6b8a",lemon2:"#ffc2d0",mint:"#f2adba",blue:"#b9a7f4"},
  christmas:{bg:"#101c13",panel:"#18291c",panel2:"#243b29",line:"#456b4a",lemon:"#f3d36b",lemon2:"#ffedab",mint:"#9fddb0",blue:"#e27b83"}
 };
 const WALLPAPER_BACKGROUNDS={
