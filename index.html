@@ -1632,6 +1632,7 @@ html{scroll-behavior:smooth}
     <div class="navlinks">
       <button class="nav-tab active" data-page="home" type="button" title="Home" aria-label="Home">Home</button>
       <button class="nav-tab" data-page="games" type="button" title="Catalog" aria-label="Catalog">Catalog</button>
+      <button class="nav-tab" data-page="suggest" type="button" title="Suggest a game" aria-label="Suggest a game">Suggest</button>
       <button class="nav-tab" data-page="recent" type="button" title="Recent" aria-label="Recent">Recent</button>
 <a class="nav-tab admin-link" href="./admin.html" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16"/><circle cx="8" cy="7.5" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="10" cy="16.5" r="1.2"/></svg><span>Admin</span></a>
     </div>
@@ -1667,6 +1668,26 @@ html{scroll-behavior:smooth}
     
     <div class="grid" id="gameGrid"></div>
     <div class="empty" id="gameEmpty">No games match that search. Try another title.</div>
+  </section>
+
+  <section class="page settings-page" id="page-suggest">
+    <div class="section-head"><div><h2>Suggest a game</h2><p>Share a game idea for Lemon Games.</p></div></div>
+    <div class="settings-layout">
+    <section class="settings-card settings-suggestion">
+      <div class="settings-card-head"><h3>Suggest a game</h3><p>Have a game idea for Lemon Games? Send its name, a description, and a thumbnail image link.</p></div>
+      <form id="gameSuggestionForm" class="settings-form">
+        <label for="suggestionGameName">Game name</label>
+        <input id="suggestionGameName" maxlength="60" required placeholder="Game title">
+        <label for="suggestionDescription">Description</label>
+        <textarea id="suggestionDescription" maxlength="500" minlength="8" required rows="4" placeholder="What is the game about? How should it play?"></textarea>
+        <label for="suggestionThumbnail">Thumbnail URL</label>
+        <input id="suggestionThumbnail" type="url" maxlength="2048" required placeholder="https://example.com/game-thumbnail.png">
+        <button class="settings-primary" type="submit">Send suggestion</button>
+        <p class="settings-status" id="suggestionStatus" role="status"></p>
+        <small class="settings-help">Use a direct HTTPS image link. Please do not submit private information.</small>
+      </form>
+    </section>
+    </div>
   </section>
 
   <section class="page" id="page-recent">
@@ -1743,20 +1764,7 @@ html{scroll-behavior:smooth}
         <p class="settings-status" id="profileNameStatus" role="status"></p>
       </form>
     </section>
-    <section class="settings-card settings-suggestion">
-      <div class="settings-card-head"><h3>Suggest a game</h3><p>Have a game idea for Lemon Games? Send its name, a description, and a thumbnail image link.</p></div>
-      <form id="gameSuggestionForm" class="settings-form">
-        <label for="suggestionGameName">Game name</label>
-        <input id="suggestionGameName" maxlength="60" required placeholder="Game title">
-        <label for="suggestionDescription">Description</label>
-        <textarea id="suggestionDescription" maxlength="500" minlength="8" required rows="4" placeholder="What is the game about? How should it play?"></textarea>
-        <label for="suggestionThumbnail">Thumbnail URL</label>
-        <input id="suggestionThumbnail" type="url" maxlength="2048" required placeholder="https://example.com/game-thumbnail.png">
-        <button class="settings-primary" type="submit">Send suggestion</button>
-        <p class="settings-status" id="suggestionStatus" role="status"></p>
-        <small class="settings-help">Use a direct HTTPS image link. Please do not submit private information.</small>
-      </form>
-    </section>
+
   </div>
 </section>
 
