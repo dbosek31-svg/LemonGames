@@ -1668,7 +1668,7 @@ let games = [
     "category": "Runner",
     "emoji": "❄️",
     "description": "Ride a sled down snowy slopes, dodge obstacles, and collect gifts.",
-    "image": "https://cdn.jsdelivr.net/gh/era6yera6y/00@main/snow-rider-3d.png",
+    "image": "./games/assets/covers/snow-rider-user.webp",
     "url": "./games/snow-rider-3d/",
     "embedded": true,
     "hosted": false
@@ -1708,17 +1708,6 @@ let games = [
     "hosted": false
   },
   {
-    "id": "crazy-cattle",
-    "name": "Crazy Cattle 3D",
-    "category": "Arcade",
-    "emoji": "🐑",
-    "description": "Play a chaotic sheep battle game inside the Lemon Games player.",
-    "image": "./games/assets/covers/crazy-cattle.svg",
-    "url": "./games/crazy-cattle/",
-    "embedded": true,
-    "hosted": false
-  },
-  {
     "id": "geometry-dash",
     "name": "Geometry Dash",
     "category": "Action",
@@ -1746,7 +1735,7 @@ let games = [
     "category": "Action",
     "emoji": "🥊",
     "description": "Battle physics-driven stickman fighters across chaotic arenas.",
-    "image": "https://sprunkigames.io/data/image/game/banner/ragdoll-hit.png",
+    "image": "https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/thumbnail.png",
     "url": "./games/nexus/ragdoll-hit.html",
     "embedded": true,
     "hosted": false
@@ -1757,21 +1746,10 @@ let games = [
     "category": "Sandbox",
     "emoji": "🧱",
     "description": "Play classic blocky sandbox crafting and survival right in your browser.",
-    "image": "https://eaglercraftgame.org/data/image/game/eaglercraft-x.jpg",
+    "image": "https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
     "url": "https://lemon-games-api.danielbosek31.workers.dev/play/eaglecraft",
     "embedded": true,
     "hosted": true
-  },
-  {
-    "id": "melon-playground",
-    "name": "Melon Playground",
-    "category": "Sandbox",
-    "emoji": "🍉",
-    "description": "Experiment with physics, tools, and ragdoll contraptions.",
-    "image": "https://ozogames.com/uploads/2025/09/Melon-playground-unblocked-image.webp",
-    "url": "./games/nexus/melon-playground.html",
-    "embedded": true,
-    "hosted": false
   },
   {
     "id": "granny",
@@ -1794,17 +1772,6 @@ let games = [
     "url": "./games/nexus/baldis-basics.html",
     "embedded": true,
     "hosted": false
-  },
-  {
-    "id": "spacebar-clicker",
-    "name": "Spacebar Clicker",
-    "category": "Action",
-    "emoji": "⌨️",
-    "description": "Mash the spacebar, buy upgrades, and rack up massive scores.",
-    "image": "https://www.hoodamath.com/large/1024/spacebarclicker_1024.png",
-    "url": "./games/nexus/spacebar-clicker.html",
-    "embedded": true,
-    "hosted": true
   },
   {
     "id": "pvz",
@@ -2060,19 +2027,16 @@ function setPageNoHash(name){
 
 function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const LOCAL_GAME_COVERS={
- "snow-rider-3d":"./games/assets/covers/snow-rider.svg",
+ "snow-rider-3d":"./games/assets/covers/snow-rider-user.webp",
  "drive-mad":"./games/assets/covers/drive-mad.svg",
  "temple-run-2":"./games/assets/covers/temple-run.svg",
  "retro-bowl":"./games/assets/covers/retro-bowl.svg",
- "crazy-cattle":"./games/assets/covers/crazy-cattle.svg",
  "geometry-dash":"./games/assets/covers/geometry-dash.svg",
  "basketball-stars":"./games/assets/covers/basketball-stars.png",
- "ragdoll-hit":"./games/assets/covers/ragdoll-hit.svg",
- "eaglecraft":"./games/assets/covers/eaglecraft.svg",
- "melon-playground":"./games/assets/covers/melon-playground.svg",
+ "ragdoll-hit":"https://rawcdn.githack.com/genizy/google-class/main/ragdoll-hit/thumbnail.png",
+ "eaglecraft":"https://wavebrowser.co/cms-content/eaglecraft_0fd7ea8895.jpg",
  "granny":"./games/assets/covers/granny.svg",
  "baldis-basics-classic":"./games/assets/covers/baldis-basics.svg",
- "spacebar-clicker":"./games/assets/covers/spacebar-clicker.svg",
  "pvz":"./games/assets/covers/plants-vs-zombies.svg"
 };
 function card(g){
@@ -2300,9 +2264,9 @@ function shuffleGames(items){
  return shuffled;
 }
 function orderGamesTiered(items){
- // First row stays stable; pin Ragdoll Archers in row two and Basketball Stars at row three.
+ // Keep the primary row stable and Basketball Stars near the front.
  const firstIds=["snow-rider-3d","retro-bowl","ragdoll-hit","eaglecraft"];
- const secondIds=["crazy-cattle"];
+ const secondIds=[];
  const first=firstIds.map(id=>items.find(game=>game.id===id)).filter(Boolean);
  const second=secondIds.map(id=>items.find(game=>game.id===id)).filter(Boolean);
  const basketball=items.find(game=>game.id==="basketball-stars");
@@ -2311,8 +2275,8 @@ function orderGamesTiered(items){
  if(basketball)ordered.splice(Math.min(8,ordered.length),0,basketball);
  return ordered;
 }
-const REMOVED_GAME_IDS=new Set(["ragdoll-archers","libre-jigsaw","game-of-the-goose","cookie-clicker","bubble-train","hextris","hexgl","netris","html5-snake","doge-miner","klondike-solitaire","wok","briscola","the-lost-path","reversed","same-game-gravity","html5-breakout","5ud0ku"]);
-const REMOVED_GAME_NAMES=new Set(["ragdoll archers","libre jigsaw","game of the goose","cookie clicker","bubble train","hextris","hexgl","netris","html5 snake","doge miner","klondike solitaire","wok","briscola","the lost path","reversed","same game gravity","html5 breakout","5ud0ku","sudoku"]);
+const REMOVED_GAME_IDS=new Set(["ragdoll-archers","libre-jigsaw","game-of-the-goose","cookie-clicker","bubble-train","hextris","hexgl","netris","html5-snake","doge-miner","klondike-solitaire","wok","briscola","the-lost-path","reversed","same-game-gravity","html5-breakout","5ud0ku","crazy-cattle","spacebar-clicker","melon-playground"]);
+const REMOVED_GAME_NAMES=new Set(["ragdoll archers","libre jigsaw","game of the goose","cookie clicker","bubble train","hextris","hexgl","netris","html5 snake","doge miner","klondike solitaire","wok","briscola","the lost path","reversed","same game gravity","html5 breakout","5ud0ku","sudoku","crazy cattle 3d","spacebar clicker","melon playground"]);
 async function loadPublishedGames(){
  try{
   const response=await fetch(API_BASE+"/api/games",{cache:"no-store"});
