@@ -97,3 +97,25 @@ Source: Open Graph thumbnail in the Snow Rider 3D HTML supplied for Lemon Games.
 ## Thumbnail requirement for future additions
 
 Every new catalog entry must have a game-specific thumbnail before it is published. Prefer an image supplied by the game publisher or the supplied game's own Open Graph image. Use a direct image URL, record the URL and where it came from in this file, and provide a local fallback image in `games/assets/covers/`. Do not add a game with a blank image, emoji-only art, or a generic unrelated picture.
+
+
+## Current LemonGames catalog (14 games)
+
+| Game | Primary thumbnail | Local fallback |
+|---|---|---|
+| Snow Rider 3D | https://cdn.jsdelivr.net/gh/era6yera6y/00@main/snow-rider-3d.png | games/assets/covers/snow-rider.svg |
+| Drive Mad | https://abinbins.github.io/thumb/drive-mad.png | games/assets/covers/drive-mad.svg |
+| Temple Run 2 | https://ua.egamersworld.com/uploads/blog/1/17/1716478832886_1716478832887.jpg | games/assets/covers/temple-run.svg |
+| Retro Bowl | https://images.igdb.com/igdb/image/upload/t_1080p_2x/sc8vil.webp | games/assets/covers/retro-bowl.svg |
+| Crazy Cattle 3D | Local artwork | games/assets/covers/crazy-cattle.svg |
+| Geometry Dash | https://shared.steamstatic.com/store_item_assets/steam/apps/322170/library_600x900_2x.jpg?t=1703005777 | games/assets/covers/geometry-dash.svg |
+| Basketball Stars | Local cover image | games/assets/covers/basketball-stars.png |
+| Ragdoll Hit | https://sprunkigames.io/data/image/game/banner/ragdoll-hit.png | games/assets/covers/ragdoll-hit.svg |
+| EaglercraftX | https://eaglercraftgame.org/data/image/game/eaglercraft-x.jpg | games/assets/covers/eaglecraft.svg |
+| Melon Playground | https://ozogames.com/uploads/2025/09/Melon-playground-unblocked-image.webp | games/assets/covers/melon-playground.svg |
+| Granny | https://newsboilerstorage.blob.core.windows.net/news/2242415_1_lg.jpg | games/assets/covers/granny.svg |
+| Baldi's Basics | https://ozgames.io/data/image/game/Baldis-Basics-2.JPG | games/assets/covers/baldis-basics.svg |
+| Spacebar Clicker | https://www.hoodamath.com/large/1024/spacebarclicker_1024.png | games/assets/covers/spacebar-clicker.svg |
+| Plants vs. Zombies | https://media.hitekno.com/thumbs/2021/08/26/69110-plants-vs-zombies/730x480-img-69110-plants-vs-zombies.jpg | games/assets/covers/plants-vs-zombies.svg |
+
+All 14 catalog entries now have a local thumbnail fallback. The recent-games list uses the same fallback map, so a remote image failure does not leave an empty thumbnail.
