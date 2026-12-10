@@ -1705,10 +1705,9 @@ let games = [
     "emoji": "🏈",
     "description": "Build a football team, manage the roster, and lead your team to wins.",
     "image": "./games/assets/covers/retro-bowl.svg",
-    "url": "https://poki.com/en/g/retro-bowl",
-    "embedded": false,
-    "hosted": false,
-    "externalLaunch": true
+    "url": "./games/retro-bowl/",
+    "embedded": true,
+    "hosted": false
   },
   {
     "id": "crazy-cattle",
@@ -2378,6 +2377,10 @@ function openGame(id){
  if(game.localOnlyUnavailable){toast("This game is not available yet.");return;}
  if(saveRecent){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);store("lemon-recent-v3",recent);}else{recent=[];}
  renderRecent();
+ if(game.id==="retro-bowl"){
+  window.location.href=game.url;
+  return;
+ }
  if(game.externalLaunch){
   window.open(game.url,"_blank","noopener,noreferrer");
   toast(game.name+" is opening in a new tab.");
