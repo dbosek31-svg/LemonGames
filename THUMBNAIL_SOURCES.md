@@ -80,3 +80,20 @@ Image: https://cdn.content.juegos123.net/images/reviews/stack-tower-review.webp
 
 Found on: https://www.juegos123.net/juego/stack-tower
 
+
+
+## Drive Mad
+
+Image: https://abinbins.github.io/thumb/drive-mad.png
+
+Source: Open Graph thumbnail in the Drive Mad HTML supplied for Lemon Games.
+
+## Snow Rider 3D
+
+Image: https://cdn.jsdelivr.net/gh/era6yera6y/00@main/snow-rider-3d.png
+
+Source: Open Graph thumbnail in the Snow Rider 3D HTML supplied for Lemon Games.
+
+## Thumbnail requirement for future additions
+
+Every new catalog entry must have a game-specific thumbnail before it is published. Prefer an image supplied by the game publisher or the supplied game's own Open Graph image. Use a direct image URL, record the URL and where it came from in this file, and provide a local fallback image in `games/assets/covers/`. Do not add a game with a blank image, emoji-only art, or a generic unrelated picture.
