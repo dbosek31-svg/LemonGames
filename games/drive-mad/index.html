@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Drive Mad</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#000; }
+    #gameStage { position:fixed; inset:0; overflow:hidden; background:#000; }
+    #gameFrame {
+      position:absolute; inset:0; display:block;
+      width:100%; height:100%; border:0; margin:0; background:#000;
+    }
+    #fullscreenToggle {
+      position:fixed; z-index:20;
+      top:max(10px,env(safe-area-inset-top));
+      right:max(10px,env(safe-area-inset-right));
+      width:42px; height:42px;
+      border:1px solid #ffffff55; border-radius:10px;
+      background:#101010b8; color:#fff;
+      font:700 22px/1 system-ui,sans-serif; cursor:pointer;
+      opacity:.62; transition:opacity .15s,background .15s;
+    }
+    #fullscreenToggle:hover, #fullscreenToggle:focus-visible {
+      opacity:1; background:#101010ed; outline:2px solid #fff; outline-offset:2px;
+    }
+    #gameStage:fullscreen #fullscreenToggle { opacity:.62; }
+    #gameStage:fullscreen #fullscreenToggle:hover { opacity:1; }
+  </style>
+</head>
+<body>
+  <main id="gameStage">
+    <iframe
+      id="gameFrame"
+      title="Drive Mad"
+      src="https://abinbins.github.io/a77/drive-mad"
+      allow="fullscreen; autoplay; gamepad"
+      allowfullscreen
+      scrolling="no"></iframe>
+    <button id="fullscreenToggle" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>
+  </main>
+  <script>
+    const gameStage = document.getElementById("gameStage");
+    const fullscreenButton = document.getElementById("fullscreenToggle");
+
+    fullscreenButton.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await gameStage.requestFullscreen();
+      } catch (_) {
+        fullscreenButton.title = "Fullscreen is unavailable in this browser.";
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      const active = document.fullscreenElement === gameStage;
+      fullscreenButton.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
+      fullscreenButton.title = active ? "Exit fullscreen" : "Fullscreen";
+      fullscreenButton.textContent = active ? "×" : "⛶";
+    });
+  </script>
+</body>
+</html>
