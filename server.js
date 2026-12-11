@@ -23,6 +23,7 @@ app.get("/api/health", (_req, res) => {
     ok: true,
     service: "LemonGames API",
     apiKeyConfigured: Boolean(process.env.LEMON_API_KEY),
+    upstreamConfigured: Boolean(process.env.UPSTREAM_API_URL),
   });
 });
 
@@ -30,7 +31,7 @@ app.get("/api/health", (_req, res) => {
 // never place it in public browser JavaScript or commit it to GitHub.
 function hasValidApiKey(req) {
   const expected = process.env.LEMON_API_KEY;
-  const match = (req.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
+  const match = (req.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
 
   if (!expected || !match) return false;
 
@@ -62,6 +63,135 @@ app.post("/api/secure/ping", (req, res) => {
     service: "LemonGames API",
   });
 });
+
+// Fixed-destination reverse proxy for a backend API you control.
+// The destination comes only from server-side Render configuration;
+// the browser cannot supply or override the destination host.
+const proxyMethods = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"]);
+const MAX_PROXY_REQUEST_BYTES = 2 * 1024 * 1024;
+const MAX_PROXY_RESPONSE_BYTES = 8 * 1024 * 1024;
+
+async function readLimitedResponse(response, maxBytes) {
+  if (!response.body) return Buffer.alloc(0);
+
+  const chunks = [];
+  let total = 0;
+
+  for await (const chunk of response.body) {
+    total += chunk.byteLength;
+    if (total > maxBytes) {
+      await response.body.cancel().catch(() => {});
+      throw new Error("Upstream response exceeded the size limit.");
+    }
+    chunks.push(Buffer.from(chunk));
+  }
+
+  return Buffer.concat(chunks, total);
+}
+
+app.use(
+  "/api/external",
+  express.raw({ type: "*/*", limit: MAX_PROXY_REQUEST_BYTES }),
+  async (req, res) => {
+    if (!proxyMethods.has(req.method)) {
+      return res.status(405).json({
+        ok: false,
+        error: "Method not allowed.",
+      });
+    }
+
+    const configuredUrl = process.env.UPSTREAM_API_URL;
+    if (!configuredUrl) {
+      return res.status(503).json({
+        ok: false,
+        error: "UPSTREAM_API_URL is not configured in Render.",
+      });
+    }
+
+    let upstreamBase;
+    try {
+      upstreamBase = new URL(configuredUrl);
+      if (
+        upstreamBase.protocol !== "https:" ||
+        upstreamBase.username ||
+        upstreamBase.password
+      ) {
+        throw new Error("The upstream must be an HTTPS URL without embedded credentials.");
+      }
+    } catch {
+      return res.status(503).json({
+        ok: false,
+        error: "UPSTREAM_API_URL must be a valid HTTPS URL.",
+      });
+    }
+
+    // Preserve the configured host and base path. Only the path/query can vary.
+    const suffix = req.originalUrl.slice("/api/external".length).replace(/^\\/+/, "");
+    const basePath = upstreamBase.pathname.endsWith("/")
+      ? upstreamBase.pathname
+      : `${upstreamBase.pathname}/`;
+    upstreamBase.pathname = basePath;
+
+    const upstreamUrl = new URL(suffix, upstreamBase);
+    if (upstreamUrl.origin !== upstreamBase.origin) {
+      return res.status(400).json({ ok: false, error: "Invalid upstream path." });
+    }
+
+    const headers = new Headers();
+    for (const name of ["accept", "content-type"]) {
+      const value = req.get(name);
+      if (value) headers.set(name, value);
+    }
+
+    // Optional credential for the configured upstream API; never supplied by the browser.
+    if (process.env.UPSTREAM_API_KEY) {
+      headers.set("authorization", `Bearer ${process.env.UPSTREAM_API_KEY}`);
+    }
+
+    const bodyAllowed = !["GET", "HEAD"].includes(req.method);
+    const body = bodyAllowed && Buffer.isBuffer(req.body) && req.body.length
+      ? req.body
+      : undefined;
+
+    let upstreamResponse;
+    try {
+      upstreamResponse = await fetch(upstreamUrl, {
+        method: req.method,
+        headers,
+        body,
+        redirect: "manual",
+        signal: AbortSignal.timeout(15000),
+      });
+    } catch {
+      return res.status(502).json({
+        ok: false,
+        error: "Could not reach the configured upstream API.",
+      });
+    }
+
+    for (const name of ["content-type", "cache-control", "etag", "last-modified", "retry-after"]) {
+      const value = upstreamResponse.headers.get(name);
+      if (value) res.setHeader(name, value);
+    }
+
+    if (req.method === "HEAD" || upstreamResponse.status === 204 || upstreamResponse.status === 304) {
+      return res.status(upstreamResponse.status).end();
+    }
+
+    try {
+      const responseBody = await readLimitedResponse(
+        upstreamResponse,
+        MAX_PROXY_RESPONSE_BYTES,
+      );
+      return res.status(upstreamResponse.status).send(responseBody);
+    } catch {
+      return res.status(502).json({
+        ok: false,
+        error: "The upstream response was too large or could not be read.",
+      });
+    }
+  },
+);
 
 // Return JSON for unknown API routes instead of falling through to index.html.
 app.use("/api", (_req, res) => {
