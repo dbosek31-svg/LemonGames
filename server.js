@@ -31,18 +31,16 @@ app.get("/api/health", (_req, res) => {
 // never place it in public browser JavaScript or commit it to GitHub.
 function hasValidApiKey(req) {
   const expected = process.env.LEMON_API_KEY;
+  if (!expected) return false;
+
   const authHeader = req.get("authorization") || "";
   const separator = authHeader.indexOf(" ");
   const scheme = separator >= 0 ? authHeader.slice(0, separator) : "";
   const token = separator >= 0 ? authHeader.slice(separator + 1).trim() : "";
   if (scheme.toLowerCase() !== "bearer" || !token) return false;
 
-  if (!expected || !match) return false;
-
-  // Hash both values first so timingSafeEqual always compares equal-length buffers.
   const expectedDigest = createHash("sha256").update(expected, "utf8").digest();
-  const suppliedDigest = createHash("sha256").update(match[1], "utf8").digest();
-
+  const suppliedDigest = createHash("sha256").update(token, "utf8").digest();
   return timingSafeEqual(expectedDigest, suppliedDigest);
 }
 
@@ -81,23 +79,22 @@ async function readLimitedResponse(response, maxBytes) {
   const reader = response.body.getReader();
   const chunks = [];
   let total = 0;
+
   try {
     while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      total += value.byteLength;
+      const result = await reader.read();
+      if (result.done) break;
+
+      total += result.value.byteLength;
       if (total > maxBytes) {
         await reader.cancel();
         throw new Error("Upstream response exceeded the size limit.");
       }
-      chunks.push(Buffer.from(value));
+
+      chunks.push(Buffer.from(result.value));
     }
   } finally {
     reader.releaseLock();
-  }
-  return Buffer.concat(chunks, total);
-}
-    chunks.push(Buffer.from(chunk));
   }
 
   return Buffer.concat(chunks, total);
@@ -128,28 +125,37 @@ app.use(
       if (
         upstreamBase.protocol !== "https:" ||
         upstreamBase.username ||
-        upstreamBase.password
+        upstreamBase.password ||
+        upstreamBase.search ||
+        upstreamBase.hash
       ) {
-        throw new Error("The upstream must be an HTTPS URL without embedded credentials.");
+        throw new Error("The upstream must be a base HTTPS URL without credentials, query, or fragment.");
       }
     } catch {
       return res.status(503).json({
         ok: false,
-        error: "UPSTREAM_API_URL must be a valid HTTPS URL.",
+        error: "UPSTREAM_API_URL must be a valid base HTTPS URL.",
       });
     }
 
     // Preserve the configured host and base path. Only the path/query can vary.
     let suffix = req.originalUrl.slice("/api/external".length);
     while (suffix.startsWith("/")) suffix = suffix.slice(1);
+
     const basePath = upstreamBase.pathname.endsWith("/")
       ? upstreamBase.pathname
-      : `${upstreamBase.pathname}/`;
+      : upstreamBase.pathname + "/";
     upstreamBase.pathname = basePath;
 
     const upstreamUrl = new URL(suffix, upstreamBase);
-    if (upstreamUrl.origin !== upstreamBase.origin) {
-      return res.status(400).json({ ok: false, error: "Invalid upstream path." });
+    if (
+      upstreamUrl.origin !== upstreamBase.origin ||
+      !upstreamUrl.pathname.startsWith(basePath)
+    ) {
+      return res.status(400).json({
+        ok: false,
+        error: "Invalid upstream path.",
+      });
     }
 
     const headers = new Headers();
@@ -160,7 +166,7 @@ app.use(
 
     // Optional credential for the configured upstream API; never supplied by the browser.
     if (process.env.UPSTREAM_API_KEY) {
-      headers.set("authorization", `Bearer ${process.env.UPSTREAM_API_KEY}`);
+      headers.set("authorization", "Bearer " + process.env.UPSTREAM_API_KEY);
     }
 
     const bodyAllowed = !["GET", "HEAD"].includes(req.method);
@@ -189,7 +195,11 @@ app.use(
       if (value) res.setHeader(name, value);
     }
 
-    if (req.method === "HEAD" || upstreamResponse.status === 204 || upstreamResponse.status === 304) {
+    if (
+      req.method === "HEAD" ||
+      upstreamResponse.status === 204 ||
+      upstreamResponse.status === 304
+    ) {
       return res.status(upstreamResponse.status).end();
     }
 
@@ -238,5 +248,5 @@ app.use(
 );
 
 app.listen(PORT, HOST, () => {
-  console.log(`Lemon Games listening on http://${HOST}:${PORT}`);
+  console.log("Lemon Games listening on http://" + HOST + ":" + PORT);
 });
