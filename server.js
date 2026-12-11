@@ -31,7 +31,11 @@ app.get("/api/health", (_req, res) => {
 // never place it in public browser JavaScript or commit it to GitHub.
 function hasValidApiKey(req) {
   const expected = process.env.LEMON_API_KEY;
-  const match = (req.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  const authHeader = req.get("authorization") || "";
+  const separator = authHeader.indexOf(" ");
+  const scheme = separator >= 0 ? authHeader.slice(0, separator) : "";
+  const token = separator >= 0 ? authHeader.slice(separator + 1).trim() : "";
+  if (scheme.toLowerCase() !== "bearer" || !token) return false;
 
   if (!expected || !match) return false;
 
@@ -74,15 +78,25 @@ const MAX_PROXY_RESPONSE_BYTES = 8 * 1024 * 1024;
 async function readLimitedResponse(response, maxBytes) {
   if (!response.body) return Buffer.alloc(0);
 
+  const reader = response.body.getReader();
   const chunks = [];
   let total = 0;
-
-  for await (const chunk of response.body) {
-    total += chunk.byteLength;
-    if (total > maxBytes) {
-      await response.body.cancel().catch(() => {});
-      throw new Error("Upstream response exceeded the size limit.");
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("Upstream response exceeded the size limit.");
+      }
+      chunks.push(Buffer.from(value));
     }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, total);
+}
     chunks.push(Buffer.from(chunk));
   }
 
@@ -126,7 +140,8 @@ app.use(
     }
 
     // Preserve the configured host and base path. Only the path/query can vary.
-    const suffix = req.originalUrl.slice("/api/external".length).replace(/^\\/+/, "");
+    let suffix = req.originalUrl.slice("/api/external".length);
+    while (suffix.startsWith("/")) suffix = suffix.slice(1);
     const basePath = upstreamBase.pathname.endsWith("/")
       ? upstreamBase.pathname
       : `${upstreamBase.pathname}/`;
