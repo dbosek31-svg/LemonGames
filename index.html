@@ -1875,6 +1875,15 @@ main{max-width:1400px!important;margin:0 auto!important;padding:24px clamp(14px,
   #page-ai .section-head .btn-secondary{align-self:flex-start}
   .ai-app-shell{height:calc(100dvh - 205px);min-height:560px;border-radius:14px}
 }
+
+/* Use the actual navigation words instead of generated icon/emoji symbols. */
+.nav-tab::before{content:none!important;display:none!important}
+.nav-tab.admin-link svg{display:none!important}
+.nav-tab.admin-link span{display:inline!important}
+#themeToggle{
+  width:auto!important;min-width:44px!important;height:42px!important;padding:10px 14px!important;
+  font:800 12px/1 Nunito,system-ui,sans-serif!important;letter-spacing:.01em!important;white-space:nowrap!important;
+}
 </style>
 </head>
 <body class="lemon-safe-mode">
@@ -1898,7 +1907,7 @@ main{max-width:1400px!important;margin:0 auto!important;padding:24px clamp(14px,
     </div>
     <div class="nav-right">
       <label class="searchbox" aria-label="Search games"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games…" autocomplete="off"></label>
-      <button class="nav-icon theme-toggle" id="themeToggle" type="button" aria-label="Settings" title="Settings">⚙</button>
+      <button class="nav-icon theme-toggle" id="themeToggle" type="button" aria-label="Settings" title="Settings">Settings</button>
     </div>
   </nav>
 </header>
