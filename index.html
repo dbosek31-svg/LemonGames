@@ -1862,8 +1862,12 @@ main{max-width:1400px!important;margin:0 auto!important;padding:24px clamp(14px,
 <style id="lemon-blosl-ai-page">
 #page-ai .section-head{align-items:center}
 #page-ai .section-head .btn-secondary{white-space:nowrap}
+.ai-header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ai-fullscreen-btn{white-space:nowrap}
 .ai-app-shell{width:100%;height:calc(100vh - 190px);min-height:680px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#0b111a;box-shadow:0 18px 44px rgba(0,0,0,.24)}
 .ai-app-frame{display:block;width:100%;height:100%;border:0;background:#0b111a}
+.ai-app-shell:fullscreen{width:100vw;height:100vh;min-height:100vh;border:0;border-radius:0;box-shadow:none;background:#0b111a}
+.ai-app-shell:fullscreen .ai-app-frame{width:100%;height:100%}
 @media(max-width:620px){
   #page-ai .section-head{align-items:stretch}
   #page-ai .section-head .btn-secondary{align-self:flex-start}
@@ -1921,9 +1925,12 @@ main{max-width:1400px!important;margin:0 auto!important;padding:24px clamp(14px,
   <section class="page" id="page-ai">
     <div class="section-head">
       <div><h2>Blosl AI</h2><p>The latest Blosl assistant, right inside Lemon Games.</p></div>
-      <a class="btn-secondary" href="https://blosl-ai.pages.dev/" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+      <div class="ai-header-actions">
+        <button class="btn-secondary ai-fullscreen-btn" id="aiFullscreen" type="button" aria-pressed="false">⛶ Fullscreen</button>
+        <a class="btn-secondary" href="https://blosl-ai.pages.dev/" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+      </div>
     </div>
-    <div class="ai-app-shell">
+    <div class="ai-app-shell" id="aiAppShell">
       <iframe class="ai-app-frame" src="https://blosl-ai.pages.dev/" title="Blosl AI" loading="eager" allow="fullscreen; clipboard-read; clipboard-write; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </section>
@@ -2584,6 +2591,25 @@ $("gameSuggestionForm").addEventListener("submit",async event=>{
   statusEl.className="settings-status good";
  }catch(error){statusEl.textContent=error.message;statusEl.className="settings-status error";}
  finally{button.disabled=false;}
+});
+const aiAppShell=$("aiAppShell");
+const aiFullscreenButton=$("aiFullscreen");
+aiFullscreenButton.addEventListener("click",async()=>{
+ if(document.fullscreenElement===aiAppShell){
+  await document.exitFullscreen().catch(()=>toast("Could not leave fullscreen."));
+  return;
+ }
+ if(!aiAppShell.requestFullscreen){
+  toast("Fullscreen is not available in this browser.");
+  return;
+ }
+ try{await aiAppShell.requestFullscreen();}
+ catch(_){toast("Fullscreen is not available here.");}
+});
+document.addEventListener("fullscreenchange",()=>{
+ const isFullscreen=document.fullscreenElement===aiAppShell;
+ aiFullscreenButton.textContent=isFullscreen?"⛶ Exit fullscreen":"⛶ Fullscreen";
+ aiFullscreenButton.setAttribute("aria-pressed",String(isFullscreen));
 });
 $("backToGames").addEventListener("click",closeGame);
 $("close").addEventListener("click",closeGame);
